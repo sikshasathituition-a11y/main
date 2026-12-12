@@ -27,7 +27,7 @@
     body { background: var(--bg); color: var(--text); line-height: 1.55; }
 
     /* =======================================================
-       GLOBAL PORTAL HEADER & NAVIGATION
+       GLOBAL PORTAL HEADER & NAVIGATION (HIDDEN AFTER LOGIN)
        ======================================================= */
     .top-strip { background: var(--red-dark); color: #FEF08A; font-size: 12px; padding: 6px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-weight: 600; }
     .gov-header {
@@ -47,6 +47,16 @@
     .nav-bar { background: linear-gradient(90deg, var(--red-dark), var(--red)); padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .nav-badge { background: var(--yellow); color: var(--red-dark); padding: 3px 12px; border-radius: 4px; font-size: 12px; font-weight: 800; }
     .nav-note { color: #FEF9C3; font-size: 13px; font-weight: 600; }
+
+    /* Hide top headers after login */
+    body.logged-in-mode .top-strip,
+    body.logged-in-mode .gov-header,
+    body.logged-in-mode .nav-bar {
+      display: none !important;
+    }
+    body.logged-in-mode .portal-container {
+      margin-top: 14px;
+    }
 
     .portal-container { max-width: 1020px; margin: 26px auto; padding: 0 16px 50px; }
 
@@ -98,6 +108,11 @@
     }
     .verify-card h2 { color: var(--red-dark); font-size: 20px; margin-bottom: 6px; }
     .verify-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+    .verify-card .login-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
     .verify-card .field { margin-bottom: 14px; }
     .verify-card .field label { display: block; font-size: 13px; font-weight: 700; color: var(--red-dark); margin-bottom: 5px; }
     .verify-card .field input { width: 100%; padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 4px; font-size: 14px; }
@@ -108,7 +123,7 @@
     .alert.error { display: block; background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
 
     /* =======================================================
-       UNIFIED DASHBOARD & MODULE TABS
+       UNIFIED DASHBOARD TOP BAR, ICON BUTTONS & MODAL
        ======================================================= */
     #portalDashboard { display: none; }
 
@@ -116,15 +131,197 @@
       background: #fff;
       border: 2px solid var(--yellow);
       border-left: 6px solid var(--red);
-      padding: 14px 20px;
-      border-radius: 8px;
-      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .action-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FEF9C3;
+      color: var(--red-dark);
+      border: 1.5px solid var(--gold);
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .back-btn:hover { background: var(--yellow); }
+
+    .action-bar-icons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--red);
+      background: #FFFBEB;
+      color: var(--red-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .icon-btn:hover { background: #FEF08A; transform: translateY(-1px); }
+    .icon-btn.has-warn {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #991B1B;
+      animation: pulseWarn 2s infinite;
+    }
+    .icon-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #DC2626;
+      color: #FEF08A;
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #fff;
+    }
+    .logout-icon-btn {
+      background: #FEF2F2;
+      border-color: #B91C1C;
+      color: #991B1B;
+    }
+    .logout-icon-btn:hover {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.32); }
+      50% { box-shadow: 0 0 0 7px rgba(220, 38, 38, 0); }
+    }
+
+    /* Notification Pop-up Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .modal-overlay.open { display: flex; }
+    .notif-modal {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 12px;
+      border: 2.5px solid var(--red);
+      border-top: 7px solid var(--yellow);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      animation: popIn 0.2s ease-out;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.93); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .notif-modal-head {
+      background: linear-gradient(135deg, #991B1B, #DC2626);
+      color: #FEF08A;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .notif-modal-head h3 { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .modal-x-btn {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid #FEF08A;
+      color: #FEF08A;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .modal-x-btn:hover { background: #FACC15; color: #7F1D1D; }
+    .notif-modal-body {
+      padding: 18px;
+      max-height: 60vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #FFFDF7;
+    }
+    .notif-item {
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      border-left: 5px solid #B91C1C;
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #7F1D1D;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      word-break: break-word;
+    }
+    .notif-num {
+      background: #B91C1C;
+      color: #FEF08A;
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .notif-empty-msg {
+      background: #F0FDF4;
+      border: 1px solid #86EFAC;
+      color: #166534;
+      padding: 14px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .notif-modal-foot {
+      padding: 12px 18px;
+      background: #FFFBEB;
+      border-top: 1px solid #FDE68A;
+      display: flex;
+      justify-content: flex-end;
     }
 
     .main-tabs {
@@ -157,7 +354,7 @@
     .module-panel.active-module { display: block; }
 
     /* =======================================================
-       MODULE 1: REGISTRATION FORM (teacher darta.html)
+       MODULE 1: REGISTRATION FORM
        ======================================================= */
     .darta-wrap .form-card {
       background: #FFFFFF;
@@ -229,7 +426,7 @@
     }
 
     /* =======================================================
-       MODULE 2: ONLINE CLASS LINKS (teacher.html)
+       MODULE 2: ONLINE CLASS LINKS
        ======================================================= */
     .classes-wrap {
       background: #fffbeb;
@@ -240,9 +437,9 @@
     .classes-wrap .cls-header {
       background: linear-gradient(135deg, #991b1b, #dc2626);
       color: #fff;
-      padding: 20px 24px;
+      padding: 18px 22px;
       border-radius: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       border-bottom: 5px solid #facc15;
       box-shadow: 0 6px 16px rgba(185, 28, 28, 0.22);
       display: flex;
@@ -251,13 +448,13 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-    .classes-wrap .cls-header h2 { margin: 0 0 4px; font-size: 1.45rem; color: #fef08a; }
-    .classes-wrap .cls-header p { margin: 0; opacity: 0.95; font-size: 0.92rem; }
+    .classes-wrap .cls-header h2 { margin: 0 0 4px; font-size: 1.4rem; color: #fef08a; }
+    .classes-wrap .cls-header p { margin: 0; opacity: 0.95; font-size: 0.9rem; }
     .classes-wrap .online-date-pill {
       background: rgba(254, 240, 138, 0.16);
       border: 1.5px solid #facc15;
       color: #fef08a;
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 700;
@@ -266,12 +463,12 @@
       background: #ffffff;
       border: 1.5px solid #fde68a;
       border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
       box-shadow: 0 2px 8px rgba(180, 83, 9, 0.06);
     }
     .classes-wrap .date-strip-title {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #991b1b;
       margin-bottom: 10px;
@@ -279,13 +476,36 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
+    }
+    .date-strip-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .more-dots-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid #fcd34d;
+      background: #fef9c3;
+      color: #991b1b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 900;
+      transition: 0.15s ease;
+    }
+    .more-dots-btn:hover, .more-dots-btn.active {
+      background: #dc2626;
+      color: #fef08a;
+      border-color: #dc2626;
     }
     .classes-wrap .date-buttons {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
       gap: 8px;
-      margin-bottom: 18px;
     }
     .classes-wrap .date-btn {
       background: #fef9c3;
@@ -312,6 +532,16 @@
     .classes-wrap .date-btn .d-label { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; }
     .classes-wrap .date-btn.active .d-label { color: #fef08a; }
     .classes-wrap .date-btn .d-num { font-size: 0.95rem; font-weight: 700; }
+
+    /* Hidden Advanced Filter Panel (toggled via three-dot button) */
+    .cls-more-filters {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1.5px dashed #fde68a;
+    }
+    .cls-more-filters.open { display: block; }
+
     .classes-wrap .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
     .classes-wrap label { display: block; font-size: 0.82rem; font-weight: 700; color: #991b1b; margin-bottom: 5px; }
     .classes-wrap input, .classes-wrap select {
@@ -324,21 +554,21 @@
       color: #1f2937;
     }
     .classes-wrap input:focus, .classes-wrap select:focus { outline: 2px solid #facc15; border-color: #dc2626; }
-    .classes-wrap .actions { margin-top: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .classes-wrap .actions { margin-top: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .classes-wrap button.action-btn {
       background: #dc2626;
       color: #fff;
       border: none;
-      padding: 11px 22px;
+      padding: 10px 18px;
       border-radius: 8px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
     .classes-wrap button.action-btn:hover { background: #991b1b; }
     .classes-wrap button.action-btn.secondary { background: #facc15; color: #991b1b; }
     .classes-wrap button.action-btn.secondary:hover { background: #eab308; }
-    .classes-wrap .status { font-size: 0.9rem; color: #991b1b; font-weight: 600; }
+    .classes-wrap .status { font-size: 0.88rem; color: #991b1b; font-weight: 700; margin-top: 10px; display: block; }
     .classes-wrap .results-grid { display: grid; gap: 14px; }
     .classes-wrap .class-card {
       background: #ffffff;
@@ -398,7 +628,7 @@
     .classes-wrap .empty { text-align: center; padding: 36px; color: #6b7280; font-weight: 600; }
 
     /* =======================================================
-       MODULE 3: ATTENDANCE HUB (CLASS 6 - 10)
+       MODULE 3: DYNAMIC ATTENDANCE HUB (FROM SHEET COL AD)
        ======================================================= */
     .att-panel {
       background: #fff;
@@ -421,12 +651,13 @@
     .att-header h2 { color: var(--red-dark); font-size: 19px; }
     .att-class-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     .att-class-btn {
-      padding: 9px 18px;
+      padding: 8px 16px;
       border: 1.5px solid var(--red);
       border-radius: 6px;
       background: #FFFBEB;
       color: var(--red-dark);
       font-weight: 800;
+      font-size: 13px;
       cursor: pointer;
     }
     .att-class-btn.active {
@@ -436,7 +667,7 @@
     }
     .att-subjects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -452,8 +683,28 @@
       gap: 10px;
     }
     .att-subject-card h4 { color: var(--red-dark); font-size: 15px; }
+    .att-url-preview {
+      font-size: 11.5px;
+      color: #64748B;
+      background: #FEFCE8;
+      border: 1px dashed #FCD34D;
+      padding: 5px 8px;
+      border-radius: 4px;
+      word-break: break-all;
+      max-height: 44px;
+      overflow: hidden;
+    }
     .att-subject-card .att-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .att-subject-card.disabled { opacity: 0.65; border-left-color: #94A3B8; background: #F8FAFC; }
+    .att-empty-box {
+      background: #FEF2F2;
+      border: 1.5px dashed #FCA5A5;
+      color: #991B1B;
+      padding: 24px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
     .att-frame-wrap {
       display: none;
       margin-top: 16px;
@@ -477,7 +728,7 @@
     .att-frame-wrap iframe { width: 100%; height: 640px; border: none; background: #fff; }
 
     /* =======================================================
-       MODULE 4 & 5: PROFILE, AGREEMENT & ID CARD (teacher id.html)
+       MODULE 4 & 5: PROFILE, AGREEMENT & ID CARD
        ======================================================= */
     .doc-action-strip {
       background: #FFFBEB;
@@ -494,6 +745,7 @@
     .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .readonly-panel {
+      display: none;
       background: #fff;
       border: 1px solid #CBD5E1;
       border-top: 4px solid var(--red);
@@ -501,6 +753,7 @@
       padding: 22px;
       margin-bottom: 22px;
     }
+    .readonly-panel.show { display: block; }
     .readonly-panel h3 { color: var(--red-dark); font-size: 16px; border-bottom: 2px solid var(--yellow); padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
     .ro-badge { background: var(--yellow-soft); color: var(--red-dark); font-size: 11px; padding: 3px 9px; border-radius: 4px; border: 1px solid var(--gold); font-weight: 800; }
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
@@ -656,12 +909,12 @@
     .footer { text-align: center; font-size: 12px; color: var(--muted); padding: 20px; border-top: 1px solid var(--border); background: #fff; }
 
     /* =======================================================
-       PRINT RULES (Preserves clean PDF print for Agreement & ID Card)
+       PRINT RULES
        ======================================================= */
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       body { background: #fff !important; }
-      .top-strip, .gov-header, .nav-bar, #portalEntryView, .action-bar, .main-tabs, .doc-action-strip, .readonly-panel, .no-print, .footer { display: none !important; }
+      .top-strip, .gov-header, .nav-bar, #portalEntryView, .action-bar, .modal-overlay, .main-tabs, .doc-action-strip, .readonly-panel, .no-print, .footer { display: none !important; }
       .portal-container { max-width: 100%; margin: 0; padding: 0; }
       #portalDashboard { display: block !important; }
       .module-panel { display: none !important; }
@@ -677,7 +930,7 @@
 
   <div class="top-strip">
     <span>Shikshya Shathi Tuition Service — Pokhara, Nepal | Phone: 9768006667</span>
-    <span>Unified Online Teacher Portal (Class Links • Attendance • Profile • Agreement • ID Card)</span>
+    <span>Unified Online Teacher Portal (Class Links • Attendance • Notifications • Agreement • ID Card)</span>
   </div>
 
   <header class="gov-header">
@@ -691,7 +944,7 @@
 
   <nav class="nav-bar">
     <span class="nav-badge">ALL-IN-ONE TEACHER DASHBOARD</span>
-    <span class="nav-note">Enter your Name &amp; Phone Number once to access Class Links, Attendance, Agreement &amp; ID Card</span>
+    <span class="nav-note">Login with your Name, Phone Number, Password &amp; PIN to access Classes, Attendance, Notifications, Agreement &amp; ID Card</span>
   </nav>
 
   <main class="portal-container">
@@ -705,29 +958,39 @@
         <button type="button" class="entry-tab-btn" id="entryRegTab" onclick="switchEntryMode('register')">2. New Teacher Registration (Form 01)</button>
       </div>
 
-      <!-- Login Card (from teacher id.html) -->
+      <!-- Login Card (Name + Phone + Password + PIN) -->
       <div class="verify-card" id="loginCardBox">
         <h2>Teacher Portal Login</h2>
-        <p>Enter your <strong>Real Name</strong> and registered <strong>Phone Number</strong> to unlock your Online Class Links, Attendance, Official Profile, Agreement &amp; ID Card.</p>
+        <p>Enter your registered <strong>Real Name</strong>, <strong>Phone Number</strong>, <strong>Password</strong>, and <strong>PIN</strong> assigned by Admin.</p>
         <form id="lookupForm">
-          <div class="field">
-            <label>Real Name (Exact Full Name)</label>
-            <input type="text" id="lookupName" required placeholder="e.g., Ram Bahadur Thapa" />
+          <div class="login-grid">
+            <div class="field">
+              <label>Real Name (Exact Full Name)</label>
+              <input type="text" id="lookupName" required placeholder="e.g., Ram Bahadur Thapa" />
+            </div>
+            <div class="field">
+              <label>Registered Phone Number</label>
+              <input type="tel" id="lookupPhone" required placeholder="e.g., 98XXXXXXXX" />
+            </div>
+            <div class="field">
+              <label>Password</label>
+              <input type="password" id="lookupPassword" required placeholder="Enter Password" />
+            </div>
+            <div class="field">
+              <label>PIN</label>
+              <input type="password" id="lookupPin" required placeholder="Enter PIN" inputmode="numeric" />
+            </div>
           </div>
-          <div class="field">
-            <label>Registered Phone Number</label>
-            <input type="tel" id="lookupPhone" required placeholder="e.g., 98XXXXXXXX" />
-          </div>
-          <button type="submit" class="btn-red" id="lookupBtn">Open My Teacher Portal</button>
+          <button type="submit" class="btn-red" id="lookupBtn" style="width:100%; margin-top:4px;">Open My Teacher Portal</button>
           <div id="lookupAlert" class="alert"></div>
         </form>
       </div>
 
-      <!-- Registration Form (from teacher darta.html) -->
+      <!-- Registration Form -->
       <div class="darta-wrap" id="registerCardBox" style="display:none;">
         <div class="form-card">
           <div class="form-intro">
-            <strong>Instructions:</strong> Please fill in your accurate legal details as shown on your Citizenship / National ID card. Fields marked with <span style="color:#C8102E;font-weight:bold;">*</span> are mandatory. Once submitted, Admin will verify your profile and issue your Agreement.
+            <strong>Instructions:</strong> Please fill in your accurate legal details as shown on your Citizenship / National ID card. Fields marked with <span style="color:#C8102E;font-weight:bold;">*</span> are mandatory. Once submitted, Admin will verify your profile and assign your Password, PIN, and Agreement.
           </div>
 
           <form id="teacherForm">
@@ -830,35 +1093,61 @@
          AUTHENTICATED TEACHER DASHBOARD (ALL MODULES)
          ===================================================== -->
     <div id="portalDashboard">
+      <!-- Compact Top Action Bar with Back Button, Notification Symbol & Logout Symbol -->
       <div class="action-bar no-print">
-        <div>
-          <strong style="color:var(--red-dark); font-size:16px;">Verified Online Teacher: <span id="topTeacherName"></span></strong>
-          <div style="font-size:12.5px; color:var(--muted);">
-            Phone: <strong id="topTeacherPhone"></strong> &nbsp;|&nbsp;
-            Teacher ID No: <strong id="topTeacherNo">Pending Admin Assignment</strong> &nbsp;|&nbsp;
-            Subject: <strong id="topTeacherSubject">—</strong>
+        <div class="action-bar-left">
+          <button type="button" class="back-btn" onclick="handleBackButton()" title="Go Back">
+            ← Back
+          </button>
+          <div>
+            <strong style="color:var(--red-dark); font-size:15.5px;"><span id="topTeacherName"></span></strong>
+            <div style="font-size:12px; color:var(--muted);">
+              Phone: <strong id="topTeacherPhone"></strong> &nbsp;|&nbsp;
+              No: <strong id="topTeacherNo">—</strong> &nbsp;|&nbsp;
+              ID: <strong id="topTeacherId">—</strong> &nbsp;|&nbsp;
+              Subject: <strong id="topTeacherSubject">—</strong>
+            </div>
           </div>
         </div>
-        <button class="btn-outline" onclick="logoutView()">Switch Teacher / Logout</button>
+
+        <div class="action-bar-icons">
+          <!-- Notification Bell Symbol Only -->
+          <button type="button" class="icon-btn" id="topNotifBtn" onclick="openNotificationModal()" title="Notifications" aria-label="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="icon-badge" id="topNotifCount">0</span>
+          </button>
+
+          <!-- Logout Symbol Only -->
+          <button type="button" class="icon-btn logout-icon-btn" onclick="logoutView()" title="Logout / Switch Teacher" aria-label="Logout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+          </button>
+        </div>
       </div>
 
       <!-- Unified Portal Navigation Tabs -->
       <div class="main-tabs no-print">
         <button type="button" class="main-tab-btn active" id="navClassesBtn" onclick="switchDashboardTab('classes')">1. Online Class Links</button>
-        <button type="button" class="main-tab-btn" id="navAttendanceBtn" onclick="switchDashboardTab('attendance')">2. Attendance (Class 6–10)</button>
+        <button type="button" class="main-tab-btn" id="navAttendanceBtn" onclick="switchDashboardTab('attendance')">2. My Attendance Links</button>
         <button type="button" class="main-tab-btn" id="navAgreementBtn" onclick="switchDashboardTab('agreement')">3. Profile &amp; Agreement</button>
         <button type="button" class="main-tab-btn" id="navIdCardBtn" onclick="switchDashboardTab('idcard')">4. Teacher ID Card</button>
       </div>
 
       <!-- ===================================================
-           TAB 1: ONLINE CLASS LINKS (from teacher.html)
+           TAB 1: ONLINE CLASS LINKS (AUTO-LOAD + 3-DOT MORE MENU)
            =================================================== -->
       <div class="module-panel active-module" id="modClasses">
         <div class="classes-wrap">
           <div class="cls-header">
             <div>
               <h2>Teacher Class Link Portal</h2>
-              <p>Select a date button below to view and join your scheduled online classes.</p>
+              <p>Today's classes load automatically. Click any date below to auto-load classes.</p>
             </div>
             <div class="online-date-pill" id="onlineDatePill">Loading online date...</div>
           </div>
@@ -866,46 +1155,56 @@
           <div class="panel">
             <div class="date-strip-title">
               <span>📅 Quick Select Date (Today + Next 7 Days)</span>
-              <span id="selectedDateBadge" style="color: #6b7280; font-weight: 600;"></span>
+              <div class="date-strip-right">
+                <span id="selectedDateBadge" style="color: #6b7280; font-weight: 600;"></span>
+                <button type="button" class="more-dots-btn" id="clsMoreDotsBtn" onclick="toggleMoreClassFilters()" title="More Filter Options" aria-label="More Filter Options">
+                  ⋮
+                </button>
+              </div>
             </div>
+
             <div class="date-buttons" id="dateButtons"></div>
 
-            <div class="grid">
-              <div>
-                <label for="cls_phone">Phone Number</label>
-                <input type="text" id="cls_phone" placeholder="e.g. 98XXXXXXXX" />
+            <!-- Hidden Filter Section (Shown only when ⋮ is clicked) -->
+            <div class="cls-more-filters" id="clsMoreFilters">
+              <div class="grid">
+                <div>
+                  <label for="cls_phone">Phone Number</label>
+                  <input type="text" id="cls_phone" placeholder="e.g. 98XXXXXXXX" />
+                </div>
+                <div>
+                  <label for="cls_teacher">Teacher Name</label>
+                  <input type="text" id="cls_teacher" placeholder="Type your full name" autocomplete="off" />
+                </div>
+                <div>
+                  <label for="cls_month">Month</label>
+                  <select id="cls_month"></select>
+                </div>
+                <div>
+                  <label for="cls_day">Date (Day)</label>
+                  <select id="cls_day"></select>
+                </div>
+                <div>
+                  <label for="cls_className">Class</label>
+                  <select id="cls_className"><option value="">All Classes</option></select>
+                </div>
+                <div>
+                  <label for="cls_subject">Subject</label>
+                  <select id="cls_subject"><option value="">All Subjects</option></select>
+                </div>
+                <div>
+                  <label for="cls_timeQuery">Filter by Time (optional)</label>
+                  <input type="text" id="cls_timeQuery" placeholder="e.g. 10:00 AM" />
+                </div>
               </div>
-              <div>
-                <label for="cls_teacher">Teacher Name</label>
-                <input type="text" id="cls_teacher" placeholder="Type your full name" autocomplete="off" />
-              </div>
-              <div>
-                <label for="cls_month">Month</label>
-                <select id="cls_month"></select>
-              </div>
-              <div>
-                <label for="cls_day">Date (Day)</label>
-                <select id="cls_day"></select>
-              </div>
-              <div>
-                <label for="cls_className">Class</label>
-                <select id="cls_className"><option value="">All Classes</option></select>
-              </div>
-              <div>
-                <label for="cls_subject">Subject</label>
-                <select id="cls_subject"><option value="">All Subjects</option></select>
-              </div>
-              <div>
-                <label for="cls_timeQuery">Filter by Time (optional)</label>
-                <input type="text" id="cls_timeQuery" placeholder="e.g. 10:00 AM" />
+
+              <div class="actions">
+                <button type="button" class="action-btn" onclick="clsFindClasses()">Apply Filters</button>
+                <button type="button" class="action-btn secondary" onclick="clsResetFilters()">Reset</button>
               </div>
             </div>
 
-            <div class="actions">
-              <button type="button" class="action-btn" onclick="clsFindClasses()">Find My Class Links</button>
-              <button type="button" class="action-btn secondary" onclick="clsResetFilters()">Reset</button>
-              <span class="status" id="cls_statusText"></span>
-            </div>
+            <span class="status" id="cls_statusText"></span>
           </div>
 
           <div id="cls_results" class="results-grid"></div>
@@ -913,15 +1212,16 @@
       </div>
 
       <!-- ===================================================
-           TAB 2: ATTENDANCE HUB (CLASS 6 - 10 URLS)
+           TAB 2: DYNAMIC ATTENDANCE PORTAL (SHEET COLUMN AD)
            =================================================== -->
       <div class="module-panel" id="modAttendance">
         <div class="att-panel">
           <div class="att-header">
             <div>
-              <h2>Class &amp; Subject Attendance Portals (Class 6 – 10)</h2>
-              <p style="font-size:13px; color:var(--muted);">Select your Class and Subject below to open your Attendance Apps Script portal.</p>
+              <h2>My Assigned Attendance Portals</h2>
+              <p style="font-size:13px; color:var(--muted);">All attendance links assigned to your account by Admin are listed below (supports multiple links).</p>
             </div>
+            <span class="ro-badge" id="attCountBadge">0 Links Assigned</span>
           </div>
 
           <div class="att-class-tabs" id="attClassTabs"></div>
@@ -941,24 +1241,28 @@
       </div>
 
       <!-- ===================================================
-           TAB 3: PROFILE & OFFICIAL AGREEMENT (from teacher id.html)
+           TAB 3: PROFILE & OFFICIAL AGREEMENT (READ-ONLY HIDDEN BY DEFAULT)
            =================================================== -->
       <div class="module-panel" id="modAgreement">
-        <!-- Read-Only Profile Summary -->
-        <div class="readonly-panel no-print">
+        <div class="doc-action-strip no-print">
+          <div>
+            <button type="button" class="btn-outline" id="toggleReadonlyBtn" onclick="toggleReadonlyProfile()">
+              👁️ Show Teacher Profile Data
+            </button>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn-yellow" onclick="downloadDoc()">Download Agreement (.doc)</button>
+            <button type="button" class="btn-red" onclick="window.print()">Download / Print Agreement (PDF)</button>
+          </div>
+        </div>
+
+        <!-- Hidden by default until "Show Teacher Profile Data" is clicked -->
+        <div class="readonly-panel no-print" id="readonlyProfilePanel">
           <h3>
             <span>Official Teacher Profile &amp; Admin Assignment (Read-Only)</span>
             <span class="ro-badge">READ-ONLY RECORD</span>
           </h3>
           <div class="info-grid" id="readonlyGrid"></div>
-        </div>
-
-        <div class="doc-action-strip no-print">
-          <strong style="color:var(--red-dark); font-size:14px;">Download / Print Your Official Agreement:</strong>
-          <div class="btn-group">
-            <button type="button" class="btn-yellow" onclick="downloadDoc()">Download Agreement (.doc)</button>
-            <button type="button" class="btn-red" onclick="window.print()">Download / Print Agreement (PDF)</button>
-          </div>
         </div>
 
         <div class="agreement-paper" id="agreementDocument">
@@ -971,7 +1275,7 @@
                 <p>Pokhara, Nepal &nbsp;|&nbsp; Phone No: 9768006667</p>
               </div>
               <div class="agr-ref-box">
-                Teacher ID<br><span id="agrRef">Pending</span>
+                Teacher No<br><span id="agrRef">Pending</span>
               </div>
             </div>
 
@@ -1097,7 +1401,7 @@
       </div>
 
       <!-- ===================================================
-           TAB 4: ONLINE TEACHER ID CARD (from teacher id.html)
+           TAB 4: ONLINE TEACHER ID CARD
            =================================================== -->
       <div class="module-panel" id="modIdCard">
         <div class="doc-action-strip no-print">
@@ -1121,6 +1425,20 @@
     </div>
   </main>
 
+  <!-- Notification / Teacher Warning Pop-up Modal -->
+  <div class="modal-overlay no-print" id="notifModalOverlay" onclick="if(event.target === this) closeNotificationModal()">
+    <div class="notif-modal" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
+      <div class="notif-modal-head">
+        <h3 id="notifModalTitle">🔔 Admin Notifications &amp; Warnings</h3>
+        <button type="button" class="modal-x-btn" onclick="closeNotificationModal()" aria-label="Close">✕</button>
+      </div>
+      <div class="notif-modal-body" id="notifModalBody"></div>
+      <div class="notif-modal-foot">
+        <button type="button" class="btn-outline" onclick="closeNotificationModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="footer">
     &copy; 2026 Shikshya Shathi Tuition Service, Pokhara, Nepal. All Rights Reserved. | Unified Teacher Portal
   </footer>
@@ -1133,49 +1451,11 @@
     const CLASS_LINKS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbylgg9Yf3q9lWBvzlRPzjTai33aqfQTMquVEWXTw7AmT7UYRRk5UXM1PmayrOIj1ykH/exec";
     const LOGO_URL = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizpQoT6kqBzpylWZrjpl2Zys8H_DQcD-zCVk6j4_yQ8VuXc-OutUu9dz-WIc7A2Mhn_6GTnbAFbOl0gsQ2JXA-taVQVMHp9OcFRZm3E4zekxxa-5VClLalqplkq559A-Qh62DXM4rPWllIGKVLpO44knHVhn192iTZ10s8_HpyvSyrTDY2rBumTMx1zQly/s320/ss.jpeg";
 
-    const ATTENDANCE_URLS = {
-      "Class 6": [
-        { subject: "Maths", url: "https://script.google.com/macros/s/AKfycbyyqZm7-sr-uYmFVyzOnz0U_g1_7pPea2D2xXQAfWiY-VStZdgqVG7nWL79pOpGlBh0eA/exec" },
-        { subject: "Science", url: "https://script.google.com/macros/s/AKfycbw2uVMLpHBPxU0Ut5YeAUxTSsbUfs53J1rk3KqWB4glqdkTOBpAK7LpBfcQozAAoHNQ/exec" },
-        { subject: "English", url: "https://script.google.com/macros/s/AKfycbxK40FsOcOZZTrJs7zg3xSzqOLqani5n2zsImZfmPhklX2DZj5-mcW2A1lVqv9vGNTVeQ/exec" },
-        { subject: "Social", url: "https://script.google.com/macros/s/AKfycbzlsdJlgN0MeS-6giWhYBoidqvmzf0VNyLp3ViK7E6ePYIafpSJUfNWzglr4Gm4vTc/exec" },
-        { subject: "Nepali", url: "" }
-      ],
-      "Class 7": [
-        { subject: "Maths", url: "https://script.google.com/macros/s/AKfycby9Wj1C1e2CbPucNkxcb5Gd0MoA5B6lyQB5_WgrbszcmK_mMlCF3FMAnzmdtuuRSU29/exec" },
-        { subject: "Science", url: "https://script.google.com/macros/s/AKfycbwmKKVh0AgSZJ7eIEOyBmRIymTiueBurLLiH1LJOwECmJ7L9UxWxMionCSRRgS6b_Zw/exec" },
-        { subject: "English", url: "https://script.google.com/macros/s/AKfycbyVmorrXXvq5o85cYz1z0yxoyQV3utUnDUVzp58Co3iFDM0bAj9eN5FLG7BnvPiTBXLNg/exec" },
-        { subject: "Social", url: "https://script.google.com/macros/s/AKfycbxEhCXpryXw1pple9l1LN4EHda4rt5KwilciqZWaN0GSEaBzmOlj8cYpPyZhBRTww3E/exec" },
-        { subject: "Nepali", url: "https://script.google.com/macros/s/AKfycbxCh7Y_MKQx7k4v7kFEy34Nb010cCYvcAyD3HzxbfNVBa5Pi-e8S6xxjLWGHMzaBDRqEQ/exec" }
-      ],
-      "Class 8": [
-        { subject: "Maths", url: "https://script.google.com/macros/s/AKfycbxr3DXS3TfFpKbcA7BYhQh3FU2B3DLuMRQOKRkmi-EPKhKCwEiv3WJTEaChIbeayvK2sA/exec" },
-        { subject: "Science", url: "https://script.google.com/macros/s/AKfycbwueBqeUQL32U7Gg5jjO1yDc-j7av_GMBwOWVtFpOI1OeWKnP4OP0nYrKf8ISPyPR6GqA/exec" },
-        { subject: "English", url: "https://script.google.com/macros/s/AKfycbz1avkZ4vlN_JCI2SNnQkLUYMcdC59MSjJv1bLeLiFjnm0nnqYVSXKP7499OU89KdVC2Q/exec" },
-        { subject: "Social", url: "https://script.google.com/macros/s/AKfycbzZ1lQOqVdK34F57_TxFciVMq-L9VkX4US9FdgOLqhIBAJH2pgrivjUyr4zVnEYxZOOOw/exec" },
-        { subject: "Nepali", url: "https://script.google.com/macros/s/AKfycbyT8Xl5HO0fGUOCNltOhE3srCaSUs8Rx41m0ATnrsT1MYAjoCZ9lFF-2vxsC_S_8TuaPA/exec" }
-      ],
-      "Class 9": [
-        { subject: "Maths", url: "https://script.google.com/macros/s/AKfycbx7MShc0GRkJoCf_PIVTPRZrSBdW8ze7mCyqw5KcJttRSBEKChIt4EapF0U8STHiyRC/exec" },
-        { subject: "Science", url: "https://script.google.com/macros/s/AKfycbyHUgmU2I5LdRCqnYQMVTZw_L7ZW0yZhduKEzAQ6RX_245IeyqRhZQT9tAnS6Ne8XLM/exec" },
-        { subject: "English", url: "https://script.google.com/macros/s/AKfycbwT0PKrXFrgAADSKFh4gwTbzVglXtSkKslBeT2ePXP8nk6gfM3yTX1gulrRMTDHyieNLg/exec" },
-        { subject: "Social", url: "https://script.google.com/macros/s/AKfycbxXAuQQdgEYcU8gWdpIcpxtONtiSIrCk3oPAmMFmsqHegpmzv3ToRRheoFFNX-HkUW4/exec" },
-        { subject: "Nepali", url: "https://script.google.com/macros/s/AKfycbyQLHtbVyaRKZvP95oVnd0DeLFrqeAceeHE0BvHnIUvuicbrdGrUNwsSJaI5gIgICnU/exec" },
-        { subject: "Account", url: "https://script.google.com/macros/s/AKfycby4YCWaBq7-ZHH1pkXTi1czkfAnrPno2hUbV5MquHl8tIZ8L2FWfJQFRyZBwzv-wbP0ZA/exec" },
-        { subject: "Opt Maths", url: "" }
-      ],
-      "Class 10": [
-        { subject: "Maths", url: "https://script.google.com/macros/s/AKfycbwhyNUiXZYvAxw_a8zmP8d4HvZgjKtB774A7Q9ybUcFpZ_e-DrTnz_Nd9kg5Z8HQbhT/exec" },
-        { subject: "Science", url: "https://script.google.com/macros/s/AKfycbweapHLxJEI0CqiOc7Vh9btr66lvXQUjJi26GQM3ydkrbC42doIXiPI9rLSDJH1pn8DHA/exec" },
-        { subject: "English", url: "https://script.google.com/macros/s/AKfycbyxJi-FiECKB2cIt9R2Kpaeb2cHMwqvkpK_ML1DhVmtGnJaAxGIyI1OBYYivcZa9PEC/exec" },
-        { subject: "Social", url: "https://script.google.com/macros/s/AKfycbwMsTO7BvnJz4NYjbrQi1QODeVbVUsyLgrpBgpnHoVo_EOq06y3mB37XNqqp9ehlmX8/exec" },
-        { subject: "Nepali", url: "https://script.google.com/macros/s/AKfycbzcSExjma0qmijrnmOkMEWK8BamLPIOZfdF8KAVw7ETruUR8ju-4J7aV8Zkhb9eAXkk/exec" },
-        { subject: "Opt Maths", url: "https://script.google.com/macros/s/AKfycbwH2CTQc3kH6gsEQ_2XAnOizXUPowDsZU5kOxSD5wW6JREQFo4gbPt02_YIpEJTRiC0/exec" },
-        { subject: "Economics", url: "https://script.google.com/macros/s/AKfycbxc3sh6IibHHzdYtFjJEnXB73lxE11V4HZyvy7XZNIzc_GQiNBNFgpGeYHQdEE79a_Y/exec" }
-      ]
-    };
-
     let currentTeacher = null;
+    let parsedAttendanceLinks = [];
+    let activeAttFilter = "ALL";
+    let currentNotifications = [];
+    let tabHistory = ["classes"];
 
     // =========================================================================
     // ENTRY VIEW SWITCHING (LOGIN vs NEW REGISTRATION)
@@ -1200,25 +1480,41 @@
     }
 
     // =========================================================================
-    // DASHBOARD TAB SWITCHING
+    // DASHBOARD TAB SWITCHING & BACK BUTTON HISTORY
     // =========================================================================
-    function switchDashboardTab(tab) {
+    function switchDashboardTab(tab, pushHistory = true) {
       const map = {
         classes: { btn: "navClassesBtn", panel: "modClasses" },
         attendance: { btn: "navAttendanceBtn", panel: "modAttendance" },
         agreement: { btn: "navAgreementBtn", panel: "modAgreement" },
         idcard: { btn: "navIdCardBtn", panel: "modIdCard" }
       };
+      if (!map[tab]) return;
+
       Object.values(map).forEach(({ btn, panel }) => {
         document.getElementById(btn).classList.remove("active");
         document.getElementById(panel).classList.remove("active-module");
       });
       document.getElementById(map[tab].btn).classList.add("active");
       document.getElementById(map[tab].panel).classList.add("active-module");
+
+      if (pushHistory && tabHistory[tabHistory.length - 1] !== tab) {
+        tabHistory.push(tab);
+      }
+    }
+
+    function handleBackButton() {
+      if (tabHistory.length > 1) {
+        tabHistory.pop();
+        const prevTab = tabHistory[tabHistory.length - 1];
+        switchDashboardTab(prevTab, false);
+      } else {
+        logoutView();
+      }
     }
 
     // =========================================================================
-    // TEACHER LOGIN / VERIFICATION (from teacher id.html)
+    // TEACHER LOGIN (NAME + PHONE + PASSWORD + PIN)
     // =========================================================================
     const lookupForm = document.getElementById("lookupForm");
     const lookupBtn = document.getElementById("lookupBtn");
@@ -1228,7 +1524,7 @@
       e.preventDefault();
       lookupAlert.style.display = "none";
       lookupBtn.disabled = true;
-      lookupBtn.textContent = "Verifying Record...";
+      lookupBtn.textContent = "Verifying Credentials...";
 
       try {
         const res = await fetch(PROFILE_SCRIPT_URL, {
@@ -1238,7 +1534,9 @@
           body: JSON.stringify({
             action: "lookupTeacher",
             name: document.getElementById("lookupName").value.trim(),
-            phone: document.getElementById("lookupPhone").value.trim()
+            phone: document.getElementById("lookupPhone").value.trim(),
+            password: document.getElementById("lookupPassword").value.trim(),
+            pin: document.getElementById("lookupPin").value.trim()
           })
         });
 
@@ -1246,7 +1544,7 @@
         if (result.success && result.teacher) {
           openVerifiedPortal(result.teacher);
         } else {
-          showLookupErr(result.message || "Teacher record not found.");
+          showLookupErr(result.message || "Teacher record not found or invalid credentials.");
         }
       } catch (err) {
         showLookupErr("Connection Error: " + err.message);
@@ -1264,6 +1562,10 @@
 
     async function openVerifiedPortal(t) {
       currentTeacher = t;
+      tabHistory = ["classes"];
+
+      // Hide top header/nav/strips after login
+      document.body.classList.add("logged-in-mode");
       document.getElementById("portalEntryView").style.display = "none";
       document.getElementById("portalDashboard").style.display = "block";
 
@@ -1271,32 +1573,280 @@
       document.getElementById("topTeacherName").textContent = valOrDash(t.name);
       document.getElementById("topTeacherPhone").textContent = valOrDash(t.phone);
       document.getElementById("topTeacherNo").textContent = valOrDash(t.teacher_no);
+      document.getElementById("topTeacherId").textContent = valOrDash(t.teacher_id);
       document.getElementById("topTeacherSubject").textContent = valOrDash(t.subject);
+
+      // Hide Read-Only Profile Data by default
+      setReadonlyProfileVisible(false);
+
+      // Render Notifications & auto pop-up if notifications exist
+      setupNotifications(t.teacher_warning, true);
+
+      // Render Dynamic Attendance Links (Col AD)
+      renderAttendanceFromSheet(t.attendance);
 
       // Render Profile, Agreement & ID Card
       renderTeacherRecord(t);
 
-      // Pre-fill Class Links Portal & auto-search Today's Classes
+      // Pre-fill hidden class filters & auto-load Today's classes
       document.getElementById("cls_phone").value = t.phone || "";
       document.getElementById("cls_teacher").value = t.name || "";
-      switchDashboardTab("classes");
+      document.getElementById("clsMoreFilters").classList.remove("open");
+      document.getElementById("clsMoreDotsBtn").classList.remove("active");
+      switchDashboardTab("classes", false);
 
       await clsEnsureInitialized();
-      clsFindClasses();
+      if (clsTodayDate) {
+        await clsSelectQuickDate(clsTodayDate, 0, true);
+      } else {
+        clsFindClasses();
+      }
     }
 
     function logoutView() {
       currentTeacher = null;
+      parsedAttendanceLinks = [];
+      currentNotifications = [];
+      activeAttFilter = "ALL";
+      tabHistory = ["classes"];
+
+      // Restore top header/nav/strips
+      document.body.classList.remove("logged-in-mode");
       document.getElementById("portalDashboard").style.display = "none";
       document.getElementById("portalEntryView").style.display = "block";
       switchEntryMode("login");
       lookupForm.reset();
+      lookupAlert.style.display = "none";
       document.getElementById("cls_results").innerHTML = "";
+      closeNotificationModal();
       closeAttendanceFrame();
+      setReadonlyProfileVisible(false);
     }
 
     // =========================================================================
-    // NEW TEACHER REGISTRATION (from teacher darta.html)
+    // NOTIFICATIONS / TEACHER WARNINGS POP-UP MODAL (COL AH)
+    // =========================================================================
+    function parseNotifications(raw) {
+      const str = String(raw || "").trim();
+      if (!str) return [];
+      const items = str.includes("|||") ? str.split("|||") : str.split(/\r?\n+/);
+      return items.map(s => s.trim()).filter(Boolean);
+    }
+
+    function setupNotifications(rawWarning, autoOpenIfAny) {
+      currentNotifications = parseNotifications(rawWarning);
+      const countEl = document.getElementById("topNotifCount");
+      const btnEl = document.getElementById("topNotifBtn");
+
+      countEl.textContent = String(currentNotifications.length);
+      if (currentNotifications.length > 0) {
+        btnEl.classList.add("has-warn");
+        if (autoOpenIfAny) {
+          openNotificationModal();
+        }
+      } else {
+        btnEl.classList.remove("has-warn");
+      }
+    }
+
+    function openNotificationModal() {
+      const bodyEl = document.getElementById("notifModalBody");
+      const titleEl = document.getElementById("notifModalTitle");
+
+      titleEl.textContent = `🔔 Admin Notifications (${currentNotifications.length})`;
+
+      if (currentNotifications.length > 0) {
+        bodyEl.innerHTML = currentNotifications.map((msg, idx) => `
+          <div class="notif-item">
+            <span class="notif-num">${idx + 1}</span>
+            <span>${escapeHtml(msg)}</span>
+          </div>
+        `).join("");
+      } else {
+        bodyEl.innerHTML = `
+          <div class="notif-empty-msg">
+            ✅ No active notifications or warnings from Admin.
+          </div>
+        `;
+      }
+
+      document.getElementById("notifModalOverlay").classList.add("open");
+    }
+
+    function closeNotificationModal() {
+      document.getElementById("notifModalOverlay").classList.remove("open");
+    }
+
+    // =========================================================================
+    // READ-ONLY PROFILE TOGGLE (HIDDEN BY DEFAULT)
+    // =========================================================================
+    function setReadonlyProfileVisible(show) {
+      const panel = document.getElementById("readonlyProfilePanel");
+      const btn = document.getElementById("toggleReadonlyBtn");
+      if (show) {
+        panel.classList.add("show");
+        btn.textContent = "🙈 Hide Teacher Profile Data";
+      } else {
+        panel.classList.remove("show");
+        btn.textContent = "👁️ Show Teacher Profile Data";
+      }
+    }
+
+    function toggleReadonlyProfile() {
+      const panel = document.getElementById("readonlyProfilePanel");
+      setReadonlyProfileVisible(!panel.classList.contains("show"));
+    }
+
+    // =========================================================================
+    // DYNAMIC ATTENDANCE LINKS (COL AD - SUPPORTS MULTIPLE LINKS)
+    // =========================================================================
+    function parseAttendanceLinks(raw) {
+      const str = String(raw || "").trim();
+      if (!str) return [];
+
+      const chunks = str.includes("|||") ? str.split("|||") : str.split(/\r?\n+/);
+      const results = [];
+
+      chunks.forEach((chunk) => {
+        const c = chunk.trim();
+        if (!c) return;
+
+        if (c.includes("^^^")) {
+          const parts = c.split("^^^");
+          const className = (parts[0] || "").trim();
+          const subject = (parts[1] || "").trim();
+          const url = (parts.slice(2).join("^^^") || "").trim();
+          if (url) {
+            results.push({
+              className: className || "General",
+              subject: subject || "Attendance",
+              url
+            });
+          }
+        } else {
+          const subChunks = c.includes(",") ? c.split(",") : [c];
+          subChunks.forEach((sc) => {
+            const urlOnly = sc.trim();
+            if (!urlOnly) return;
+            results.push({
+              className: "Assigned Class",
+              subject: "Attendance Link " + (results.length + 1),
+              url: urlOnly
+            });
+          });
+        }
+      });
+
+      return results;
+    }
+
+    function renderAttendanceFromSheet(rawAttendance) {
+      parsedAttendanceLinks = parseAttendanceLinks(rawAttendance);
+      activeAttFilter = "ALL";
+      closeAttendanceFrame();
+
+      document.getElementById("attCountBadge").textContent =
+        `${parsedAttendanceLinks.length} ${parsedAttendanceLinks.length === 1 ? "Link" : "Links"} Assigned`;
+
+      renderAttendanceClassTabs();
+      renderAttendanceCards();
+    }
+
+    function renderAttendanceClassTabs() {
+      const tabsEl = document.getElementById("attClassTabs");
+      if (parsedAttendanceLinks.length === 0) {
+        tabsEl.innerHTML = "";
+        return;
+      }
+
+      const uniqueClasses = Array.from(new Set(parsedAttendanceLinks.map(item => item.className)));
+      if (uniqueClasses.length <= 1) {
+        tabsEl.innerHTML = "";
+        return;
+      }
+
+      const buttons = [`ALL`, ...uniqueClasses];
+      tabsEl.innerHTML = buttons.map(cls => {
+        const label = cls === "ALL" ? `All (${parsedAttendanceLinks.length})` : escapeHtml(cls);
+        const activeClass = activeAttFilter === cls ? "active" : "";
+        return `<button type="button" class="att-class-btn ${activeClass}" onclick="filterAttendanceClass('${escapeAttr(cls)}')">${label}</button>`;
+      }).join("");
+    }
+
+    function filterAttendanceClass(cls) {
+      activeAttFilter = cls;
+      renderAttendanceClassTabs();
+      renderAttendanceCards();
+    }
+
+    function renderAttendanceCards() {
+      const grid = document.getElementById("attSubjectsGrid");
+
+      if (parsedAttendanceLinks.length === 0) {
+        grid.innerHTML = `
+          <div class="att-empty-box" style="grid-column: 1 / -1;">
+            No attendance link has been assigned to your sheet record (Column AD) yet.<br>
+            Please contact Admin to assign your Class/Subject Attendance links.
+          </div>
+        `;
+        return;
+      }
+
+      const indexedList = parsedAttendanceLinks
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => activeAttFilter === "ALL" || item.className === activeAttFilter);
+
+      grid.innerHTML = indexedList.map(({ item, idx }) => {
+        const safeUrl = sanitizeUrl(item.url);
+        return `
+          <div class="att-subject-card">
+            <div>
+              <h4>${escapeHtml(item.className)} — ${escapeHtml(item.subject)}</h4>
+              <div class="att-url-preview" title="${escapeAttr(safeUrl)}">${escapeHtml(safeUrl)}</div>
+            </div>
+            <div class="att-actions">
+              <button type="button" class="btn-red" style="padding:7px 12px; font-size:12.5px;" onclick="openAttendanceFrameByIndex(${idx})">Load Here</button>
+              <a href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-yellow" style="padding:7px 12px; font-size:12.5px; text-decoration:none;">Open Tab ↗</a>
+              <button type="button" class="btn-outline" style="padding:7px 10px; font-size:12px;" onclick="copyAttendanceLink(${idx}, this)">Copy</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openAttendanceFrameByIndex(idx) {
+      const item = parsedAttendanceLinks[idx];
+      if (!item) return;
+      const safeUrl = sanitizeUrl(item.url);
+      const wrap = document.getElementById("attFrameWrap");
+      document.getElementById("attFrameTitle").textContent = `${item.className} — ${item.subject} Attendance Portal`;
+      document.getElementById("attExternalLink").href = safeUrl;
+      document.getElementById("attIframe").src = safeUrl;
+      wrap.style.display = "block";
+      wrap.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function closeAttendanceFrame() {
+      const wrap = document.getElementById("attFrameWrap");
+      wrap.style.display = "none";
+      document.getElementById("attIframe").src = "about:blank";
+    }
+
+    async function copyAttendanceLink(idx, btnEl) {
+      const item = parsedAttendanceLinks[idx];
+      if (!item) return;
+      try {
+        await navigator.clipboard.writeText(item.url);
+        const oldText = btnEl.textContent;
+        btnEl.textContent = "Copied!";
+        setTimeout(() => { btnEl.textContent = oldText; }, 1500);
+      } catch (e) {
+        alert("Link: " + item.url);
+      }
+    }
+
+    // =========================================================================
+    // NEW TEACHER REGISTRATION
     // =========================================================================
     const teacherForm = document.getElementById("teacherForm");
     const submitRegBtn = document.getElementById("submitRegBtn");
@@ -1362,7 +1912,7 @@
     }
 
     // =========================================================================
-    // PROFILE, AGREEMENT & ID CARD RENDERING (from teacher id.html)
+    // PROFILE, AGREEMENT & ID CARD RENDERING
     // =========================================================================
     function valOrDash(v) { return (v && String(v).trim() !== "") ? v : "—"; }
 
@@ -1384,6 +1934,7 @@
       const fields = [
         ["Submission Date", t.date],
         ["Teacher No (Admin)", t.teacher_no],
+        ["Teacher ID (Admin)", t.teacher_id],
         ["Full Name", t.name],
         ["DOB (B.S.)", t.dob_bs],
         ["DOB (A.D.)", t.dob_ad],
@@ -1392,7 +1943,7 @@
         ["PAN No", t.pan_no],
         ["Phone No", t.phone],
         ["Email Address", t.email],
-        ["Address (Col I)", t.address],
+        ["Address", t.address],
         ["Subject", t.subject],
         ["Primary Subject", t.primary_subject],
         ["Highest Qualification", t.qualification],
@@ -1410,20 +1961,22 @@
         ["Account Number", t.account_number],
         ["Certificate Type (Admin)", t.certificate_type],
         ["Authorized Signatory (Admin)", t.authorized_signatory],
-        ["Total Hours Taught (Admin)", t.total_hours_taught]
+        ["Total Hours Taught (Admin)", t.total_hours_taught],
+        ["Notifications / Warning (Admin)", t.teacher_warning]
       ];
 
       document.getElementById("readonlyGrid").innerHTML = fields.map(([k, v]) => `
         <div class="info-item">
-          <div class="lbl">${k}</div>
-          <div class="val">${valOrDash(v)}</div>
+          <div class="lbl">${escapeHtml(k)}</div>
+          <div class="val">${escapeHtml(valOrDash(v))}</div>
         </div>
       `).join("");
 
       const subjectText = `${valOrDash(t.subject)} (${valOrDash(t.primary_subject)})`;
       const bankText = `${valOrDash(t.bank_name)} | Holder: ${valOrDash(t.account_holder)} | A/C: ${valOrDash(t.account_number)}`;
+      const displayId = t.teacher_id || t.teacher_no || "Pending";
 
-      document.getElementById("agrRef").textContent = valOrDash(t.teacher_no);
+      document.getElementById("agrRef").textContent = valOrDash(t.teacher_no || t.teacher_id);
       document.getElementById("agrDate").textContent = valOrDash(t.agreement_date);
       document.getElementById("agrName").textContent = valOrDash(t.name);
       document.getElementById("agrAddr").textContent = valOrDash(t.address);
@@ -1446,7 +1999,7 @@
 
       document.getElementById("agrAuthSign").textContent = valOrDash(t.authorized_signatory);
       document.getElementById("agrSigTeacher").textContent = valOrDash(t.name);
-      document.getElementById("agrSigId").textContent = valOrDash(t.teacher_no);
+      document.getElementById("agrSigId").textContent = displayId;
       document.getElementById("agrSigDate").textContent = valOrDash(t.agreement_date);
 
       const initials = getInitials(t.name);
@@ -1472,20 +2025,20 @@
               </div>
 
               <div class="idc-photo-wrap">
-                <div class="idc-photo-frame" id="idcPhotoFrame">${initials}</div>
+                <div class="idc-photo-frame" id="idcPhotoFrame">${escapeHtml(initials)}</div>
               </div>
 
               <div class="idc-name-block">
-                <div class="idc-name">${valOrDash(t.name)}</div>
-                <div class="idc-role">${roleLabel}</div>
+                <div class="idc-name">${escapeHtml(valOrDash(t.name))}</div>
+                <div class="idc-role">${escapeHtml(roleLabel)}</div>
               </div>
 
               <div class="idc-details">
-                <div class="idc-row"><span>Teacher ID:</span><span>${t.teacher_no || "Pending"}</span></div>
-                <div class="idc-row"><span>Address:</span><span>${teacherAddress}</span></div>
-                <div class="idc-row"><span>Phone No:</span><span>${valOrDash(t.phone)}</span></div>
-                <div class="idc-row"><span>Duration:</span><span>${durationStr}</span></div>
-                <div class="idc-row"><span>Hours Taught:</span><span>${valOrDash(t.total_hours_taught)}</span></div>
+                <div class="idc-row"><span>Teacher ID:</span><span>${escapeHtml(displayId)}</span></div>
+                <div class="idc-row"><span>Address:</span><span>${escapeHtml(teacherAddress)}</span></div>
+                <div class="idc-row"><span>Phone No:</span><span>${escapeHtml(valOrDash(t.phone))}</span></div>
+                <div class="idc-row"><span>Duration:</span><span>${escapeHtml(durationStr)}</span></div>
+                <div class="idc-row"><span>Hours Taught:</span><span>${escapeHtml(valOrDash(t.total_hours_taught))}</span></div>
               </div>
             </div>
 
@@ -1495,7 +2048,7 @@
                 <div>Pokhara, Nepal</div>
               </div>
               <div class="idc-sign">
-                <div class="idc-sign-line">${t.authorized_signatory || "Authorized Signatory"}</div>
+                <div class="idc-sign-line">${escapeHtml(t.authorized_signatory || "Authorized Signatory")}</div>
               </div>
             </div>
           </div>
@@ -1509,13 +2062,14 @@
               </div>
 
               <div class="idc-details" style="margin-top: 8px;">
-                <div class="idc-row"><span>Full Name:</span><span>${valOrDash(t.name)}</span></div>
-                <div class="idc-row"><span>Address:</span><span>${teacherAddress}</span></div>
-                <div class="idc-row"><span>Qualification:</span><span>${valOrDash(t.qualification)}</span></div>
-                <div class="idc-row"><span>Email:</span><span>${valOrDash(t.email)}</span></div>
-                <div class="idc-row"><span>Start Date:</span><span>${valOrDash(t.starting_date)}</span></div>
-                <div class="idc-row"><span>End Date:</span><span>${valOrDash(t.ending_date)}</span></div>
-                <div class="idc-row"><span>Teaching Duration:</span><span>${valOrDash(t.contract_duration)}</span></div>
+                <div class="idc-row"><span>Full Name:</span><span>${escapeHtml(valOrDash(t.name))}</span></div>
+                <div class="idc-row"><span>Teacher No:</span><span>${escapeHtml(valOrDash(t.teacher_no))}</span></div>
+                <div class="idc-row"><span>Address:</span><span>${escapeHtml(teacherAddress)}</span></div>
+                <div class="idc-row"><span>Qualification:</span><span>${escapeHtml(valOrDash(t.qualification))}</span></div>
+                <div class="idc-row"><span>Email:</span><span>${escapeHtml(valOrDash(t.email))}</span></div>
+                <div class="idc-row"><span>Start Date:</span><span>${escapeHtml(valOrDash(t.starting_date))}</span></div>
+                <div class="idc-row"><span>End Date:</span><span>${escapeHtml(valOrDash(t.ending_date))}</span></div>
+                <div class="idc-row"><span>Teaching Duration:</span><span>${escapeHtml(valOrDash(t.contract_duration))}</span></div>
               </div>
             </div>
 
@@ -1528,7 +2082,7 @@
               <div>
                 <div class="idc-barcode"></div>
                 <div style="text-align:center; font-size:10px; font-weight:700; color:#991B1B; letter-spacing:1.5px;">
-                  ${t.teacher_no || "SS-ONLINE-TEACHER"}
+                  ${escapeHtml(displayId !== "Pending" ? displayId : "SS-ONLINE-TEACHER")}
                 </div>
               </div>
             </div>
@@ -1617,7 +2171,7 @@
     }
 
     // =========================================================================
-    // ONLINE CLASS LINKS MODULE (from teacher.html)
+    // ONLINE CLASS LINKS MODULE (AUTO-LOAD + 3-DOT MORE FILTERS)
     // =========================================================================
     const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -1625,6 +2179,14 @@
 
     let clsLoadedMonth = "";
     let clsInitialized = false;
+    let clsTodayDate = null;
+
+    function toggleMoreClassFilters() {
+      const panel = document.getElementById("clsMoreFilters");
+      const btn = document.getElementById("clsMoreDotsBtn");
+      panel.classList.toggle("open");
+      btn.classList.toggle("active");
+    }
 
     async function clsCallApi(action, data = {}) {
       if (typeof google !== "undefined" && google.script && google.script.run) {
@@ -1705,18 +2267,25 @@
         daySel.appendChild(opt);
       }
 
-      monthSel.addEventListener("change", () => {
+      monthSel.addEventListener("change", async () => {
         clsSyncButtonHighlight();
-        clsLoadMeta();
+        await clsLoadMeta();
+        clsFindClasses();
       });
-      daySel.addEventListener("change", clsSyncButtonHighlight);
+      daySel.addEventListener("change", () => {
+        clsSyncButtonHighlight();
+        clsFindClasses();
+      });
+      document.getElementById("cls_className").addEventListener("change", clsFindClasses);
+      document.getElementById("cls_subject").addEventListener("change", clsFindClasses);
 
       const { date: today, source } = await fetchOnlineDate();
+      clsTodayDate = today;
+
       document.getElementById("onlineDatePill").textContent =
         `🕒 ${source} Date: ${SHORT_DAYS[today.getDay()]}, ${SHORT_MONTHS[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}`;
 
       clsBuildDateButtons(today);
-      await clsSelectQuickDate(today, 0, false);
     }
 
     function clsBuildDateButtons(baseDate) {
@@ -1762,7 +2331,9 @@
       if (autoSearch) {
         const phone = document.getElementById("cls_phone").value.trim();
         const teacher = document.getElementById("cls_teacher").value.trim();
-        if (phone || teacher) clsFindClasses();
+        if (phone || teacher) {
+          await clsFindClasses();
+        }
       }
     }
 
@@ -1780,14 +2351,12 @@
 
     async function clsLoadMeta() {
       const month = document.getElementById("cls_month").value;
-      clsSetStatus("Loading classes & subjects...");
       try {
         const res = await clsCallApi("getTeacherMeta", { month });
         if (!res.success) { clsSetStatus(res.message); return; }
         clsLoadedMonth = month;
         clsFillSelect("cls_className", res.classes, "All Classes");
         clsFillSelect("cls_subject", res.subjects, "All Subjects");
-        clsSetStatus("Ready");
       } catch (err) {
         clsSetStatus("Error loading data: " + err.message);
       }
@@ -1809,12 +2378,9 @@
     async function clsFindClasses() {
       const phone = document.getElementById("cls_phone").value.trim();
       const teacher = document.getElementById("cls_teacher").value.trim();
-      if (!phone && !teacher) {
-        alert("Please type your Phone Number or Teacher Name.");
-        return;
-      }
+      if (!phone && !teacher) return;
 
-      clsSetStatus("Searching for class links...");
+      clsSetStatus("Loading classes...");
       const payload = {
         month: document.getElementById("cls_month").value,
         day: document.getElementById("cls_day").value,
@@ -1833,7 +2399,7 @@
           return;
         }
         clsRenderResults(res.records);
-        clsSetStatus(`Found ${res.records.length} matching subject(s) for ${payload.month} ${payload.day}.`);
+        clsSetStatus(`Showing ${res.records.length} subject(s) for ${payload.month} ${payload.day}.`);
       } catch (err) {
         clsSetStatus("Error: " + err.message);
       }
@@ -1862,7 +2428,7 @@
                   <span class="slot-letter">🔹 Link ${escapeHtml(link.letter)}</span>
                   <span class="slot-time">🕒 [${escapeHtml(link.time)}]</span>
                 </div>
-                <a class="join-btn" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">
+                <a class="join-btn" href="${escapeAttr(sanitizeUrl(link.url))}" target="_blank" rel="noopener noreferrer">
                   Join Class →
                 </a>
               </div>
@@ -1872,17 +2438,26 @@
       `).join("");
     }
 
-    function clsResetFilters() {
+    async function clsResetFilters() {
       document.getElementById("cls_phone").value = currentTeacher ? (currentTeacher.phone || "") : "";
       document.getElementById("cls_teacher").value = currentTeacher ? (currentTeacher.name || "") : "";
       document.getElementById("cls_className").value = "";
       document.getElementById("cls_subject").value = "";
       document.getElementById("cls_timeQuery").value = "";
-      document.getElementById("cls_results").innerHTML = "";
-      clsSetStatus("");
+      if (clsTodayDate) {
+        await clsSelectQuickDate(clsTodayDate, 0, true);
+      } else {
+        clsFindClasses();
+      }
     }
 
     function clsSetStatus(msg) { document.getElementById("cls_statusText").textContent = msg; }
+
+    function sanitizeUrl(url) {
+      const u = String(url || "").trim();
+      if (/^https?:\/\//i.test(u)) return u;
+      return "https://" + u.replace(/^\/+/, "");
+    }
 
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, m => ({
@@ -1890,69 +2465,9 @@
       }[m]));
     }
 
-    // =========================================================================
-    // ATTENDANCE HUB (CLASS 6 - 10 APPS SCRIPT URLS)
-    // =========================================================================
-    let activeAttClass = "Class 6";
-
-    function initAttendanceHub() {
-      const tabsEl = document.getElementById("attClassTabs");
-      tabsEl.innerHTML = Object.keys(ATTENDANCE_URLS).map(cls => `
-        <button type="button" class="att-class-btn ${cls === activeAttClass ? 'active' : ''}" onclick="selectAttClass('${cls}')">${cls}</button>
-      `).join("");
-      renderAttendanceSubjects();
+    function escapeAttr(str) {
+      return escapeHtml(str);
     }
-
-    function selectAttClass(cls) {
-      activeAttClass = cls;
-      initAttendanceHub();
-    }
-
-    function renderAttendanceSubjects() {
-      const grid = document.getElementById("attSubjectsGrid");
-      const items = ATTENDANCE_URLS[activeAttClass] || [];
-      grid.innerHTML = items.map(item => {
-        if (!item.url) {
-          return `
-            <div class="att-subject-card disabled">
-              <div>
-                <h4>${activeAttClass} — ${escapeHtml(item.subject)}</h4>
-                <p style="font-size:12px; color:#64748B; margin-top:4px;">Script URL not configured yet.</p>
-              </div>
-            </div>
-          `;
-        }
-        return `
-          <div class="att-subject-card">
-            <div>
-              <h4>${activeAttClass} — ${escapeHtml(item.subject)}</h4>
-              <p style="font-size:12px; color:#64748B; margin-top:4px;">Attendance Apps Script</p>
-            </div>
-            <div class="att-actions">
-              <button type="button" class="btn-red" style="padding:7px 12px; font-size:12.5px;" onclick="openAttendanceFrame('${activeAttClass}', '${escapeHtml(item.subject)}', '${item.url}')">Load Here</button>
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-yellow" style="padding:7px 12px; font-size:12.5px; text-decoration:none;">Open Tab ↗</a>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openAttendanceFrame(cls, subject, url) {
-      const wrap = document.getElementById("attFrameWrap");
-      document.getElementById("attFrameTitle").textContent = `${cls} — ${subject} Attendance Portal`;
-      document.getElementById("attExternalLink").href = url;
-      document.getElementById("attIframe").src = url;
-      wrap.style.display = "block";
-      wrap.scrollIntoView({ behavior: "smooth" });
-    }
-
-    function closeAttendanceFrame() {
-      const wrap = document.getElementById("attFrameWrap");
-      wrap.style.display = "none";
-      document.getElementById("attIframe").src = "about:blank";
-    }
-
-    initAttendanceHub();
   </script>
 </body>
 </html>

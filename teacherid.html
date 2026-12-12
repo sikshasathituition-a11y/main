@@ -1,3 +1,4 @@
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,7 +28,7 @@
     body { background: var(--bg); color: var(--text); line-height: 1.55; }
 
     /* =======================================================
-       GLOBAL PORTAL HEADER & NAVIGATION (HIDDEN AFTER LOGIN)
+       GLOBAL PORTAL HEADER & NAVIGATION
        ======================================================= */
     .top-strip { background: var(--red-dark); color: #FEF08A; font-size: 12px; padding: 6px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-weight: 600; }
     .gov-header {
@@ -47,16 +48,6 @@
     .nav-bar { background: linear-gradient(90deg, var(--red-dark), var(--red)); padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .nav-badge { background: var(--yellow); color: var(--red-dark); padding: 3px 12px; border-radius: 4px; font-size: 12px; font-weight: 800; }
     .nav-note { color: #FEF9C3; font-size: 13px; font-weight: 600; }
-
-    /* Hide top headers after login */
-    body.logged-in-mode .top-strip,
-    body.logged-in-mode .gov-header,
-    body.logged-in-mode .nav-bar {
-      display: none !important;
-    }
-    body.logged-in-mode .portal-container {
-      margin-top: 14px;
-    }
 
     .portal-container { max-width: 1020px; margin: 26px auto; padding: 0 16px 50px; }
 
@@ -123,7 +114,7 @@
     .alert.error { display: block; background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
 
     /* =======================================================
-       UNIFIED DASHBOARD TOP BAR, ICON BUTTONS & MODAL
+       UNIFIED DASHBOARD, NOTIFICATIONS & MODULE TABS
        ======================================================= */
     #portalDashboard { display: none; }
 
@@ -131,159 +122,94 @@
       background: #fff;
       border: 2px solid var(--yellow);
       border-left: 6px solid var(--red);
-      padding: 12px 16px;
-      border-radius: 10px;
-      margin-bottom: 16px;
+      padding: 14px 20px;
+      border-radius: 8px;
+      margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
     }
-    .action-bar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .back-btn {
+
+    .notif-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      background: #FEF9C3;
-      color: var(--red-dark);
-      border: 1.5px solid var(--gold);
-      padding: 7px 13px;
-      border-radius: 7px;
-      font-size: 13.5px;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
-    }
-    .back-btn:hover { background: var(--yellow); }
-
-    .action-bar-icons {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .icon-btn {
-      position: relative;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1.5px solid var(--red);
-      background: #FFFBEB;
+      border: 1.5px solid var(--gold);
+      background: #FEF9C3;
       color: var(--red-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: 0.18s ease;
     }
-    .icon-btn:hover { background: #FEF08A; transform: translateY(-1px); }
-    .icon-btn.has-warn {
+    .notif-pill.has-warn {
       background: #FEE2E2;
       border-color: #DC2626;
       color: #991B1B;
       animation: pulseWarn 2s infinite;
     }
-    .icon-badge {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      min-width: 19px;
-      height: 19px;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: #DC2626;
-      color: #FEF08A;
-      font-size: 11px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid #fff;
-    }
-    .logout-icon-btn {
-      background: #FEF2F2;
-      border-color: #B91C1C;
-      color: #991B1B;
-    }
-    .logout-icon-btn:hover {
-      background: #DC2626;
-      color: #FFFFFF;
-    }
-
     @keyframes pulseWarn {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.32); }
-      50% { box-shadow: 0 0 0 7px rgba(220, 38, 38, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.28); }
+      50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
     }
 
-    /* Notification Pop-up Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.62);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 9999;
-    }
-    .modal-overlay.open { display: flex; }
-    .notif-modal {
-      background: #FFFFFF;
-      width: 100%;
-      max-width: 540px;
-      border-radius: 12px;
-      border: 2.5px solid var(--red);
-      border-top: 7px solid var(--yellow);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
-      overflow: hidden;
-      animation: popIn 0.2s ease-out;
-    }
-    @keyframes popIn {
-      from { transform: scale(0.93); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    .notif-modal-head {
-      background: linear-gradient(135deg, #991B1B, #DC2626);
-      color: #FEF08A;
+    /* Notification / Teacher Warning Banner */
+    .notif-panel {
+      background: #FFFDF5;
+      border: 2px solid #DC2626;
+      border-left: 7px solid #DC2626;
+      border-radius: 8px;
       padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(185, 28, 28, 0.1);
+      display: none;
+    }
+    .notif-panel.is-empty {
+      border-color: #86EFAC;
+      border-left-color: #16A34A;
+      background: #F0FDF4;
+      box-shadow: none;
+    }
+    .notif-panel-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
     }
-    .notif-modal-head h3 { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .modal-x-btn {
-      background: rgba(255,255,255,0.16);
-      border: 1px solid #FEF08A;
-      color: #FEF08A;
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      font-size: 16px;
+    .notif-panel-title {
+      font-size: 15px;
       font-weight: 800;
-      cursor: pointer;
+      color: #991B1B;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .modal-x-btn:hover { background: #FACC15; color: #7F1D1D; }
-    .notif-modal-body {
-      padding: 18px;
-      max-height: 60vh;
-      overflow-y: auto;
+    .notif-panel.is-empty .notif-panel-title { color: #166534; margin-bottom: 0; }
+    .notif-count-badge {
+      background: #DC2626;
+      color: #FEF08A;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .notif-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      background: #FFFDF7;
+      gap: 8px;
     }
     .notif-item {
       background: #FEF2F2;
       border: 1px solid #FCA5A5;
-      border-left: 5px solid #B91C1C;
-      border-radius: 7px;
-      padding: 10px 12px;
+      border-left: 4px solid #B91C1C;
+      border-radius: 6px;
+      padding: 9px 12px;
       font-size: 13.5px;
       font-weight: 600;
       color: #7F1D1D;
@@ -306,27 +232,10 @@
       flex-shrink: 0;
       margin-top: 1px;
     }
-    .notif-empty-msg {
-      background: #F0FDF4;
-      border: 1px solid #86EFAC;
-      color: #166534;
-      padding: 14px;
-      border-radius: 8px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 14px;
-    }
-    .notif-modal-foot {
-      padding: 12px 18px;
-      background: #FFFBEB;
-      border-top: 1px solid #FDE68A;
-      display: flex;
-      justify-content: flex-end;
-    }
 
     .main-tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 10px;
       margin-bottom: 20px;
     }
@@ -437,9 +346,9 @@
     .classes-wrap .cls-header {
       background: linear-gradient(135deg, #991b1b, #dc2626);
       color: #fff;
-      padding: 18px 22px;
+      padding: 20px 24px;
       border-radius: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       border-bottom: 5px solid #facc15;
       box-shadow: 0 6px 16px rgba(185, 28, 28, 0.22);
       display: flex;
@@ -448,13 +357,13 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-    .classes-wrap .cls-header h2 { margin: 0 0 4px; font-size: 1.4rem; color: #fef08a; }
-    .classes-wrap .cls-header p { margin: 0; opacity: 0.95; font-size: 0.9rem; }
+    .classes-wrap .cls-header h2 { margin: 0 0 4px; font-size: 1.45rem; color: #fef08a; }
+    .classes-wrap .cls-header p { margin: 0; opacity: 0.95; font-size: 0.92rem; }
     .classes-wrap .online-date-pill {
       background: rgba(254, 240, 138, 0.16);
       border: 1.5px solid #facc15;
       color: #fef08a;
-      padding: 7px 14px;
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 700;
@@ -463,12 +372,12 @@
       background: #ffffff;
       border: 1.5px solid #fde68a;
       border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
       box-shadow: 0 2px 8px rgba(180, 83, 9, 0.06);
     }
     .classes-wrap .date-strip-title {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #991b1b;
       margin-bottom: 10px;
@@ -476,36 +385,13 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-    }
-    .date-strip-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .more-dots-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1.5px solid #fcd34d;
-      background: #fef9c3;
-      color: #991b1b;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-weight: 900;
-      transition: 0.15s ease;
-    }
-    .more-dots-btn:hover, .more-dots-btn.active {
-      background: #dc2626;
-      color: #fef08a;
-      border-color: #dc2626;
+      gap: 6px;
     }
     .classes-wrap .date-buttons {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
       gap: 8px;
+      margin-bottom: 18px;
     }
     .classes-wrap .date-btn {
       background: #fef9c3;
@@ -532,16 +418,6 @@
     .classes-wrap .date-btn .d-label { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; }
     .classes-wrap .date-btn.active .d-label { color: #fef08a; }
     .classes-wrap .date-btn .d-num { font-size: 0.95rem; font-weight: 700; }
-
-    /* Hidden Advanced Filter Panel (toggled via three-dot button) */
-    .cls-more-filters {
-      display: none;
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1.5px dashed #fde68a;
-    }
-    .cls-more-filters.open { display: block; }
-
     .classes-wrap .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
     .classes-wrap label { display: block; font-size: 0.82rem; font-weight: 700; color: #991b1b; margin-bottom: 5px; }
     .classes-wrap input, .classes-wrap select {
@@ -554,21 +430,21 @@
       color: #1f2937;
     }
     .classes-wrap input:focus, .classes-wrap select:focus { outline: 2px solid #facc15; border-color: #dc2626; }
-    .classes-wrap .actions { margin-top: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .classes-wrap .actions { margin-top: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .classes-wrap button.action-btn {
       background: #dc2626;
       color: #fff;
       border: none;
-      padding: 10px 18px;
+      padding: 11px 22px;
       border-radius: 8px;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
     .classes-wrap button.action-btn:hover { background: #991b1b; }
     .classes-wrap button.action-btn.secondary { background: #facc15; color: #991b1b; }
     .classes-wrap button.action-btn.secondary:hover { background: #eab308; }
-    .classes-wrap .status { font-size: 0.88rem; color: #991b1b; font-weight: 700; margin-top: 10px; display: block; }
+    .classes-wrap .status { font-size: 0.9rem; color: #991b1b; font-weight: 600; }
     .classes-wrap .results-grid { display: grid; gap: 14px; }
     .classes-wrap .class-card {
       background: #ffffff;
@@ -745,7 +621,6 @@
     .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .readonly-panel {
-      display: none;
       background: #fff;
       border: 1px solid #CBD5E1;
       border-top: 4px solid var(--red);
@@ -753,7 +628,6 @@
       padding: 22px;
       margin-bottom: 22px;
     }
-    .readonly-panel.show { display: block; }
     .readonly-panel h3 { color: var(--red-dark); font-size: 16px; border-bottom: 2px solid var(--yellow); padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
     .ro-badge { background: var(--yellow-soft); color: var(--red-dark); font-size: 11px; padding: 3px 9px; border-radius: 4px; border: 1px solid var(--gold); font-weight: 800; }
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
@@ -906,6 +780,241 @@
     .idc-back-box { background: #FEFCE8; border: 1.5px solid #FACC15; border-left: 4px solid #DC2626; padding: 9px 11px; border-radius: 5px; margin-bottom: 10px; font-size: 11.5px; color: #450A0A; line-height: 1.45; }
     .idc-barcode { height: 30px; margin: 8px auto 4px; width: 85%; background: repeating-linear-gradient(90deg, #1E293B 0px, #1E293B 2px, #fff 2px, #fff 4px, #1E293B 4px, #1E293B 7px, #fff 7px, #fff 9px); }
 
+    /* =======================================================
+       MODULE 5: TEACHER NOTES UPLOAD PANEL (SCOPED)
+       ======================================================= */
+    .notes-wrap {
+      background: #fffdf5;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .notes-wrap .notes-header {
+      background: linear-gradient(135deg, #991b1b, #dc2626);
+      color: #fff;
+      padding: 18px 22px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      border-bottom: 5px solid #facc15;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .notes-wrap .notes-header h2 { color: #fef08a; font-size: 1.3rem; margin-bottom: 3px; }
+    .notes-wrap .notes-header p { font-size: 0.88rem; opacity: 0.95; }
+    .notes-wrap .notes-card {
+      background: #ffffff;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(234, 179, 8, 0.08);
+    }
+    .notes-wrap .notes-card h3 {
+      font-size: 1rem;
+      color: #7f1d1d;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .notes-wrap .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .notes-wrap label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #7f1d1d;
+      margin-bottom: 5px;
+    }
+    .notes-wrap select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #fde68a;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      outline: none;
+    }
+    .notes-wrap select:focus { border-color: #dc2626; }
+    .notes-wrap .notes-dropzone {
+      border: 2.5px dashed #f59e0b;
+      border-radius: 12px;
+      padding: 30px 16px;
+      text-align: center;
+      background: #fffbeb;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .notes-wrap .notes-dropzone:hover { border-color: #dc2626; background: #fef2f2; }
+    .notes-wrap .notes-dropzone.dragover {
+      border-color: #dc2626;
+      background: #fee2e2;
+      transform: scale(1.01);
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.45);
+    }
+    .notes-wrap .notes-staged-wrap { margin-top: 14px; display: none; }
+    .notes-wrap .notes-staged-wrap.has-files { display: block; }
+    .notes-wrap .notes-staged-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #991b1b;
+    }
+    .notes-wrap .notes-staged-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .notes-wrap .notes-staged-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fef9c3;
+      border: 1.5px solid #fde68a;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .notes-wrap .notes-staged-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .notes-wrap .notes-staged-icon { font-size: 22px; flex-shrink: 0; }
+    .notes-wrap .notes-staged-name { font-size: 0.88rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #1f2937; }
+    .notes-wrap .notes-staged-size { font-size: 0.76rem; color: #6b7280; }
+    .notes-wrap .notes-remove-btn {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      width: 28px; height: 28px;
+      cursor: pointer;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .notes-wrap .notes-remove-btn:hover { background: #dc2626; color: #fff; }
+    .notes-wrap .notes-status-log {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+    .notes-wrap .notes-status-log.info { display: block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+    .notes-wrap .notes-status-log.ok { display: block; background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .notes-wrap .notes-status-log.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+    .notes-wrap .notes-path-badge {
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde68a;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .notes-wrap .notes-existing-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid #fef3c7;
+    }
+    .notes-wrap .notes-existing-item:last-child { border-bottom: none; }
+
+    /* Pop-up Modal for Custom Note File Name */
+    .notes-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(69, 10, 10, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+    .notes-modal-backdrop.open { display: flex; }
+    .notes-modal {
+      background: #ffffff;
+      border: 2px solid #dc2626;
+      border-top: 6px solid #facc15;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    }
+    .notes-modal-head {
+      padding: 14px 18px;
+      background: #fef2f2;
+      border-bottom: 2px solid #fde68a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .notes-modal-head h3 { color: #7f1d1d; font-size: 1.05rem; font-weight: 800; }
+    .notes-modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .notes-name-row {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .notes-name-row label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #991b1b;
+      margin-bottom: 6px;
+    }
+    .notes-name-row input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #fcd34d;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fff;
+    }
+    .notes-name-row input:focus { border-color: #dc2626; }
+    .notes-name-preview {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #7f1d1d;
+      background: #fef9c3;
+      padding: 5px 9px;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+    .notes-modal-foot {
+      padding: 12px 18px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
     .footer { text-align: center; font-size: 12px; color: var(--muted); padding: 20px; border-top: 1px solid var(--border); background: #fff; }
 
     /* =======================================================
@@ -914,7 +1023,7 @@
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       body { background: #fff !important; }
-      .top-strip, .gov-header, .nav-bar, #portalEntryView, .action-bar, .modal-overlay, .main-tabs, .doc-action-strip, .readonly-panel, .no-print, .footer { display: none !important; }
+      .top-strip, .gov-header, .nav-bar, #portalEntryView, .action-bar, .notif-panel, .main-tabs, .doc-action-strip, .readonly-panel, .no-print, .footer, .notes-modal-backdrop { display: none !important; }
       .portal-container { max-width: 100%; margin: 0; padding: 0; }
       #portalDashboard { display: block !important; }
       .module-panel { display: none !important; }
@@ -930,7 +1039,7 @@
 
   <div class="top-strip">
     <span>Shikshya Shathi Tuition Service — Pokhara, Nepal | Phone: 9768006667</span>
-    <span>Unified Online Teacher Portal (Class Links • Attendance • Notifications • Agreement • ID Card)</span>
+    <span>Unified Online Teacher Portal (Class Links • Attendance • Notifications • Agreement • ID Card • Upload Notes)</span>
   </div>
 
   <header class="gov-header">
@@ -944,7 +1053,7 @@
 
   <nav class="nav-bar">
     <span class="nav-badge">ALL-IN-ONE TEACHER DASHBOARD</span>
-    <span class="nav-note">Login with your Name, Phone Number, Password &amp; PIN to access Classes, Attendance, Notifications, Agreement &amp; ID Card</span>
+    <span class="nav-note">Login with your Name, Phone Number, Password &amp; PIN to access Classes, Attendance, Notifications, Agreement, ID Card &amp; Upload Notes</span>
   </nav>
 
   <main class="portal-container">
@@ -1093,42 +1202,34 @@
          AUTHENTICATED TEACHER DASHBOARD (ALL MODULES)
          ===================================================== -->
     <div id="portalDashboard">
-      <!-- Compact Top Action Bar with Back Button, Notification Symbol & Logout Symbol -->
       <div class="action-bar no-print">
-        <div class="action-bar-left">
-          <button type="button" class="back-btn" onclick="handleBackButton()" title="Go Back">
-            ← Back
-          </button>
-          <div>
-            <strong style="color:var(--red-dark); font-size:15.5px;"><span id="topTeacherName"></span></strong>
-            <div style="font-size:12px; color:var(--muted);">
-              Phone: <strong id="topTeacherPhone"></strong> &nbsp;|&nbsp;
-              No: <strong id="topTeacherNo">—</strong> &nbsp;|&nbsp;
-              ID: <strong id="topTeacherId">—</strong> &nbsp;|&nbsp;
-              Subject: <strong id="topTeacherSubject">—</strong>
-            </div>
+        <div>
+          <strong style="color:var(--red-dark); font-size:16px;">Verified Online Teacher: <span id="topTeacherName"></span></strong>
+          <div style="font-size:12.5px; color:var(--muted);">
+            Phone: <strong id="topTeacherPhone"></strong> &nbsp;|&nbsp;
+            Teacher No: <strong id="topTeacherNo">—</strong> &nbsp;|&nbsp;
+            Teacher ID: <strong id="topTeacherId">—</strong> &nbsp;|&nbsp;
+            Subject: <strong id="topTeacherSubject">—</strong>
           </div>
         </div>
-
-        <div class="action-bar-icons">
-          <!-- Notification Bell Symbol Only -->
-          <button type="button" class="icon-btn" id="topNotifBtn" onclick="openNotificationModal()" title="Notifications" aria-label="Notifications">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-            </svg>
-            <span class="icon-badge" id="topNotifCount">0</span>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="notif-pill" id="topNotifPill" onclick="toggleNotificationPanel()">
+            🔔 Notifications: <span id="topNotifCount">0</span>
           </button>
-
-          <!-- Logout Symbol Only -->
-          <button type="button" class="icon-btn logout-icon-btn" onclick="logoutView()" title="Logout / Switch Teacher" aria-label="Logout">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-              <polyline points="16 17 21 12 16 7"/>
-              <line x1="21" y1="12" x2="9" y2="12"/>
-            </svg>
-          </button>
+          <button type="button" class="btn-outline" onclick="logoutView()">Switch Teacher / Logout</button>
         </div>
+      </div>
+
+      <!-- Teacher Warning / Notifications Banner (from Sheet Col AH) -->
+      <div class="notif-panel no-print" id="teacherNotifPanel">
+        <div class="notif-panel-head">
+          <div class="notif-panel-title">
+            <span id="notifPanelHeading">📢 Admin Notifications &amp; Warnings</span>
+            <span class="notif-count-badge" id="notifPanelBadge">0</span>
+          </div>
+          <button type="button" class="btn-outline" style="padding:4px 10px; font-size:12px;" onclick="toggleNotificationPanel(true)">Hide</button>
+        </div>
+        <div class="notif-list" id="teacherNotifList"></div>
       </div>
 
       <!-- Unified Portal Navigation Tabs -->
@@ -1137,17 +1238,18 @@
         <button type="button" class="main-tab-btn" id="navAttendanceBtn" onclick="switchDashboardTab('attendance')">2. My Attendance Links</button>
         <button type="button" class="main-tab-btn" id="navAgreementBtn" onclick="switchDashboardTab('agreement')">3. Profile &amp; Agreement</button>
         <button type="button" class="main-tab-btn" id="navIdCardBtn" onclick="switchDashboardTab('idcard')">4. Teacher ID Card</button>
+        <button type="button" class="main-tab-btn" id="navNotesBtn" onclick="switchDashboardTab('notes')">5. Upload Notes</button>
       </div>
 
       <!-- ===================================================
-           TAB 1: ONLINE CLASS LINKS (AUTO-LOAD + 3-DOT MORE MENU)
+           TAB 1: ONLINE CLASS LINKS
            =================================================== -->
       <div class="module-panel active-module" id="modClasses">
         <div class="classes-wrap">
           <div class="cls-header">
             <div>
               <h2>Teacher Class Link Portal</h2>
-              <p>Today's classes load automatically. Click any date below to auto-load classes.</p>
+              <p>Select a date button below to view and join your scheduled online classes.</p>
             </div>
             <div class="online-date-pill" id="onlineDatePill">Loading online date...</div>
           </div>
@@ -1155,56 +1257,46 @@
           <div class="panel">
             <div class="date-strip-title">
               <span>📅 Quick Select Date (Today + Next 7 Days)</span>
-              <div class="date-strip-right">
-                <span id="selectedDateBadge" style="color: #6b7280; font-weight: 600;"></span>
-                <button type="button" class="more-dots-btn" id="clsMoreDotsBtn" onclick="toggleMoreClassFilters()" title="More Filter Options" aria-label="More Filter Options">
-                  ⋮
-                </button>
-              </div>
+              <span id="selectedDateBadge" style="color: #6b7280; font-weight: 600;"></span>
             </div>
-
             <div class="date-buttons" id="dateButtons"></div>
 
-            <!-- Hidden Filter Section (Shown only when ⋮ is clicked) -->
-            <div class="cls-more-filters" id="clsMoreFilters">
-              <div class="grid">
-                <div>
-                  <label for="cls_phone">Phone Number</label>
-                  <input type="text" id="cls_phone" placeholder="e.g. 98XXXXXXXX" />
-                </div>
-                <div>
-                  <label for="cls_teacher">Teacher Name</label>
-                  <input type="text" id="cls_teacher" placeholder="Type your full name" autocomplete="off" />
-                </div>
-                <div>
-                  <label for="cls_month">Month</label>
-                  <select id="cls_month"></select>
-                </div>
-                <div>
-                  <label for="cls_day">Date (Day)</label>
-                  <select id="cls_day"></select>
-                </div>
-                <div>
-                  <label for="cls_className">Class</label>
-                  <select id="cls_className"><option value="">All Classes</option></select>
-                </div>
-                <div>
-                  <label for="cls_subject">Subject</label>
-                  <select id="cls_subject"><option value="">All Subjects</option></select>
-                </div>
-                <div>
-                  <label for="cls_timeQuery">Filter by Time (optional)</label>
-                  <input type="text" id="cls_timeQuery" placeholder="e.g. 10:00 AM" />
-                </div>
+            <div class="grid">
+              <div>
+                <label for="cls_phone">Phone Number</label>
+                <input type="text" id="cls_phone" placeholder="e.g. 98XXXXXXXX" />
               </div>
-
-              <div class="actions">
-                <button type="button" class="action-btn" onclick="clsFindClasses()">Apply Filters</button>
-                <button type="button" class="action-btn secondary" onclick="clsResetFilters()">Reset</button>
+              <div>
+                <label for="cls_teacher">Teacher Name</label>
+                <input type="text" id="cls_teacher" placeholder="Type your full name" autocomplete="off" />
+              </div>
+              <div>
+                <label for="cls_month">Month</label>
+                <select id="cls_month"></select>
+              </div>
+              <div>
+                <label for="cls_day">Date (Day)</label>
+                <select id="cls_day"></select>
+              </div>
+              <div>
+                <label for="cls_className">Class</label>
+                <select id="cls_className"><option value="">All Classes</option></select>
+              </div>
+              <div>
+                <label for="cls_subject">Subject</label>
+                <select id="cls_subject"><option value="">All Subjects</option></select>
+              </div>
+              <div>
+                <label for="cls_timeQuery">Filter by Time (optional)</label>
+                <input type="text" id="cls_timeQuery" placeholder="e.g. 10:00 AM" />
               </div>
             </div>
 
-            <span class="status" id="cls_statusText"></span>
+            <div class="actions">
+              <button type="button" class="action-btn" onclick="clsFindClasses()">Find My Class Links</button>
+              <button type="button" class="action-btn secondary" onclick="clsResetFilters()">Reset</button>
+              <span class="status" id="cls_statusText"></span>
+            </div>
           </div>
 
           <div id="cls_results" class="results-grid"></div>
@@ -1241,28 +1333,23 @@
       </div>
 
       <!-- ===================================================
-           TAB 3: PROFILE & OFFICIAL AGREEMENT (READ-ONLY HIDDEN BY DEFAULT)
+           TAB 3: PROFILE & OFFICIAL AGREEMENT
            =================================================== -->
       <div class="module-panel" id="modAgreement">
-        <div class="doc-action-strip no-print">
-          <div>
-            <button type="button" class="btn-outline" id="toggleReadonlyBtn" onclick="toggleReadonlyProfile()">
-              👁️ Show Teacher Profile Data
-            </button>
-          </div>
-          <div class="btn-group">
-            <button type="button" class="btn-yellow" onclick="downloadDoc()">Download Agreement (.doc)</button>
-            <button type="button" class="btn-red" onclick="window.print()">Download / Print Agreement (PDF)</button>
-          </div>
-        </div>
-
-        <!-- Hidden by default until "Show Teacher Profile Data" is clicked -->
-        <div class="readonly-panel no-print" id="readonlyProfilePanel">
+        <div class="readonly-panel no-print">
           <h3>
             <span>Official Teacher Profile &amp; Admin Assignment (Read-Only)</span>
             <span class="ro-badge">READ-ONLY RECORD</span>
           </h3>
           <div class="info-grid" id="readonlyGrid"></div>
+        </div>
+
+        <div class="doc-action-strip no-print">
+          <strong style="color:var(--red-dark); font-size:14px;">Download / Print Your Official Agreement:</strong>
+          <div class="btn-group">
+            <button type="button" class="btn-yellow" onclick="downloadDoc()">Download Agreement (.doc)</button>
+            <button type="button" class="btn-red" onclick="window.print()">Download / Print Agreement (PDF)</button>
+          </div>
         </div>
 
         <div class="agreement-paper" id="agreementDocument">
@@ -1422,19 +1509,108 @@
           <div id="idCardContainer"></div>
         </div>
       </div>
+
+      <!-- ===================================================
+           TAB 5: UPLOAD NOTES (NO EDIT / NO DELETE / POP-UP NAME)
+           =================================================== -->
+      <div class="module-panel" id="modNotes">
+        <div class="notes-wrap">
+          <div class="notes-header">
+            <div>
+              <h2>📚 Upload Teaching Notes</h2>
+              <p>Select Class, Subject, Unit, and optional Chapter to upload view-only notes.</p>
+            </div>
+            <span class="nav-badge" id="notesTeacherBadge">Teacher: —</span>
+          </div>
+
+          <!-- Step 1: Select Folder -->
+          <div class="notes-card">
+            <h3>📂 1. Select Target Folder (Class → Subject → Unit → Optional Chapter)</h3>
+            <div class="notes-grid">
+              <div>
+                <label for="notes_classSelect">Class</label>
+                <select id="notes_classSelect" onchange="notesLoadUnits()">
+                  <option value="Class 6">Class 6</option>
+                  <option value="Class 7">Class 7</option>
+                  <option value="Class 8">Class 8</option>
+                  <option value="Class 9">Class 9</option>
+                  <option value="Class 10">Class 10</option>
+                </select>
+              </div>
+              <div>
+                <label for="notes_subjectSelect">Subject</label>
+                <select id="notes_subjectSelect" onchange="notesLoadUnits()">
+                  <option value="Maths">Maths</option>
+                  <option value="Science">Science</option>
+                  <option value="English">English</option>
+                  <option value="Social">Social</option>
+                  <option value="Nepali">Nepali</option>
+                </select>
+              </div>
+              <div>
+                <label for="notes_unitSelect">Unit</label>
+                <select id="notes_unitSelect" onchange="notesLoadChapters()"></select>
+              </div>
+              <div>
+                <label for="notes_chapterSelect">Chapter (Optional)</label>
+                <select id="notes_chapterSelect" onchange="notesLoadExistingFiles()">
+                  <option value="">-- No Chapter (Direct in Unit) --</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Drag & Drop Upload -->
+          <div class="notes-card">
+            <h3>⬆️ 2. Drag &amp; Drop / Upload Notes</h3>
+            <div class="notes-dropzone" id="notes_dropzone" onclick="document.getElementById('notes_fileInput').click()">
+              <div style="font-size:36px; margin-bottom:8px;" id="notes_dzIcon">📥</div>
+              <p id="notes_dzText"><strong>Drag &amp; Drop files here</strong> or click to browse</p>
+              <small style="color:#6b7280;">Supports PDF, Images, Word, PPT (Recommended max 20 MB per file)</small>
+              <input type="file" id="notes_fileInput" multiple style="display:none" onchange="notesHandleFilesSelected(this.files)" />
+            </div>
+
+            <!-- Visual list of dragged/selected files -->
+            <div class="notes-staged-wrap" id="notes_stagedWrap">
+              <div class="notes-staged-header">
+                <span id="notes_stagedCount">Dragged / Selected files (0)</span>
+                <button type="button" class="btn-outline" style="padding:4px 10px; font-size:0.78rem;" onclick="notesClearSelectedFiles()">Clear All</button>
+              </div>
+              <div class="notes-staged-grid" id="notes_stagedGrid"></div>
+            </div>
+
+            <div style="margin-top:14px;">
+              <button type="button" class="btn-red" id="notes_uploadBtn" onclick="notesOpenNamePrompt()">🚀 Upload Notes to Drive</button>
+            </div>
+            <div id="notes_uploadStatus" class="notes-status-log"></div>
+          </div>
+
+          <!-- Step 3: Existing Files (Read-Only View, No Edit/Delete) -->
+          <div class="notes-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <h3 style="margin:0;">📄 3. Existing Notes in Selected Location</h3>
+              <button type="button" class="btn-yellow" style="padding:7px 14px; font-size:0.85rem;" onclick="notesLoadExistingFiles()">🔄 Refresh</button>
+            </div>
+            <div class="notes-path-badge" id="notes_currentPathBadge"></div>
+            <div id="notes_existingFilesList" style="color:#6b7280;">Loading...</div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </main>
 
-  <!-- Notification / Teacher Warning Pop-up Modal -->
-  <div class="modal-overlay no-print" id="notifModalOverlay" onclick="if(event.target === this) closeNotificationModal()">
-    <div class="notif-modal" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
-      <div class="notif-modal-head">
-        <h3 id="notifModalTitle">🔔 Admin Notifications &amp; Warnings</h3>
-        <button type="button" class="modal-x-btn" onclick="closeNotificationModal()" aria-label="Close">✕</button>
+  <!-- Pop-up Modal: Ask Teacher for Custom Note Name + Append "by <Teacher Name>" -->
+  <div class="notes-modal-backdrop" id="notesNameModal" onclick="if(event.target===this) notesCloseNameModal()">
+    <div class="notes-modal">
+      <div class="notes-modal-head">
+        <h3>📝 Enter File Name Before Saving</h3>
+        <button type="button" class="btn-yellow" style="padding:6px 12px; font-size:12.5px;" onclick="notesCloseNameModal()">✖ Close</button>
       </div>
-      <div class="notif-modal-body" id="notifModalBody"></div>
-      <div class="notif-modal-foot">
-        <button type="button" class="btn-outline" onclick="closeNotificationModal()">Cancel</button>
+      <div class="notes-modal-body" id="notesNameModalBody"></div>
+      <div class="notes-modal-foot">
+        <button type="button" class="btn-outline" onclick="notesCloseNameModal()">Cancel</button>
+        <button type="button" class="btn-red" id="notesConfirmUploadBtn" onclick="notesConfirmAndUpload()">✅ Save &amp; Upload</button>
       </div>
     </div>
   </div>
@@ -1449,13 +1625,14 @@
     // =========================================================================
     const PROFILE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz2M1_pNmyrtmwD0pmnF3YyAuPAA9k_6ktRNQYolt0WsTVZbxsfAm0penvCQ3hfXOeEBA/exec";
     const CLASS_LINKS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbylgg9Yf3q9lWBvzlRPzjTai33aqfQTMquVEWXTw7AmT7UYRRk5UXM1PmayrOIj1ykH/exec";
+    const NOTES_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-04FSW6uJgAz3vfdg4x6YAchv5Zan8-yOkvlpaKxCmnnA79WigxfBmsMQXTkRRTgk-A/exec";
+    const NOTES_ADMIN_PASSWORD = "admin123"; // Must match ADMIN_PASSWORD in your Notes Code.gs
     const LOGO_URL = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizpQoT6kqBzpylWZrjpl2Zys8H_DQcD-zCVk6j4_yQ8VuXc-OutUu9dz-WIc7A2Mhn_6GTnbAFbOl0gsQ2JXA-taVQVMHp9OcFRZm3E4zekxxa-5VClLalqplkq559A-Qh62DXM4rPWllIGKVLpO44knHVhn192iTZ10s8_HpyvSyrTDY2rBumTMx1zQly/s320/ss.jpeg";
 
     let currentTeacher = null;
     let parsedAttendanceLinks = [];
     let activeAttFilter = "ALL";
-    let currentNotifications = [];
-    let tabHistory = ["classes"];
+    let notifPanelVisible = true;
 
     // =========================================================================
     // ENTRY VIEW SWITCHING (LOGIN vs NEW REGISTRATION)
@@ -1480,37 +1657,22 @@
     }
 
     // =========================================================================
-    // DASHBOARD TAB SWITCHING & BACK BUTTON HISTORY
+    // DASHBOARD TAB SWITCHING
     // =========================================================================
-    function switchDashboardTab(tab, pushHistory = true) {
+    function switchDashboardTab(tab) {
       const map = {
         classes: { btn: "navClassesBtn", panel: "modClasses" },
         attendance: { btn: "navAttendanceBtn", panel: "modAttendance" },
         agreement: { btn: "navAgreementBtn", panel: "modAgreement" },
-        idcard: { btn: "navIdCardBtn", panel: "modIdCard" }
+        idcard: { btn: "navIdCardBtn", panel: "modIdCard" },
+        notes: { btn: "navNotesBtn", panel: "modNotes" }
       };
-      if (!map[tab]) return;
-
       Object.values(map).forEach(({ btn, panel }) => {
         document.getElementById(btn).classList.remove("active");
         document.getElementById(panel).classList.remove("active-module");
       });
       document.getElementById(map[tab].btn).classList.add("active");
       document.getElementById(map[tab].panel).classList.add("active-module");
-
-      if (pushHistory && tabHistory[tabHistory.length - 1] !== tab) {
-        tabHistory.push(tab);
-      }
-    }
-
-    function handleBackButton() {
-      if (tabHistory.length > 1) {
-        tabHistory.pop();
-        const prevTab = tabHistory[tabHistory.length - 1];
-        switchDashboardTab(prevTab, false);
-      } else {
-        logoutView();
-      }
     }
 
     // =========================================================================
@@ -1562,10 +1724,6 @@
 
     async function openVerifiedPortal(t) {
       currentTeacher = t;
-      tabHistory = ["classes"];
-
-      // Hide top header/nav/strips after login
-      document.body.classList.add("logged-in-mode");
       document.getElementById("portalEntryView").style.display = "none";
       document.getElementById("portalDashboard").style.display = "block";
 
@@ -1576,55 +1734,46 @@
       document.getElementById("topTeacherId").textContent = valOrDash(t.teacher_id);
       document.getElementById("topTeacherSubject").textContent = valOrDash(t.subject);
 
-      // Hide Read-Only Profile Data by default
-      setReadonlyProfileVisible(false);
+      // Render Notifications (Col AH: teacher_warning)
+      renderNotifications(t.teacher_warning);
 
-      // Render Notifications & auto pop-up if notifications exist
-      setupNotifications(t.teacher_warning, true);
-
-      // Render Dynamic Attendance Links (Col AD)
+      // Render Dynamic Attendance Links (Col AD: attendance)
       renderAttendanceFromSheet(t.attendance);
 
       // Render Profile, Agreement & ID Card
       renderTeacherRecord(t);
 
-      // Pre-fill hidden class filters & auto-load Today's classes
+      // Pre-fill Class Links Portal & auto-search Today's Classes
       document.getElementById("cls_phone").value = t.phone || "";
       document.getElementById("cls_teacher").value = t.name || "";
-      document.getElementById("clsMoreFilters").classList.remove("open");
-      document.getElementById("clsMoreDotsBtn").classList.remove("active");
-      switchDashboardTab("classes", false);
+      switchDashboardTab("classes");
+
+      // Initialize Notes Upload Panel for logged-in teacher
+      document.getElementById("notesTeacherBadge").textContent = "Teacher: " + (t.name || "Teacher");
+      notesInit();
 
       await clsEnsureInitialized();
-      if (clsTodayDate) {
-        await clsSelectQuickDate(clsTodayDate, 0, true);
-      } else {
-        clsFindClasses();
-      }
+      clsFindClasses();
     }
 
     function logoutView() {
       currentTeacher = null;
       parsedAttendanceLinks = [];
-      currentNotifications = [];
       activeAttFilter = "ALL";
-      tabHistory = ["classes"];
-
-      // Restore top header/nav/strips
-      document.body.classList.remove("logged-in-mode");
       document.getElementById("portalDashboard").style.display = "none";
       document.getElementById("portalEntryView").style.display = "block";
       switchEntryMode("login");
       lookupForm.reset();
       lookupAlert.style.display = "none";
       document.getElementById("cls_results").innerHTML = "";
-      closeNotificationModal();
+      document.getElementById("teacherNotifPanel").style.display = "none";
+      notesClearSelectedFiles();
+      notesCloseNameModal();
       closeAttendanceFrame();
-      setReadonlyProfileVisible(false);
     }
 
     // =========================================================================
-    // NOTIFICATIONS / TEACHER WARNINGS POP-UP MODAL (COL AH)
+    // NOTIFICATIONS / TEACHER WARNINGS (COL AH - SUPPORTS MULTIPLE MESSAGES)
     // =========================================================================
     function parseNotifications(raw) {
       const str = String(raw || "").trim();
@@ -1633,68 +1782,49 @@
       return items.map(s => s.trim()).filter(Boolean);
     }
 
-    function setupNotifications(rawWarning, autoOpenIfAny) {
-      currentNotifications = parseNotifications(rawWarning);
+    function renderNotifications(rawWarning) {
+      const items = parseNotifications(rawWarning);
       const countEl = document.getElementById("topNotifCount");
-      const btnEl = document.getElementById("topNotifBtn");
+      const pillEl = document.getElementById("topNotifPill");
+      const panelEl = document.getElementById("teacherNotifPanel");
+      const headingEl = document.getElementById("notifPanelHeading");
+      const badgeEl = document.getElementById("notifPanelBadge");
+      const listEl = document.getElementById("teacherNotifList");
 
-      countEl.textContent = String(currentNotifications.length);
-      if (currentNotifications.length > 0) {
-        btnEl.classList.add("has-warn");
-        if (autoOpenIfAny) {
-          openNotificationModal();
-        }
-      } else {
-        btnEl.classList.remove("has-warn");
-      }
-    }
+      countEl.textContent = String(items.length);
+      badgeEl.textContent = String(items.length);
 
-    function openNotificationModal() {
-      const bodyEl = document.getElementById("notifModalBody");
-      const titleEl = document.getElementById("notifModalTitle");
-
-      titleEl.textContent = `🔔 Admin Notifications (${currentNotifications.length})`;
-
-      if (currentNotifications.length > 0) {
-        bodyEl.innerHTML = currentNotifications.map((msg, idx) => `
+      if (items.length > 0) {
+        pillEl.classList.add("has-warn");
+        panelEl.classList.remove("is-empty");
+        headingEl.textContent = "⚠️ Admin Notifications & Warnings";
+        listEl.innerHTML = items.map((msg, idx) => `
           <div class="notif-item">
             <span class="notif-num">${idx + 1}</span>
             <span>${escapeHtml(msg)}</span>
           </div>
         `).join("");
+        notifPanelVisible = true;
+        panelEl.style.display = "block";
       } else {
-        bodyEl.innerHTML = `
-          <div class="notif-empty-msg">
-            ✅ No active notifications or warnings from Admin.
-          </div>
-        `;
-      }
-
-      document.getElementById("notifModalOverlay").classList.add("open");
-    }
-
-    function closeNotificationModal() {
-      document.getElementById("notifModalOverlay").classList.remove("open");
-    }
-
-    // =========================================================================
-    // READ-ONLY PROFILE TOGGLE (HIDDEN BY DEFAULT)
-    // =========================================================================
-    function setReadonlyProfileVisible(show) {
-      const panel = document.getElementById("readonlyProfilePanel");
-      const btn = document.getElementById("toggleReadonlyBtn");
-      if (show) {
-        panel.classList.add("show");
-        btn.textContent = "🙈 Hide Teacher Profile Data";
-      } else {
-        panel.classList.remove("show");
-        btn.textContent = "👁️ Show Teacher Profile Data";
+        pillEl.classList.remove("has-warn");
+        panelEl.classList.add("is-empty");
+        headingEl.textContent = "✅ No Active Notifications / Warnings";
+        listEl.innerHTML = "";
+        notifPanelVisible = false;
+        panelEl.style.display = "none";
       }
     }
 
-    function toggleReadonlyProfile() {
-      const panel = document.getElementById("readonlyProfilePanel");
-      setReadonlyProfileVisible(!panel.classList.contains("show"));
+    function toggleNotificationPanel(forceHide) {
+      const panelEl = document.getElementById("teacherNotifPanel");
+      if (forceHide === true) {
+        notifPanelVisible = false;
+        panelEl.style.display = "none";
+        return;
+      }
+      notifPanelVisible = !notifPanelVisible;
+      panelEl.style.display = notifPanelVisible ? "block" : "none";
     }
 
     // =========================================================================
@@ -2171,7 +2301,7 @@
     }
 
     // =========================================================================
-    // ONLINE CLASS LINKS MODULE (AUTO-LOAD + 3-DOT MORE FILTERS)
+    // ONLINE CLASS LINKS MODULE
     // =========================================================================
     const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -2179,14 +2309,6 @@
 
     let clsLoadedMonth = "";
     let clsInitialized = false;
-    let clsTodayDate = null;
-
-    function toggleMoreClassFilters() {
-      const panel = document.getElementById("clsMoreFilters");
-      const btn = document.getElementById("clsMoreDotsBtn");
-      panel.classList.toggle("open");
-      btn.classList.toggle("active");
-    }
 
     async function clsCallApi(action, data = {}) {
       if (typeof google !== "undefined" && google.script && google.script.run) {
@@ -2267,25 +2389,18 @@
         daySel.appendChild(opt);
       }
 
-      monthSel.addEventListener("change", async () => {
+      monthSel.addEventListener("change", () => {
         clsSyncButtonHighlight();
-        await clsLoadMeta();
-        clsFindClasses();
+        clsLoadMeta();
       });
-      daySel.addEventListener("change", () => {
-        clsSyncButtonHighlight();
-        clsFindClasses();
-      });
-      document.getElementById("cls_className").addEventListener("change", clsFindClasses);
-      document.getElementById("cls_subject").addEventListener("change", clsFindClasses);
+      daySel.addEventListener("change", clsSyncButtonHighlight);
 
       const { date: today, source } = await fetchOnlineDate();
-      clsTodayDate = today;
-
       document.getElementById("onlineDatePill").textContent =
         `🕒 ${source} Date: ${SHORT_DAYS[today.getDay()]}, ${SHORT_MONTHS[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}`;
 
       clsBuildDateButtons(today);
+      await clsSelectQuickDate(today, 0, false);
     }
 
     function clsBuildDateButtons(baseDate) {
@@ -2331,9 +2446,7 @@
       if (autoSearch) {
         const phone = document.getElementById("cls_phone").value.trim();
         const teacher = document.getElementById("cls_teacher").value.trim();
-        if (phone || teacher) {
-          await clsFindClasses();
-        }
+        if (phone || teacher) clsFindClasses();
       }
     }
 
@@ -2351,12 +2464,14 @@
 
     async function clsLoadMeta() {
       const month = document.getElementById("cls_month").value;
+      clsSetStatus("Loading classes & subjects...");
       try {
         const res = await clsCallApi("getTeacherMeta", { month });
         if (!res.success) { clsSetStatus(res.message); return; }
         clsLoadedMonth = month;
         clsFillSelect("cls_className", res.classes, "All Classes");
         clsFillSelect("cls_subject", res.subjects, "All Subjects");
+        clsSetStatus("Ready");
       } catch (err) {
         clsSetStatus("Error loading data: " + err.message);
       }
@@ -2378,9 +2493,12 @@
     async function clsFindClasses() {
       const phone = document.getElementById("cls_phone").value.trim();
       const teacher = document.getElementById("cls_teacher").value.trim();
-      if (!phone && !teacher) return;
+      if (!phone && !teacher) {
+        alert("Please type your Phone Number or Teacher Name.");
+        return;
+      }
 
-      clsSetStatus("Loading classes...");
+      clsSetStatus("Searching for class links...");
       const payload = {
         month: document.getElementById("cls_month").value,
         day: document.getElementById("cls_day").value,
@@ -2399,7 +2517,7 @@
           return;
         }
         clsRenderResults(res.records);
-        clsSetStatus(`Showing ${res.records.length} subject(s) for ${payload.month} ${payload.day}.`);
+        clsSetStatus(`Found ${res.records.length} matching subject(s) for ${payload.month} ${payload.day}.`);
       } catch (err) {
         clsSetStatus("Error: " + err.message);
       }
@@ -2438,17 +2556,14 @@
       `).join("");
     }
 
-    async function clsResetFilters() {
+    function clsResetFilters() {
       document.getElementById("cls_phone").value = currentTeacher ? (currentTeacher.phone || "") : "";
       document.getElementById("cls_teacher").value = currentTeacher ? (currentTeacher.name || "") : "";
       document.getElementById("cls_className").value = "";
       document.getElementById("cls_subject").value = "";
       document.getElementById("cls_timeQuery").value = "";
-      if (clsTodayDate) {
-        await clsSelectQuickDate(clsTodayDate, 0, true);
-      } else {
-        clsFindClasses();
-      }
+      document.getElementById("cls_results").innerHTML = "";
+      clsSetStatus("");
     }
 
     function clsSetStatus(msg) { document.getElementById("cls_statusText").textContent = msg; }
@@ -2468,6 +2583,378 @@
     function escapeAttr(str) {
       return escapeHtml(str);
     }
+
+    // =========================================================================
+    // MODULE 5: TEACHER NOTES UPLOAD (NO EDIT/DELETE + POPUP NAME + "by <Teacher>")
+    // =========================================================================
+    let notesSelectedFiles = [];
+    let notesDragSetupDone = false;
+
+    function notesInit() {
+      notesSetupDragDrop();
+      notesLoadUnits();
+    }
+
+    async function notesCallPost(payload) {
+      const res = await fetch(NOTES_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...payload, password: NOTES_ADMIN_PASSWORD }),
+        redirect: "follow"
+      });
+      return await res.json();
+    }
+
+    async function notesLoadUnits() {
+      const cls = document.getElementById("notes_classSelect").value;
+      const sub = document.getElementById("notes_subjectSelect").value;
+      const unitSelect = document.getElementById("notes_unitSelect");
+      unitSelect.innerHTML = `<option>Loading...</option>`;
+
+      try {
+        const qs = new URLSearchParams({ className: cls, subjectName: sub });
+        const res = await fetch(`${NOTES_SCRIPT_URL}?${qs.toString()}`);
+        const data = await res.json();
+
+        const units = (data.success && data.folders && data.folders.length > 0)
+          ? data.folders
+          : [{ name: "Unit 1" }, { name: "Unit 2" }];
+
+        unitSelect.innerHTML = units.map(u =>
+          `<option value="${escapeHtml(u.name)}">${escapeHtml(u.name)}</option>`
+        ).join("");
+        notesLoadChapters();
+      } catch (e) {
+        unitSelect.innerHTML = `<option value="Unit 1">Unit 1</option><option value="Unit 2">Unit 2</option>`;
+        notesLoadChapters();
+      }
+    }
+
+    async function notesLoadChapters() {
+      const cls = document.getElementById("notes_classSelect").value;
+      const sub = document.getElementById("notes_subjectSelect").value;
+      const unit = document.getElementById("notes_unitSelect").value;
+      const chSelect = document.getElementById("notes_chapterSelect");
+
+      chSelect.innerHTML = `<option value="">-- No Chapter (Direct in Unit) --</option>`;
+
+      try {
+        const qs = new URLSearchParams({ className: cls, subjectName: sub, unitName: unit });
+        const res = await fetch(`${NOTES_SCRIPT_URL}?${qs.toString()}`);
+        const data = await res.json();
+
+        if (data.success && data.folders && data.folders.length > 0) {
+          data.folders.forEach(ch => {
+            const opt = document.createElement("option");
+            opt.value = ch.name;
+            opt.textContent = ch.name;
+            chSelect.appendChild(opt);
+          });
+        }
+        notesLoadExistingFiles();
+      } catch (e) {
+        notesLoadExistingFiles();
+      }
+    }
+
+    function notesSetupDragDrop() {
+      if (notesDragSetupDone) return;
+      notesDragSetupDone = true;
+
+      const dz = document.getElementById("notes_dropzone");
+      const dzText = document.getElementById("notes_dzText");
+      const dzIcon = document.getElementById("notes_dzIcon");
+
+      window.addEventListener("dragover", e => e.preventDefault());
+      window.addEventListener("drop", e => e.preventDefault());
+
+      dz.addEventListener("dragenter", e => {
+        e.preventDefault();
+        dz.classList.add("dragover");
+        dzIcon.textContent = "✨";
+        dzText.innerHTML = "<strong>Release to drop files!</strong>";
+      });
+
+      dz.addEventListener("dragover", e => {
+        e.preventDefault();
+        dz.classList.add("dragover");
+      });
+
+      dz.addEventListener("dragleave", e => {
+        if (!dz.contains(e.relatedTarget)) {
+          dz.classList.remove("dragover");
+          dzIcon.textContent = "📥";
+          dzText.innerHTML = "<strong>Drag &amp; Drop files here</strong> or click to browse";
+        }
+      });
+
+      dz.addEventListener("drop", e => {
+        e.preventDefault();
+        dz.classList.remove("dragover");
+        dzIcon.textContent = "📥";
+        dzText.innerHTML = "<strong>Drag &amp; Drop files here</strong> or click to browse";
+        if (e.dataTransfer && e.dataTransfer.files.length > 0) {
+          notesHandleFilesSelected(e.dataTransfer.files);
+        }
+      });
+    }
+
+    function notesHandleFilesSelected(fileList) {
+      const incoming = Array.from(fileList);
+      incoming.forEach(file => {
+        const exists = notesSelectedFiles.some(f => f.name === file.name && f.size === file.size);
+        if (!exists) notesSelectedFiles.push(file);
+      });
+      notesRenderStagedFiles();
+    }
+
+    function notesRemoveStagedFile(index) {
+      notesSelectedFiles.splice(index, 1);
+      notesRenderStagedFiles();
+    }
+
+    function notesClearSelectedFiles() {
+      notesSelectedFiles = [];
+      const inputEl = document.getElementById("notes_fileInput");
+      if (inputEl) inputEl.value = "";
+      notesRenderStagedFiles();
+    }
+
+    function notesRenderStagedFiles() {
+      const wrap = document.getElementById("notes_stagedWrap");
+      const grid = document.getElementById("notes_stagedGrid");
+      const count = document.getElementById("notes_stagedCount");
+      if (!wrap || !grid || !count) return;
+
+      if (notesSelectedFiles.length === 0) {
+        wrap.classList.remove("has-files");
+        grid.innerHTML = "";
+        return;
+      }
+
+      wrap.classList.add("has-files");
+      count.textContent = `Dragged / Selected files ready (${notesSelectedFiles.length})`;
+      grid.innerHTML = notesSelectedFiles.map((f, idx) => `
+        <div class="notes-staged-item">
+          <div class="notes-staged-info">
+            <div class="notes-staged-icon">${notesGetFileIcon(f.type || "", f.name)}</div>
+            <div style="min-width:0;">
+              <div class="notes-staged-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</div>
+              <div class="notes-staged-size">${notesFormatSize(f.size)}</div>
+            </div>
+          </div>
+          <button type="button" class="notes-remove-btn" title="Remove file" onclick="notesRemoveStagedFile(${idx})">✖</button>
+        </div>
+      `).join("");
+    }
+
+    function notesGetExtension(filename) {
+      const dotIdx = filename.lastIndexOf(".");
+      if (dotIdx > 0 && dotIdx < filename.length - 1) {
+        return filename.slice(dotIdx);
+      }
+      return "";
+    }
+
+    function notesBuildFinalName(customInput, originalName, teacherName) {
+      const ext = notesGetExtension(originalName);
+      let base = String(customInput || "").trim().replace(/[\\/:*?"<>|]/g, "-");
+      if (ext && base.toLowerCase().endsWith(ext.toLowerCase())) {
+        base = base.slice(0, base.length - ext.length).trim();
+      }
+      const author = String(teacherName || "").trim();
+      if (!base) return "";
+      return author ? `${base} by ${author}${ext}` : `${base}${ext}`;
+    }
+
+    function notesOpenNamePrompt() {
+      if (notesSelectedFiles.length === 0) {
+        alert("Please drag & drop or select at least one file first.");
+        return;
+      }
+
+      const teacherName = (currentTeacher && currentTeacher.name) ? currentTeacher.name.trim() : "Teacher";
+      const body = document.getElementById("notesNameModalBody");
+
+      body.innerHTML = `
+        <div style="font-size:0.88rem; color:#7f1d1d; background:#fef9c3; padding:8px 12px; border-radius:8px; border:1px solid #fde68a;">
+          Logged in as: <strong>${escapeHtml(teacherName)}</strong> — Your name will automatically be added at the end (e.g., <em>Your Title by ${escapeHtml(teacherName)}</em>).
+        </div>
+      ` + notesSelectedFiles.map((file, idx) => {
+        const ext = notesGetExtension(file.name);
+        return `
+          <div class="notes-name-row">
+            <label for="notesCustomName_${idx}">
+              File ${idx + 1}: <span style="color:#6b7280; font-weight:600;">(${escapeHtml(file.name)} • ${notesFormatSize(file.size)})</span>
+            </label>
+            <input type="text" id="notesCustomName_${idx}"
+              placeholder="Enter file name to save (without ${ext || 'extension'})"
+              oninput="notesUpdateNamePreview(${idx}, '${escapeAttr(file.name)}')" />
+            <div class="notes-name-preview" id="notesNamePreview_${idx}">
+              Will save as: <strong>[Enter a name] by ${escapeHtml(teacherName)}${escapeHtml(ext)}</strong>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("notesNameModal").classList.add("open");
+      const firstInput = document.getElementById("notesCustomName_0");
+      if (firstInput) setTimeout(() => firstInput.focus(), 50);
+    }
+
+    function notesUpdateNamePreview(idx, originalName) {
+      const inputVal = document.getElementById(`notesCustomName_${idx}`).value;
+      const teacherName = (currentTeacher && currentTeacher.name) ? currentTeacher.name.trim() : "Teacher";
+      const ext = notesGetExtension(originalName);
+      const finalName = notesBuildFinalName(inputVal, originalName, teacherName);
+      const previewEl = document.getElementById(`notesNamePreview_${idx}`);
+      if (finalName) {
+        previewEl.innerHTML = `Will save as: <strong>${escapeHtml(finalName)}</strong>`;
+      } else {
+        previewEl.innerHTML = `Will save as: <strong>[Enter a name] by ${escapeHtml(teacherName)}${escapeHtml(ext)}</strong>`;
+      }
+    }
+
+    function notesCloseNameModal() {
+      document.getElementById("notesNameModal").classList.remove("open");
+    }
+
+    async function notesConfirmAndUpload() {
+      const teacherName = (currentTeacher && currentTeacher.name) ? currentTeacher.name.trim() : "Teacher";
+      const finalNames = [];
+
+      for (let i = 0; i < notesSelectedFiles.length; i++) {
+        const inp = document.getElementById(`notesCustomName_${i}`);
+        const val = inp ? inp.value.trim() : "";
+        if (!val) {
+          alert(`Please enter a file name for File ${i + 1} (${notesSelectedFiles[i].name}).`);
+          if (inp) inp.focus();
+          return;
+        }
+        const finalName = notesBuildFinalName(val, notesSelectedFiles[i].name, teacherName);
+        if (!finalName) {
+          alert(`Invalid file name for File ${i + 1}.`);
+          if (inp) inp.focus();
+          return;
+        }
+        finalNames.push(finalName);
+      }
+
+      notesCloseNameModal();
+
+      const cls = document.getElementById("notes_classSelect").value;
+      const sub = document.getElementById("notes_subjectSelect").value;
+      const unit = document.getElementById("notes_unitSelect").value;
+      const ch = document.getElementById("notes_chapterSelect").value;
+      const btn = document.getElementById("notes_uploadBtn");
+
+      btn.disabled = true;
+      try {
+        for (let i = 0; i < notesSelectedFiles.length; i++) {
+          const file = notesSelectedFiles[i];
+          const uploadName = finalNames[i];
+          notesSetLog("notes_uploadStatus", "info", `⏳ Uploading (${i + 1}/${notesSelectedFiles.length}): ${uploadName}...`);
+          const base64Data = await notesReadFileBase64(file);
+
+          const data = await notesCallPost({
+            action: "uploadFile",
+            className: cls,
+            subjectName: sub,
+            unitName: unit,
+            chapterName: ch,
+            fileName: uploadName,
+            mimeType: file.type || "application/octet-stream",
+            base64Data: base64Data,
+            replaceExisting: false
+          });
+
+          if (!data.success) {
+            throw new Error(data.error || `Failed to upload ${uploadName}`);
+          }
+        }
+
+        const targetPath = ch ? `${cls} > ${sub} > ${unit} > ${ch}` : `${cls} > ${sub} > ${unit}`;
+        notesSetLog("notes_uploadStatus", "ok", `✅ Uploaded ${finalNames.join(", ")} to ${targetPath}!`);
+        notesClearSelectedFiles();
+        notesLoadExistingFiles();
+      } catch (err) {
+        notesSetLog("notes_uploadStatus", "err", "❌ " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function notesReadFileBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function notesLoadExistingFiles() {
+      const cls = document.getElementById("notes_classSelect").value;
+      const sub = document.getElementById("notes_subjectSelect").value;
+      const unit = document.getElementById("notes_unitSelect").value;
+      const ch = document.getElementById("notes_chapterSelect").value;
+      const listEl = document.getElementById("notes_existingFilesList");
+
+      document.getElementById("notes_currentPathBadge").textContent =
+        ch ? `📍 ${cls} / ${sub} / ${unit} / ${ch}` : `📍 ${cls} / ${sub} / ${unit} (Direct in Unit)`;
+
+      listEl.innerHTML = "Loading...";
+      try {
+        const qs = new URLSearchParams({ className: cls, subjectName: sub, unitName: unit });
+        if (ch) qs.set("chapterName", ch);
+
+        const res = await fetch(`${NOTES_SCRIPT_URL}?${qs.toString()}`);
+        const data = await res.json();
+
+        if (!data.success || !data.files || data.files.length === 0) {
+          listEl.innerHTML = "📭 No notes uploaded in this location yet.";
+          return;
+        }
+
+        listEl.innerHTML = data.files.map(f => `
+          <div class="notes-existing-item">
+            <div>
+              <strong>${notesGetFileIcon(f.mimeType, f.name)} ${escapeHtml(f.name)}</strong>
+              <div style="font-size:0.8rem; color:#6b7280;">
+                ${notesFormatSize(f.size)} • Updated: ${new Date(f.updatedAt).toLocaleString()}
+              </div>
+            </div>
+            <a href="${escapeAttr(f.previewUrl)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="padding:6px 12px; font-size:0.82rem; text-decoration:none;">👁️ View</a>
+          </div>
+        `).join("");
+      } catch (e) {
+        listEl.innerHTML = "❌ Could not load file list.";
+      }
+    }
+
+    function notesGetFileIcon(mime, name) {
+      const n = name.toLowerCase();
+      if (mime.includes("pdf") || n.endsWith(".pdf")) return "📕";
+      if (mime.includes("image") || /\.(png|jpg|jpeg|gif|webp)$/.test(n)) return "🖼️";
+      if (mime.includes("word") || /\.(doc|docx)$/.test(n)) return "📝";
+      if (mime.includes("presentation") || /\.(ppt|pptx)$/.test(n)) return "📊";
+      if (mime.includes("spreadsheet") || /\.(xls|xlsx|csv)$/.test(n)) return "📈";
+      return "📄";
+    }
+
+    function notesFormatSize(bytes) {
+      if (!bytes) return "0 B";
+      const k = 1024, sizes = ["B", "KB", "MB", "GB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return (bytes / Math.pow(k, i)).toFixed(1) + " " + sizes[i];
+    }
+
+    function notesSetLog(elId, type, msg) {
+      const el = document.getElementById(elId);
+      el.className = `notes-status-log ${type}`;
+      el.textContent = msg;
+    }
   </script>
 </body>
 </html>
+ 

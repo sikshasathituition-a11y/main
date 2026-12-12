@@ -117,6 +117,8 @@
       padding: 10px 20px 0;
       display: flex;
       justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .btn-teacher-dashboard {
@@ -1436,6 +1438,13 @@
   <header class="top-header" id="home">
     <div class="top-utility-bar">
       <a
+        href="https://sikshasathituition-a11y.github.io/main/student.html"
+        id="studentDashLink"
+        class="btn-teacher-dashboard"
+      >
+        🎓 Student Dashboard
+      </a>
+      <a
         href="https://sikshasathituition-a11y.github.io/main/teacherid.html"
         id="teacherDashLink"
         class="btn-teacher-dashboard"
@@ -2052,6 +2061,14 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz58ehWsbFQyHnDQeeDpv-qqhDH7p-BOmL18z_qmwkQK6khEY1o5YMP00jCEe0tELDhow/exec";
 
     // Use local path automatically only when running on localhost dev server
+    const studentDashLink = document.getElementById("studentDashLink");
+    if (
+      studentDashLink &&
+      (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+    ) {
+      studentDashLink.setAttribute("href", "student.html");
+    }
+
     const teacherDashLink = document.getElementById("teacherDashLink");
     if (
       teacherDashLink &&

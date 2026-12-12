@@ -624,7 +624,7 @@
       <div class="card">
         <div class="card-header">
           <h2>🔐 Student Login</h2>
-          <p>फारममा भएको पूरा नाम, फोन नम्बर र जन्म मिति लेखेर लगइन गर्नुहोस्</p>
+          <p>Enter Your FUll Name and others info</p>
         </div>
         <div class="card-body">
           <div id="loginStatus" class="alert alert-warning hidden"></div>
@@ -676,7 +676,7 @@
       <div id="div1-profile" class="portal-div card">
         <div class="card-header">
           <h2>👤 1. Student Profile (विद्यार्थी विवरण)</h2>
-          <p>फारममा भरिएको सम्पूर्ण विवरण यहाँ हेर्न सकिन्छ</p>
+          <p> </p>
         </div>
         <div class="card-body">
           <div class="profile-banner">
@@ -720,7 +720,7 @@
       <div id="div3-idcard" class="portal-div card hidden">
         <div class="card-header">
           <h2>🪪 3. Student Identity Card (विद्यार्थी परिचयपत्र)</h2>
-          <p>फारमको विवरण प्रयोग गरी तयार पारिएको आधिकारिक डिजिटल आईडी कार्ड</p>
+          <p></p>
         </div>
         <div class="card-body">
           <div class="id-stage">
@@ -1010,7 +1010,7 @@
 
       loginBtn.disabled = true;
       loginBtn.textContent = "Checking Form Data...";
-      showLoginMessage("Google Sheet बाट डेटा लोड हुँदैछ...", "warning");
+      showLoginMessage(" डेटा लोड हुँदैछ...", "warning");
 
       try {
         if (allStudents.length === 0) {
@@ -1029,7 +1029,7 @@
         ));
 
         if (!matched) {
-          showLoginMessage("फारममा तपाईंको नाम, फोन नम्बर र जन्म मिति मेल खाएन। कृपया सही विवरण लेख्नुहोस्।", "error");
+          showLoginMessage(" तपाईंको नाम, फोन नम्बर र जन्म मिति मेल खाएन। कृपया सही विवरण लेख्नुहोस्।", "error");
           return;
         }
 
@@ -1170,7 +1170,7 @@
 
       if (!sClass) {
         renderNotesBreadcrumbs();
-        area.innerHTML = `<div class="status-box">⚠️ तपाईंको फारममा कक्षा (Class) उल्लेख गरिएको छैन। कृपया फारम अपडेट गर्नुहोस्।</div>`;
+        area.innerHTML = `<div class="status-box">⚠️ तपाईंको  कक्षा (Class) उल्लेख गरिएको छैन। कृपया फारम अपडेट गर्नुहोस्।</div>`;
         return;
       }
 

@@ -111,6 +111,35 @@
       border-bottom: 3px solid var(--gold-500);
     }
 
+    .top-utility-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px 0;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-teacher-dashboard {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(244, 185, 66, 0.14);
+      color: var(--gold-500);
+      border: 1.5px solid var(--gold-500);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-teacher-dashboard:hover {
+      background: var(--gold-500);
+      color: var(--navy-950);
+      transform: translateY(-1px);
+    }
+
     .brand-bar {
       max-width: 1200px;
       margin: 0 auto;
@@ -1405,6 +1434,16 @@
 
   <!-- TOP BRAND HEADER -->
   <header class="top-header" id="home">
+    <div class="top-utility-bar">
+      <a
+        href="https://sikshasathituition-a11y.github.io/main/teacherid.html"
+        id="teacherDashLink"
+        class="btn-teacher-dashboard"
+      >
+        👨‍🏫 Teacher Dashboard
+      </a>
+    </div>
+
     <div class="brand-bar">
       <div class="brand-identity">
         <div class="logo-wrap">
@@ -2011,6 +2050,15 @@
     // Google Apps Script Web App URL
     // =========================================================================
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz58ehWsbFQyHnDQeeDpv-qqhDH7p-BOmL18z_qmwkQK6khEY1o5YMP00jCEe0tELDhow/exec";
+
+    // Use local path automatically only when running on localhost dev server
+    const teacherDashLink = document.getElementById("teacherDashLink");
+    if (
+      teacherDashLink &&
+      (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+    ) {
+      teacherDashLink.setAttribute("href", "teacherid.html");
+    }
 
     // 1. Dark Theme Toggle
     const themeToggleBtn = document.getElementById("themeToggleBtn");

@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shiksha Sathi | Student Portal</title>
+  <style>
+    :root {
+      --red-900: #7f1d1d;
+      --red-800: #991b1b;
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --red-500: #ef4444;
+      --red-100: #fee2e2;
+      --red-50: #fef2f2;
+
+      --yellow-500: #eab308;
+      --yellow-400: #facc15;
+      --yellow-300: #fde047;
+      --yellow-200: #fef08a;
+      --yellow-100: #fef9c3;
+      --yellow-50: #fefce8;
+
+      --text-dark: #1f2937;
+      --text-muted: #6b7280;
+      --bg-cream: #fffdf5;
+      --white: #ffffff;
+      --border-warm: #fde68a;
+      --shadow-sm: 0 2px 8px rgba(153, 27, 27, 0.08);
+      --shadow-md: 0 8px 24px rgba(153, 27, 27, 0.14);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, var(--yellow-50) 0%, #fff7ed 45%, var(--red-50) 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--red-800), var(--red-600));
+      color: var(--white);
+      border-bottom: 4px solid var(--yellow-400);
+      padding: 14px 20px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--yellow-400);
+      color: var(--red-900);
+      font-weight: 900;
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand h1 { font-size: 1.25rem; font-weight: 800; }
+    .brand p { font-size: 0.78rem; color: var(--yellow-200); }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red-700), var(--red-600));
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, var(--red-800), var(--red-700)); }
+
+    .btn-yellow {
+      background: linear-gradient(135deg, var(--yellow-400), var(--yellow-500));
+      color: var(--red-900);
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.28);
+    }
+    .btn-yellow:hover { background: linear-gradient(135deg, var(--yellow-300), var(--yellow-400)); }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--red-700);
+      border: 2px solid var(--red-600);
+    }
+    .btn-outline:hover { background: var(--red-50); }
+
+    .btn-light {
+      background: var(--red-50);
+      color: var(--red-800);
+      border: 1px solid #fecaca;
+    }
+    .btn-light:hover { background: var(--red-100); }
+
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 8px; }
+
+    .container {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Card & Form */
+    .login-wrap { max-width: 470px; margin: 36px auto; }
+
+    .card {
+      background: var(--white);
+      border: 2px solid var(--border-warm);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--red-700), var(--red-600));
+      color: var(--white);
+      padding: 18px 22px;
+      border-bottom: 3px solid var(--yellow-400);
+    }
+
+    .card-header h2 { font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .card-header p { font-size: 0.86rem; color: var(--yellow-100); margin-top: 4px; }
+    .card-body { padding: 22px; }
+
+    .form-group { margin-bottom: 15px; }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--red-900);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text-dark);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--red-600);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
+    }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .alert-error { background: var(--red-100); color: var(--red-900); border: 1px solid var(--red-500); }
+    .alert-warning { background: var(--yellow-100); color: #854d0e; border: 1px solid var(--yellow-500); }
+    .alert-success { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+
+    /* 4-Tab Navigation */
+    .portal-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .nav-tab {
+      background: var(--white);
+      border: 2px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 12px 10px;
+      cursor: pointer;
+      text-align: center;
+      font-weight: 700;
+      color: var(--red-900);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+    .nav-tab span.tab-icon { display: block; font-size: 1.45rem; margin-bottom: 4px; }
+    .nav-tab:hover { border-color: var(--red-500); background: var(--yellow-50); }
+    .nav-tab.active {
+      background: linear-gradient(135deg, var(--red-700), var(--red-600));
+      color: var(--yellow-300);
+      border-color: var(--yellow-400);
+      box-shadow: var(--shadow-md);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-red { background: var(--red-100); color: var(--red-800); border: 1px solid var(--red-500); }
+    .badge-yellow { background: var(--yellow-200); color: var(--red-900); border: 1px solid var(--yellow-500); }
+    .badge-green { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+
+    /* Div 1: Profile */
+    .profile-banner {
+      background: linear-gradient(135deg, var(--yellow-100), var(--red-50));
+      border: 2px solid var(--yellow-400);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .profile-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red-700), var(--red-500));
+      color: var(--yellow-300);
+      font-size: 1.5rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--yellow-400);
+      flex-shrink: 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .info-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      border-left: 4px solid var(--red-600);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+    .info-item .label { font-size: 0.76rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+    .info-item .value { font-size: 0.96rem; font-weight: 700; color: var(--text-dark); margin-top: 3px; word-break: break-word; }
+    .missing-val { color: var(--red-600); font-style: italic; font-size: 0.86rem; }
+
+    /* Div 2: Shiksha Sathi Notes Library */
+    .toolbar {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 0.92rem; }
+    .crumb {
+      color: var(--red-700);
+      cursor: pointer;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .crumb:hover { background: var(--yellow-100); }
+    .crumb.active { color: var(--text-dark); cursor: default; background: none; }
+    .sep { color: var(--text-muted); }
+
+    .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .search-box {
+      padding: 8px 12px;
+      border: 1.5px solid var(--border-warm);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      outline: none;
+      width: 190px;
+      background: #fff;
+    }
+    .search-box:focus { border-color: var(--red-600); }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--red-800);
+      margin: 16px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 14px;
+    }
+
+    .note-folder-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 18px 14px;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 9px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    .note-folder-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(220, 38, 38, 0.12);
+      border-color: var(--red-600);
+    }
+
+    .icon-badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      border: 2px solid var(--yellow-300);
+    }
+    .folder-title { font-weight: 700; font-size: 1.02rem; word-break: break-word; color: #111827; }
+    .folder-sub { font-size: 0.8rem; color: var(--text-muted); }
+
+    .file-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .file-top { display: flex; align-items: center; gap: 11px; }
+    .file-icon {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      background: var(--yellow-100);
+      border: 1.5px solid var(--border-warm);
+    }
+    .file-actions { padding-top: 8px; border-top: 1px solid #fef3c7; }
+    .file-actions .btn { width: 100%; }
+
+    .status-box {
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--bg-cream);
+      border-radius: 14px;
+      border: 2px dashed var(--border-warm);
+      color: var(--text-muted);
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 4px solid var(--yellow-100);
+      border-top-color: var(--red-600);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* View-Only Preview Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(69, 10, 10, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      user-select: none;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 960px;
+      height: 88vh;
+      border-radius: 14px;
+      border: 2px solid var(--yellow-400);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-head {
+      padding: 12px 16px;
+      background: var(--red-50);
+      border-bottom: 2px solid var(--border-warm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .modal-head h3 { font-size: 1rem; color: var(--red-800); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .viewonly-badge {
+      background: var(--yellow-400);
+      color: var(--red-900);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .frame-wrap { position: relative; flex: 1; width: 100%; background: #1f2937; }
+    .frame-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+    .popout-blocker { position: absolute; top: 0; right: 0; width: 70px; height: 60px; z-index: 10; background: transparent; }
+
+    /* Div 3: Student ID Card */
+    .id-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .id-card-preview {
+      width: 100%;
+      max-width: 430px;
+      background: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid var(--red-700);
+      box-shadow: 0 14px 30px rgba(127, 29, 29, 0.22);
+    }
+    .id-top {
+      background: linear-gradient(135deg, var(--red-800), var(--red-600));
+      color: var(--white);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 5px solid var(--yellow-400);
+    }
+    .id-top h3 { font-size: 1.05rem; font-weight: 900; color: var(--yellow-300); }
+    .id-top small { font-size: 0.72rem; color: #fff; display: block; }
+    .id-body {
+      padding: 18px;
+      background: radial-gradient(circle at top right, var(--yellow-50), #ffffff 65%);
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .id-photo-box {
+      width: 105px;
+      height: 125px;
+      border-radius: 12px;
+      border: 3px solid var(--yellow-500);
+      background: linear-gradient(135deg, var(--red-100), var(--yellow-100));
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--red-800);
+      font-weight: 900;
+      font-size: 1.8rem;
+    }
+    .id-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .id-details p { font-size: 0.82rem; margin-bottom: 5px; }
+    .id-details strong { color: var(--red-900); }
+    .id-name { font-size: 1.12rem !important; font-weight: 900; color: var(--red-800) !important; margin-bottom: 7px !important; }
+    .id-footer {
+      background: var(--yellow-400);
+      color: var(--red-900);
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border-top: 2px solid var(--red-700);
+    }
+    .id-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+    /* Div 4: Refer & Earn */
+    .offer-banner {
+      background: linear-gradient(135deg, var(--red-700), var(--red-600));
+      color: var(--white);
+      border: 3px solid var(--yellow-400);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .offer-banner h3 { color: var(--yellow-300); font-size: 1.1rem; margin-bottom: 6px; }
+    .reward-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
+    .reward-option { position: relative; }
+    .reward-option input { position: absolute; opacity: 0; pointer-events: none; }
+    .reward-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 2px solid var(--border-warm);
+      background: var(--bg-cream);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--red-900);
+      transition: all 0.15s ease;
+    }
+    .reward-label .emoji { font-size: 1.45rem; }
+    .reward-option input:checked + .reward-label {
+      background: linear-gradient(135deg, var(--yellow-300), var(--yellow-400));
+      border-color: var(--red-700);
+      transform: translateY(-2px);
+    }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .format-preview {
+      background: #ffffff;
+      border: 1.5px dashed var(--red-600);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      color: var(--text-dark);
+    }
+    .referral-item {
+      background: var(--yellow-50);
+      border: 1px solid var(--yellow-500);
+      border-left: 4px solid var(--red-600);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 720px) {
+      .portal-nav { grid-template-columns: repeat(2, 1fr); }
+      .id-body { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    }
+
+    @media print {
+      body { background: #fff !important; }
+      .topbar, .portal-nav, #div1-profile, #div2-notes, #div4-refer, .id-actions, .no-print { display: none !important; }
+      #div3-idcard { display: block !important; border: none !important; box-shadow: none !important; }
+      #div3-idcard .card-header { display: none !important; }
+      .id-card-preview { box-shadow: none !important; margin: 20px auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">📚</div>
+        <div>
+          <h1>Shiksha Sathi Portal</h1>
+          <p>Profile &bull; Class Notes &bull; ID Card &bull; Refer &amp; Earn</p>
+        </div>
+      </div>
+      <div id="topbarUser" class="user-pill hidden">
+        <span id="topbarName">Student</span>
+        <button id="logoutBtn" class="btn btn-yellow btn-sm" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- LOGIN SECTION -->
+    <section id="loginSection" class="login-wrap">
+      <div class="card">
+        <div class="card-header">
+          <h2>🔐 Student Login</h2>
+          <p>फारममा भएको पूरा नाम, फोन नम्बर र जन्म मिति लेखेर लगइन गर्नुहोस्</p>
+        </div>
+        <div class="card-body">
+          <div id="loginStatus" class="alert alert-warning hidden"></div>
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="loginName">Full Name (पूरा नाम)</label>
+              <input type="text" id="loginName" class="form-control" placeholder="e.g. Aarav Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="loginPhone">Phone Number (फोन नम्बर)</label>
+              <input type="tel" id="loginPhone" class="form-control" placeholder="e.g. 9841234567" required />
+            </div>
+            <div class="form-group">
+              <label for="loginDob">Date of Birth (जन्म मिति)</label>
+              <input type="text" id="loginDob" class="form-control" placeholder="YYYY-MM-DD (e.g. 2068-05-12 or 2011-08-28)" required />
+            </div>
+            <button type="submit" id="loginBtn" class="btn btn-primary" style="width: 100%;">
+              Open Student Portal &rarr;
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-TAB PORTAL SECTION -->
+    <section id="portalSection" class="hidden">
+
+      <!-- 4 Tabs -->
+      <div class="portal-nav" role="tablist">
+        <button class="nav-tab active" data-target="div1-profile" type="button">
+          <span class="tab-icon">👤</span>
+          1. Profile
+        </button>
+        <button class="nav-tab" data-target="div2-notes" type="button">
+          <span class="tab-icon">📚</span>
+          2. Notes
+        </button>
+        <button class="nav-tab" data-target="div3-idcard" type="button">
+          <span class="tab-icon">🪪</span>
+          3. ID Card
+        </button>
+        <button class="nav-tab" data-target="div4-refer" type="button">
+          <span class="tab-icon">🎁</span>
+          4. Refer &amp; Earn
+        </button>
+      </div>
+
+      <!-- TAB 1 / DIV 1: PROFILE -->
+      <div id="div1-profile" class="portal-div card">
+        <div class="card-header">
+          <h2>👤 1. Student Profile (विद्यार्थी विवरण)</h2>
+          <p>फारममा भरिएको सम्पूर्ण विवरण यहाँ हेर्न सकिन्छ</p>
+        </div>
+        <div class="card-body">
+          <div class="profile-banner">
+            <div class="profile-avatar" id="profileInitials">ST</div>
+            <div>
+              <h3 id="profileHeroName" style="color:var(--red-900); font-size:1.25rem;">-</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+                <span class="badge badge-red" id="profileHeroId">ID: -</span>
+                <span class="badge badge-yellow" id="profileHeroClass">Class: -</span>
+                <span class="badge badge-green" id="profileHeroSubject">Subject: -</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="profileMissingNotice" class="alert alert-warning hidden"></div>
+          <div id="profileGrid" class="info-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2 / DIV 2: ALL NOTES FOR STUDENT'S CLASS (VIEW ONLY) -->
+      <div id="div2-notes" class="portal-div card hidden">
+        <div class="card-header">
+          <h2>📚 2. Class Digital Notes Library (View Only)</h2>
+          <p id="notesHeaderSubtitle">तपाईंको कक्षाको सम्पूर्ण विषय र नोटहरू यहाँ हेर्न सकिन्छ</p>
+        </div>
+        <div class="card-body">
+          <div class="toolbar">
+            <div class="breadcrumbs" id="breadcrumbs"></div>
+            <div class="controls">
+              <button class="btn btn-light btn-sm" id="backBtn" type="button" onclick="goBackNotes()" style="display:none;">⬅️ Back</button>
+              <input type="text" id="searchInput" class="search-box" placeholder="Search..." oninput="renderNoteItems()" />
+              <button class="btn btn-yellow btn-sm" type="button" onclick="loadNotesCurrent()">🔄 Refresh</button>
+            </div>
+          </div>
+
+          <div id="notesContentArea"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3 / DIV 3: STUDENT ID CARD -->
+      <div id="div3-idcard" class="portal-div card hidden">
+        <div class="card-header">
+          <h2>🪪 3. Student Identity Card (विद्यार्थी परिचयपत्र)</h2>
+          <p>फारमको विवरण प्रयोग गरी तयार पारिएको आधिकारिक डिजिटल आईडी कार्ड</p>
+        </div>
+        <div class="card-body">
+          <div class="id-stage">
+            <div class="id-card-preview">
+              <div class="id-top">
+                <div>
+                  <h3>STUDENT IDENTITY CARD</h3>
+                  <small id="idCardSchoolTop">Shiksha Sathi Portal</small>
+                </div>
+                <span class="badge badge-yellow" id="idCardBadgeId">ID: -</span>
+              </div>
+              <div class="id-body">
+                <div class="id-photo-box" id="idPhotoBox">ST</div>
+                <div class="id-details">
+                  <p class="id-name" id="idName">-</p>
+                  <p><strong>Class / Sec:</strong> <span id="idClassSec">-</span></p>
+                  <p><strong>DOB:</strong> <span id="idDob">-</span></p>
+                  <p><strong>Phone:</strong> <span id="idPhone">-</span></p>
+                  <p><strong>Guardian:</strong> <span id="idParent">-</span></p>
+                  <p><strong>Subjects:</strong> <span id="idSubjects">-</span></p>
+                  <p><strong>Address:</strong> <span id="idAddress">-</span></p>
+                </div>
+              </div>
+              <div class="id-footer">
+                <span>Joined: <span id="idStartDate">-</span></span>
+                <span>VERIFIED STUDENT &bull; <span id="idGender">-</span></span>
+              </div>
+            </div>
+
+            <div class="id-actions no-print">
+              <label class="btn btn-outline" style="cursor:pointer;">
+                📷 Add Photo (Optional)
+                <input type="file" id="idPhotoInput" accept="image/*" style="display:none;" />
+              </label>
+              <button type="button" id="printIdBtn" class="btn btn-yellow">🖨️ Print ID Card</button>
+              <button type="button" id="downloadIdBtn" class="btn btn-primary">⬇️ Download ID Card (PNG)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4 / DIV 4: REFER & EARN (WHATSAPP TO 9768006667) -->
+      <div id="div4-refer" class="portal-div card hidden">
+        <div class="card-header">
+          <h2>🎁 4. Refer a Friend &amp; Earn Rewards</h2>
+          <p>साथीलाई जोड्नुहोस् र WhatsApp (9768006667) मा Request पठाउनुहोस्</p>
+        </div>
+        <div class="card-body">
+          <div class="offer-banner">
+            <h3>📢 विशेष अफर (Special Referral Offer)</h3>
+            <p style="font-size:0.93rem;">
+              <strong>नोट:</strong> आफ्नै कक्षाको नभए पनि <strong>कक्षा ६ देखि १० (Grade 6–10)</strong> सम्मका जो कोही साथीलाई पनि यो अफरमा रेफर गर्न सक्नुहुन्छ!
+              साथी Join भएपछि तपाईंले तलका मध्ये कुनै एक उपहार पाउनुहुनेछ।
+            </p>
+          </div>
+
+          <form id="referForm">
+            <div class="form-group">
+              <label>1. Choose Your Reward (आफ्नो उपहार छान्नुहोस्) *</label>
+              <div class="reward-grid">
+                <div class="reward-option">
+                  <input type="radio" name="reward" id="rew1" value="Rs. 500 Cash" checked />
+                  <label class="reward-label" for="rew1"><span class="emoji">💵</span>Rs. 500 Cash</label>
+                </div>
+                <div class="reward-option">
+                  <input type="radio" name="reward" id="rew2" value="Game Topup" />
+                  <label class="reward-label" for="rew2"><span class="emoji">🎮</span>Game Topup</label>
+                </div>
+                <div class="reward-option">
+                  <input type="radio" name="reward" id="rew3" value="Movie Ticket" />
+                  <label class="reward-label" for="rew3"><span class="emoji">🎬</span>Movie Ticket</label>
+                </div>
+                <div class="reward-option">
+                  <input type="radio" name="reward" id="rew4" value="Set Book" />
+                  <label class="reward-label" for="rew4"><span class="emoji">📚</span>Set Book</label>
+                </div>
+                <div class="reward-option">
+                  <input type="radio" name="reward" id="rew5" value="Copy" />
+                  <label class="reward-label" for="rew5"><span class="emoji">📓</span>Copy</label>
+                </div>
+                <div class="reward-option">
+                  <input type="radio" name="reward" id="rew6" value="Next Year Discount" />
+                  <label class="reward-label" for="rew6"><span class="emoji">🏷️</span>Next Year Discount</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="two-col" style="margin-top:16px;">
+              <div class="form-group">
+                <label for="refYourName">Your Name (तपाईंको नाम) *</label>
+                <input type="text" id="refYourName" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="refYourPhone">Your Phone No (तपाईंको फोन नं.) *</label>
+                <input type="tel" id="refYourPhone" class="form-control" required />
+              </div>
+            </div>
+
+            <hr style="border:none; border-top:2px dashed var(--border-warm); margin:8px 0 16px;" />
+
+            <div class="two-col">
+              <div class="form-group">
+                <label for="refFriendName">Friend's Name (साथीको नाम) *</label>
+                <input type="text" id="refFriendName" class="form-control" placeholder="Friend's full name" required />
+              </div>
+              <div class="form-group">
+                <label for="refFriendPhone">Friend's Phone No (साथीको फोन नं.) *</label>
+                <input type="tel" id="refFriendPhone" class="form-control" placeholder="98XXXXXXXX" required />
+              </div>
+              <div class="form-group">
+                <label for="refFriendSchool">Friend's School (साथीको विद्यालय) *</label>
+                <input type="text" id="refFriendSchool" class="form-control" placeholder="School name" required />
+              </div>
+              <div class="form-group">
+                <label for="refFriendClass">Friend's Class (कक्षा ६–१०) *</label>
+                <select id="refFriendClass" class="form-control" required>
+                  <option value="">-- Select Grade (6-10) --</option>
+                  <option value="Class 6">Class 6</option>
+                  <option value="Class 7">Class 7</option>
+                  <option value="Class 8">Class 8</option>
+                  <option value="Class 9">Class 9</option>
+                  <option value="Class 10">Class 10</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="form-group">
+                <label for="refFriendAddress">Friend's Address (ठेगाना)</label>
+                <input type="text" id="refFriendAddress" class="form-control" placeholder="City / Tol" />
+              </div>
+              <div class="form-group">
+                <label for="refFriendRemarks">Subject / Game UID / Note (थप जानकारी)</label>
+                <input type="text" id="refFriendRemarks" class="form-control" placeholder="e.g. Math, Science / Game UID" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              📲 Generate Format &amp; Send Request on WhatsApp (9768006667)
+            </button>
+          </form>
+
+          <div id="referSuccessBox" class="hidden" style="margin-top:16px;"></div>
+
+          <div style="margin-top:22px;">
+            <h4 style="color:var(--red-900);">📋 Your Referral Requests</h4>
+            <div id="referralHistoryList" style="font-size:0.88rem; color:var(--text-muted); margin-top:6px;">
+              No referrals submitted yet.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- View-Only Preview Modal (Shiksha Sathi) -->
+  <div class="modal-backdrop" id="previewModal" oncontextmenu="return false;" onclick="if(event.target===this) closePreview()">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <h3 id="modalTitle">Preview</h3>
+          <span class="viewonly-badge">🔒 View Only</span>
+        </div>
+        <button class="btn btn-yellow btn-sm" type="button" onclick="closePreview()">✖️ Close</button>
+      </div>
+      <div class="frame-wrap">
+        <div class="popout-blocker" title="View Only Mode"></div>
+        <iframe id="previewFrame" src=""></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // APPS SCRIPT URLS & WHATSAPP NUMBER
+    // =========================================================================
+    const STUDENT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxhF3_4rdDKaZ1zPO3K9ptvsoqI_6wZTub103kjH6hxUZaCVS2iLIXWLlb4Yk9kU4woiQ/exec";
+    const NOTES_SCRIPT_URL   = "https://script.google.com/macros/s/AKfycbz-04FSW6uJgAz3vfdg4x6YAchv5Zan8-yOkvlpaKxCmnnA79WigxfBmsMQXTkRRTgk-A/exec";
+
+    // WhatsApp target: 9768006667 (Nepal country code 977)
+    const ADMIN_WHATSAPP_DISPLAY = "9768006667";
+    const ADMIN_WHATSAPP_WA = "9779768006667";
+
+    // =========================================================================
+    // STATE & HELPERS
+    // =========================================================================
+    let allStudents = [];
+    let currentStudent = null;
+    let customPhotoDataUrl = null;
+
+    const notesState = {
+      lockedClassFolder: "",
+      className: "",
+      subjectName: "",
+      unitName: "",
+      chapterName: "",
+      level: "subjects",
+      folders: [],
+      files: [],
+      visibleFolders: [],
+      visibleFiles: []
+    };
+
+    const SUBJECT_ICONS = {
+      "maths":     { icon: "📐", bg: "#fef9c3" },
+      "math":      { icon: "📐", bg: "#fef9c3" },
+      "science":   { icon: "🔬", bg: "#fee2e2" },
+      "english":   { icon: "📖", bg: "#fef08a" },
+      "social":    { icon: "🌍", bg: "#ffedd5" },
+      "nepali":    { icon: "🇳🇵", bg: "#fecaca" },
+      "computer":  { icon: "💻", bg: "#fef9c3" },
+      "opt. math": { icon: "📊", bg: "#fee2e2" },
+      "opt math":  { icon: "📊", bg: "#fee2e2" },
+      "account":   { icon: "🧾", bg: "#fef08a" }
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeName(name) {
+      return String(name || "").trim().replace(/\s+/g, " ").toLowerCase();
+    }
+
+    function normalizePhone(phone) {
+      let digits = String(phone || "").replace(/\D/g, "");
+      if (digits.startsWith("977") && digits.length > 10) digits = digits.slice(3);
+      if (digits.startsWith("0") && digits.length > 10) digits = digits.slice(1);
+      return digits;
+    }
+
+    function normalizeDob(dob) {
+      let s = String(dob || "").trim().replace(/\//g, "-");
+      const parts = s.split("-");
+      if (parts.length === 3) {
+        if (parts[0].length === 4) {
+          return `${parts[0]}-${parts[1].padStart(2, "0")}-${parts[2].padStart(2, "0")}`;
+        }
+        if (parts[2].length === 4) {
+          return `${parts[2]}-${parts[1].padStart(2, "0")}-${parts[0].padStart(2, "0")}`;
+        }
+      }
+      return s.toLowerCase();
+    }
+
+    function extractClassNumber(classStr) {
+      const m = String(classStr || "").match(/\d+/);
+      if (m) return m[0];
+      const map = { vi: "6", vii: "7", viii: "8", ix: "9", x: "10", six: "6", seven: "7", eight: "8", nine: "9", ten: "10" };
+      return map[String(classStr || "").trim().toLowerCase()] || "";
+    }
+
+    function getInitials(name) {
+      const parts = String(name || "ST").trim().split(/\s+/);
+      return ((parts[0]?.[0] || "") + (parts[1]?.[0] || "")).toUpperCase() || "ST";
+    }
+
+    // =========================================================================
+    // LOGIN FLOW
+    // =========================================================================
+    const loginForm = document.getElementById("loginForm");
+    const loginStatus = document.getElementById("loginStatus");
+    const loginBtn = document.getElementById("loginBtn");
+
+    function showLoginMessage(msg, type = "error") {
+      loginStatus.textContent = msg;
+      loginStatus.className = `alert alert-${type}`;
+      loginStatus.classList.remove("hidden");
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inputName = normalizeName(document.getElementById("loginName").value);
+      const inputPhone = normalizePhone(document.getElementById("loginPhone").value);
+      const inputDob = normalizeDob(document.getElementById("loginDob").value);
+
+      if (!inputName || !inputPhone || !inputDob) {
+        showLoginMessage("कृपया नाम, फोन नम्बर र जन्म मिति तीनवटै भर्नुहोस्।", "error");
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Checking Form Data...";
+      showLoginMessage("Google Sheet बाट डेटा लोड हुँदैछ...", "warning");
+
+      try {
+        if (allStudents.length === 0) {
+          const res = await fetch(STUDENT_SCRIPT_URL);
+          const json = await res.json();
+          if (json.status !== "success" || !Array.isArray(json.data)) {
+            throw new Error(json.message || "Failed to load student data.");
+          }
+          allStudents = json.data;
+        }
+
+        const matched = allStudents.find((s) => (
+          normalizeName(s.fullName) === inputName &&
+          normalizePhone(s.phoneNo) === inputPhone &&
+          normalizeDob(s.dob) === inputDob
+        ));
+
+        if (!matched) {
+          showLoginMessage("फारममा तपाईंको नाम, फोन नम्बर र जन्म मिति मेल खाएन। कृपया सही विवरण लेख्नुहोस्।", "error");
+          return;
+        }
+
+        currentStudent = matched;
+        loginStatus.classList.add("hidden");
+        openPortal();
+      } catch (err) {
+        showLoginMessage("डेटा लोड गर्न समस्या भयो: " + err.message, "error");
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Open Student Portal →";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      currentStudent = null;
+      customPhotoDataUrl = null;
+      notesState.lockedClassFolder = "";
+      notesState.className = "";
+      notesState.subjectName = "";
+      notesState.unitName = "";
+      notesState.chapterName = "";
+      document.getElementById("portalSection").classList.add("hidden");
+      document.getElementById("topbarUser").classList.add("hidden");
+      document.getElementById("loginSection").classList.remove("hidden");
+      loginForm.reset();
+    });
+
+    // =========================================================================
+    // 4-TAB PORTAL CONTROLLER
+    // =========================================================================
+    function openPortal() {
+      document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("portalSection").classList.remove("hidden");
+      document.getElementById("topbarUser").classList.remove("hidden");
+      document.getElementById("topbarName").textContent = currentStudent.fullName || "Student";
+
+      renderDiv1Profile();
+      initDiv2Notes();
+      renderDiv3IdCard();
+      renderDiv4Refer();
+      activateTab("div1-profile");
+    }
+
+    document.querySelectorAll(".nav-tab").forEach((tab) => {
+      tab.addEventListener("click", () => activateTab(tab.dataset.target));
+    });
+
+    function activateTab(targetId) {
+      document.querySelectorAll(".nav-tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.target === targetId);
+      });
+      document.querySelectorAll(".portal-div").forEach((d) => {
+        d.classList.toggle("hidden", d.id !== targetId);
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: PROFILE
+    // =========================================================================
+    function renderDiv1Profile() {
+      const s = currentStudent;
+      document.getElementById("profileInitials").textContent = getInitials(s.fullName);
+      document.getElementById("profileHeroName").textContent = s.fullName || "-";
+      document.getElementById("profileHeroId").textContent = `ID: ${s.studentId || "N/A"}`;
+      document.getElementById("profileHeroClass").textContent = `Class: ${s.studentClass || "N/A"}`;
+      document.getElementById("profileHeroSubject").textContent = `Subject: ${s.subject || "Not Updated"}`;
+
+      const fields = [
+        ["Student ID", s.studentId],
+        ["Full Name", s.fullName],
+        ["Date of Birth", s.dob],
+        ["Gender", s.gender],
+        ["Class", s.studentClass],
+        ["Section", s.section],
+        ["School Name", s.schoolName],
+        ["Phone No", s.phoneNo],
+        ["Email", s.studentEmail],
+        ["Parents / Guardian", s.parentsName],
+        ["Address", s.address],
+        ["Enrolled Subjects", s.subject],
+        ["Starting Date", s.startingDate],
+        ["Note 1", s.note1],
+        ["Note 2", s.note2],
+        ["Note 3", s.note3],
+        ["General Note", s.note]
+      ];
+
+      const missing = [];
+      if (!s.studentClass) missing.push("Class");
+      if (!s.subject) missing.push("Subject");
+
+      const missingNotice = document.getElementById("profileMissingNotice");
+      if (missing.length > 0) {
+        missingNotice.textContent = `⚠️ तपाईंको फारममा (${missing.join(", ")}) जानकारी छैन — कृपया अपडेट गर्नुहोस्।`;
+        missingNotice.classList.remove("hidden");
+      } else {
+        missingNotice.classList.add("hidden");
+      }
+
+      document.getElementById("profileGrid").innerHTML = fields
+        .map(([label, val]) => {
+          const clean = String(val || "").trim();
+          return `
+            <div class="info-item">
+              <div class="label">${escapeHtml(label)}</div>
+              <div class="value">
+                ${clean ? escapeHtml(clean) : '<span class="missing-val">फारममा छैन — अपडेट गर्नुहोस्</span>'}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // =========================================================================
+    // TAB 2: ALL NOTES FOR STUDENT'S CLASS (OTHER CLASSES COMPLETELY HIDDEN)
+    // =========================================================================
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closePreview();
+    });
+
+    async function initDiv2Notes() {
+      const sClass = String(currentStudent.studentClass || "").trim();
+
+      document.getElementById("notesHeaderSubtitle").textContent =
+        `Class: ${sClass || "Not Set"} • All Class Notes & Subjects (View Only)`;
+
+      notesState.lockedClassFolder = "";
+      notesState.className = "";
+      notesState.subjectName = "";
+      notesState.unitName = "";
+      notesState.chapterName = "";
+      notesState.folders = [];
+      notesState.files = [];
+
+      const area = document.getElementById("notesContentArea");
+
+      if (!sClass) {
+        renderNotesBreadcrumbs();
+        area.innerHTML = `<div class="status-box">⚠️ तपाईंको फारममा कक्षा (Class) उल्लेख गरिएको छैन। कृपया फारम अपडेट गर्नुहोस्।</div>`;
+        return;
+      }
+
+      area.innerHTML = `<div class="status-box"><div class="spinner"></div><p>Loading your class notes...</p></div>`;
+
+      try {
+        // Resolve the student's exact class folder silently (other classes are never displayed)
+        const res = await fetch(NOTES_SCRIPT_URL);
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || "Unable to fetch notes.");
+
+        const classFolders = data.folders || [];
+        const targetNum = extractClassNumber(sClass);
+
+        const matchedClass = classFolders.find((f) => {
+          const fname = String(f.name || "").trim();
+          if (fname.toLowerCase() === sClass.toLowerCase()) return true;
+          if (targetNum && extractClassNumber(fname) === targetNum) return true;
+          return false;
+        });
+
+        if (!matchedClass) {
+          renderNotesBreadcrumbs();
+          area.innerHTML = `<div class="status-box">📭 तपाईंको कक्षा (${escapeHtml(sClass)}) का लागि नोट फोल्डर भेटिएन।</div>`;
+          return;
+        }
+
+        notesState.lockedClassFolder = matchedClass.name;
+        notesState.className = matchedClass.name;
+        await loadNotesCurrent();
+      } catch (err) {
+        area.innerHTML = `<div class="status-box">❌ Notes सर्भरसँग जडान हुन सकेन।</div>`;
+      }
+    }
+
+    async function loadNotesCurrent() {
+      if (!notesState.lockedClassFolder) {
+        await initDiv2Notes();
+        return;
+      }
+
+      // Strictly lock to the student's class only
+      notesState.className = notesState.lockedClassFolder;
+
+      renderNotesBreadcrumbs();
+      document.getElementById("backBtn").style.display =
+        (notesState.subjectName || notesState.unitName || notesState.chapterName) ? "inline-flex" : "none";
+
+      const area = document.getElementById("notesContentArea");
+      area.innerHTML = `<div class="status-box"><div class="spinner"></div><p>Loading notes...</p></div>`;
+
+      try {
+        const qs = new URLSearchParams();
+        qs.set("className", notesState.className);
+        if (notesState.subjectName) qs.set("subjectName", notesState.subjectName);
+        if (notesState.unitName) qs.set("unitName", notesState.unitName);
+        if (notesState.chapterName) qs.set("chapterName", notesState.chapterName);
+
+        const res = await fetch(`${NOTES_SCRIPT_URL}?${qs.toString()}`);
+        const data = await res.json();
+
+        if (!data.success) {
+          area.innerHTML = `<div class="status-box">❌ ${escapeHtml(data.error || "Something went wrong.")}</div>`;
+          return;
+        }
+
+        notesState.level = data.level;
+        notesState.folders = data.folders || [];
+        notesState.files = data.files || [];
+        document.getElementById("searchInput").value = "";
+        renderNoteItems();
+      } catch (err) {
+        area.innerHTML = `<div class="status-box">❌ Unable to connect to the notes server. Please try again later.</div>`;
+      }
+    }
+
+    function renderNotesBreadcrumbs() {
+      const bc = document.getElementById("breadcrumbs");
+      if (!notesState.lockedClassFolder) {
+        bc.innerHTML = `<span class="crumb active">📚 My Class Notes</span>`;
+        return;
+      }
+
+      // Root breadcrumb starts at the student's own class only
+      const parts = [{ label: `🎓 ${notesState.lockedClassFolder}`, sub: "", unit: "", ch: "" }];
+      if (notesState.subjectName) parts.push({ label: notesState.subjectName, sub: notesState.subjectName, unit: "", ch: "" });
+      if (notesState.unitName) parts.push({ label: notesState.unitName, sub: notesState.subjectName, unit: notesState.unitName, ch: "" });
+      if (notesState.chapterName) parts.push({ label: notesState.chapterName, sub: notesState.subjectName, unit: notesState.unitName, ch: notesState.chapterName });
+
+      bc.innerHTML = parts
+        .map((p, idx) => {
+          const isLast = idx === parts.length - 1;
+          return `
+            <span class="crumb ${isLast ? "active" : ""}" data-crumb-idx="${idx}">
+              ${escapeHtml(p.label)}
+            </span>
+            ${!isLast ? '<span class="sep">/</span>' : ""}
+          `;
+        })
+        .join("");
+
+      bc.querySelectorAll(".crumb:not(.active)").forEach((el) => {
+        const idx = Number(el.dataset.crumbIdx);
+        const p = parts[idx];
+        el.addEventListener("click", () => navigateNotes(p.sub, p.unit, p.ch));
+      });
+    }
+
+    function navigateNotes(sub, unit, ch) {
+      notesState.subjectName = sub;
+      notesState.unitName = unit;
+      notesState.chapterName = ch;
+      loadNotesCurrent();
+    }
+
+    function goBackNotes() {
+      if (notesState.chapterName) notesState.chapterName = "";
+      else if (notesState.unitName) notesState.unitName = "";
+      else if (notesState.subjectName) notesState.subjectName = "";
+      loadNotesCurrent();
+    }
+
+    function renderNoteItems() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      notesState.visibleFolders = notesState.folders.filter((f) => f.name.toLowerCase().includes(query));
+      notesState.visibleFiles = notesState.files.filter((f) => f.name.toLowerCase().includes(query));
+
+      const area = document.getElementById("notesContentArea");
+
+      if (notesState.visibleFolders.length === 0 && notesState.visibleFiles.length === 0) {
+        area.innerHTML = `<div class="status-box">📭 No notes or folders available here yet.</div>`;
+        return;
+      }
+
+      let html = "";
+
+      if (notesState.visibleFolders.length > 0) {
+        if (notesState.level === "unit_contents" && notesState.visibleFiles.length > 0) {
+          html += `<div class="section-title">📂 Chapters</div>`;
+        }
+        html += `<div class="notes-grid">` + notesState.visibleFolders.map((item, i) => {
+          let icon = "📁", bg = "#fef9c3", subText = "Open folder";
+          if (notesState.level === "subjects") {
+            const meta = SUBJECT_ICONS[item.name.trim().toLowerCase()] || { icon: "📘", bg: "#fef9c3" };
+            icon = meta.icon;
+            bg = meta.bg;
+            subText = "Browse units";
+          } else if (notesState.level === "units") {
+            icon = "📑";
+            bg = "#fee2e2";
+            subText = "Open unit";
+          } else if (notesState.level === "unit_contents") {
+            icon = "📂";
+            bg = "#fef08a";
+            subText = "View chapter notes";
+          }
+          return `
+            <div class="note-folder-card" data-folder-idx="${i}">
+              <div class="icon-badge" style="background:${bg}">${icon}</div>
+              <div class="folder-title">${escapeHtml(item.name)}</div>
+              <div class="folder-sub">${subText}</div>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      if (notesState.visibleFiles.length > 0) {
+        if (notesState.visibleFolders.length > 0) {
+          html += `<div class="section-title">📄 Notes (View Only)</div>`;
+        }
+        html += `<div class="notes-grid">` + notesState.visibleFiles.map((file, i) => {
+          const icon = getFileIcon(file.mimeType || "", file.name || "");
+          return `
+            <div class="file-card">
+              <div class="file-top">
+                <div class="file-icon">${icon}</div>
+                <div style="min-width:0; flex:1;">
+                  <div class="folder-title" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</div>
+                  <div class="folder-sub">${formatSize(file.size)} &bull; ${new Date(file.updatedAt).toLocaleDateString()}</div>
+                </div>
+              </div>
+              <div class="file-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-file-idx="${i}">👁️ View Note (Read Only)</button>
+              </div>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      area.innerHTML = html;
+
+      area.querySelectorAll(".note-folder-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const item = notesState.visibleFolders[Number(card.dataset.folderIdx)];
+          if (!item) return;
+          if (notesState.level === "subjects") navigateNotes(item.name, "", "");
+          else if (notesState.level === "units") navigateNotes(notesState.subjectName, item.name, "");
+          else if (notesState.level === "unit_contents") navigateNotes(notesState.subjectName, notesState.unitName, item.name);
+        });
+      });
+
+      area.querySelectorAll("[data-file-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const file = notesState.visibleFiles[Number(btn.dataset.fileIdx)];
+          if (file) openPreview(file.name, file.previewUrl);
+        });
+      });
+    }
+
+    function getFileIcon(mime, name) {
+      const n = name.toLowerCase();
+      if (mime.includes("pdf") || n.endsWith(".pdf")) return "📕";
+      if (mime.includes("image") || /\.(png|jpg|jpeg|gif|webp)$/.test(n)) return "🖼️";
+      if (mime.includes("word") || /\.(doc|docx)$/.test(n)) return "📝";
+      if (mime.includes("presentation") || /\.(ppt|pptx)$/.test(n)) return "📊";
+      if (mime.includes("spreadsheet") || /\.(xls|xlsx|csv)$/.test(n)) return "📈";
+      if (mime.includes("video")) return "🎬";
+      return "📄";
+    }
+
+    function formatSize(bytes) {
+      if (!bytes) return "0 B";
+      const k = 1024, sizes = ["B", "KB", "MB", "GB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return (bytes / Math.pow(k, i)).toFixed(1) + " " + sizes[i];
+    }
+
+    function openPreview(name, previewUrl) {
+      document.getElementById("modalTitle").textContent = name;
+      document.getElementById("previewFrame").src = previewUrl;
+      document.getElementById("previewModal").classList.add("open");
+    }
+
+    function closePreview() {
+      document.getElementById("previewModal").classList.remove("open");
+      document.getElementById("previewFrame").src = "";
+    }
+
+    // =========================================================================
+    // TAB 3: STUDENT ID CARD
+    // =========================================================================
+    function renderDiv3IdCard() {
+      const s = currentStudent;
+      document.getElementById("idCardSchoolTop").textContent = s.schoolName || "Shiksha Sathi Portal";
+      document.getElementById("idCardBadgeId").textContent = `ID: ${s.studentId || "N/A"}`;
+      document.getElementById("idName").textContent = s.fullName || "-";
+      document.getElementById("idClassSec").textContent = `${s.studentClass || "-"}${s.section ? " / " + s.section : ""}`;
+      document.getElementById("idDob").textContent = s.dob || "-";
+      document.getElementById("idPhone").textContent = s.phoneNo || "-";
+      document.getElementById("idParent").textContent = s.parentsName || "-";
+      document.getElementById("idSubjects").textContent = s.subject || "-";
+      document.getElementById("idAddress").textContent = s.address || "-";
+      document.getElementById("idStartDate").textContent = s.startingDate || "2083";
+      document.getElementById("idGender").textContent = s.gender || "STUDENT";
+
+      const photoBox = document.getElementById("idPhotoBox");
+      if (customPhotoDataUrl) {
+        photoBox.innerHTML = `<img src="${customPhotoDataUrl}" alt="Student Photo" />`;
+      } else {
+        photoBox.textContent = getInitials(s.fullName);
+      }
+    }
+
+    document.getElementById("idPhotoInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        customPhotoDataUrl = ev.target.result;
+        renderDiv3IdCard();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("printIdBtn").addEventListener("click", () => window.print());
+
+    document.getElementById("downloadIdBtn").addEventListener("click", () => {
+      const s = currentStudent;
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 540;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 900, 540);
+      ctx.strokeStyle = "#b91c1c";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(5, 5, 890, 530);
+
+      ctx.fillStyle = "#b91c1c";
+      ctx.fillRect(10, 10, 880, 105);
+      ctx.fillStyle = "#facc15";
+      ctx.fillRect(10, 115, 880, 12);
+
+      ctx.fillStyle = "#fde047";
+      ctx.font = "bold 32px Segoe UI, Arial";
+      ctx.fillText("STUDENT IDENTITY CARD", 36, 58);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "20px Segoe UI, Arial";
+      ctx.fillText(s.schoolName || "Shiksha Sathi Portal", 36, 92);
+
+      ctx.fillStyle = "#facc15";
+      ctx.fillRect(660, 36, 200, 44);
+      ctx.fillStyle = "#7f1d1d";
+      ctx.font = "bold 20px Segoe UI, Arial";
+      ctx.fillText(`ID: ${s.studentId || "N/A"}`, 676, 65);
+
+      ctx.fillStyle = "#fef9c3";
+      ctx.fillRect(40, 160, 190, 230);
+      ctx.strokeStyle = "#eab308";
+      ctx.lineWidth = 5;
+      ctx.strokeRect(40, 160, 190, 230);
+
+      const drawTextDetails = () => {
+        ctx.fillStyle = "#991b1b";
+        ctx.font = "bold 30px Segoe UI, Arial";
+        ctx.fillText(s.fullName || "-", 265, 192);
+
+        const lines = [
+          `Class / Sec: ${s.studentClass || "-"}${s.section ? " / " + s.section : ""}`,
+          `Date of Birth: ${s.dob || "-"}`,
+          `Phone No: ${s.phoneNo || "-"}`,
+          `Guardian: ${s.parentsName || "-"}`,
+          `Subjects: ${s.subject || "-"}`,
+          `Address: ${s.address || "-"}`
+        ];
+        ctx.fillStyle = "#1f2937";
+        ctx.font = "21px Segoe UI, Arial";
+        lines.forEach((line, idx) => ctx.fillText(line.slice(0, 50), 265, 240 + idx * 36));
+
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(10, 470, 880, 60);
+        ctx.fillStyle = "#7f1d1d";
+        ctx.font = "bold 20px Segoe UI, Arial";
+        ctx.fillText(`Joined: ${s.startingDate || "-"}`, 36, 507);
+        ctx.fillText(`VERIFIED STUDENT • ${s.gender || ""}`, 560, 507);
+
+        const link = document.createElement("a");
+        link.download = `ID_Card_${(s.fullName || "Student").replace(/\s+/g, "_")}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      };
+
+      if (customPhotoDataUrl) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 40, 160, 190, 230);
+          drawTextDetails();
+        };
+        img.src = customPhotoDataUrl;
+      } else {
+        ctx.fillStyle = "#991b1b";
+        ctx.font = "bold 62px Segoe UI, Arial";
+        ctx.fillText(getInitials(s.fullName), 92, 295);
+        drawTextDetails();
+      }
+    });
+
+    // =========================================================================
+    // TAB 4: REFER & EARN (FORMATTED WHATSAPP REQUEST -> 9768006667)
+    // =========================================================================
+    function renderDiv4Refer() {
+      document.getElementById("refYourName").value = currentStudent.fullName || "";
+      document.getElementById("refYourPhone").value = currentStudent.phoneNo || "";
+      document.getElementById("referSuccessBox").classList.add("hidden");
+      renderReferralHistory();
+    }
+
+    function getReferralStorageKey() {
+      return `referrals_${normalizePhone(currentStudent.phoneNo) || currentStudent.studentId || "guest"}`;
+    }
+
+    function renderReferralHistory() {
+      const listEl = document.getElementById("referralHistoryList");
+      const saved = JSON.parse(localStorage.getItem(getReferralStorageKey()) || "[]");
+      if (saved.length === 0) {
+        listEl.innerHTML = "No referrals submitted yet.";
+        return;
+      }
+      listEl.innerHTML = saved
+        .map((r) => `
+          <div class="referral-item">
+            <strong>${escapeHtml(r.friendName)}</strong> (${escapeHtml(r.friendClass)} &bull; ${escapeHtml(r.friendSchool)})<br />
+            📞 ${escapeHtml(r.friendPhone)} &bull; 🎁 Reward: <strong>${escapeHtml(r.reward)}</strong> &bull;
+            <span style="color:var(--text-muted);">${escapeHtml(r.date)}</span>
+          </div>
+        `)
+        .join("");
+    }
+
+    function buildWhatsAppRequestMessage(record) {
+      return [
+        `🎁 *REFER & EARN REQUEST*`,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `🆔 *Request ID:* ${record.refId}`,
+        `📅 *Date:* ${record.date}`,
+        `🏆 *Selected Reward:* ${record.reward}`,
+        ``,
+        `👤 *Referrer Details (पठाउने विद्यार्थी):*`,
+        `• Name: ${record.yourName}`,
+        `• Phone: ${record.yourPhone}`,
+        `• Student ID: ${currentStudent.studentId || "N/A"}`,
+        `• Class: ${currentStudent.studentClass || "N/A"}`,
+        ``,
+        `🧑‍🎓 *Friend Details (साथीको विवरण):*`,
+        `• Name: ${record.friendName}`,
+        `• Phone: ${record.friendPhone}`,
+        `• School: ${record.friendSchool}`,
+        `• Class: ${record.friendClass}`,
+        `• Address: ${record.friendAddress || "N/A"}`,
+        `• Note / Subject / UID: ${record.remarks || "N/A"}`,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `📌 *Offer:* Class 6-10 Referral Program`
+      ].join("\n");
+    }
+
+    document.getElementById("referForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const reward = document.querySelector('input[name="reward"]:checked')?.value || "Rs. 500 Cash";
+      const record = {
+        refId: "REF-" + Math.floor(100000 + Math.random() * 900000),
+        yourName: document.getElementById("refYourName").value.trim(),
+        yourPhone: document.getElementById("refYourPhone").value.trim(),
+        friendName: document.getElementById("refFriendName").value.trim(),
+        friendPhone: document.getElementById("refFriendPhone").value.trim(),
+        friendSchool: document.getElementById("refFriendSchool").value.trim(),
+        friendClass: document.getElementById("refFriendClass").value,
+        friendAddress: document.getElementById("refFriendAddress").value.trim(),
+        remarks: document.getElementById("refFriendRemarks").value.trim(),
+        reward,
+        date: new Date().toLocaleDateString()
+      };
+
+      const key = getReferralStorageKey();
+      const existing = JSON.parse(localStorage.getItem(key) || "[]");
+      existing.unshift(record);
+      localStorage.setItem(key, JSON.stringify(existing));
+
+      const formattedMsg = buildWhatsAppRequestMessage(record);
+      const waUrl = `https://wa.me/${ADMIN_WHATSAPP_WA}?text=${encodeURIComponent(formattedMsg)}`;
+
+      // Open WhatsApp automatically with the formatted request
+      window.open(waUrl, "_blank", "noopener");
+
+      const successBox = document.getElementById("referSuccessBox");
+      successBox.innerHTML = `
+        <div class="alert alert-success">
+          ✅ Referral Request <strong>${escapeHtml(record.refId)}</strong> तयार भयो! WhatsApp (${ADMIN_WHATSAPP_DISPLAY}) मा पठाउन तल क्लिक गर्नुहोस्:
+          <div class="format-preview">${escapeHtml(formattedMsg)}</div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-yellow btn-sm">📲 Send on WhatsApp (${ADMIN_WHATSAPP_DISPLAY})</a>
+            <button type="button" id="copyRefBtn" class="btn btn-outline btn-sm">📋 Copy Format</button>
+          </div>
+        </div>
+      `;
+      successBox.classList.remove("hidden");
+
+      document.getElementById("copyRefBtn").addEventListener("click", () => {
+        navigator.clipboard?.writeText(formattedMsg);
+        document.getElementById("copyRefBtn").textContent = "✅ Copied!";
+      });
+
+      renderReferralHistory();
+      e.target.reset();
+      document.getElementById("rew1").checked = true;
+      document.getElementById("refYourName").value = currentStudent.fullName || "";
+      document.getElementById("refYourPhone").value = currentStudent.phoneNo || "";
+    });
+  </script>
+</body>
+</html>

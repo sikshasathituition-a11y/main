@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unified Teacher Portal — Shikshya Shathi Tuition Service</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --red: #B91C1C;
+      --red-bright: #DC2626;
+      --red-dark: #7F1D1D;
+      --yellow: #FACC15;
+      --yellow-soft: #FEF9C3;
+      --gold: #EAB308;
+      --crimson: #C8102E;
+      --crimson-dark: #9B0B22;
+      --navy: #003893;
+      --navy-dark: #00235D;
+      --bg: #F8FAFC;
+      --border: #CBD5E1;
+      --text: #1E293B;
+      --muted: #64748B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", "Noto Sans Devanagari", Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; }
+
+    /* =======================================================
+       GLOBAL PORTAL HEADER & NAVIGATION
+       ======================================================= */
+    .top-strip { background: var(--red-dark); color: #FEF08A; font-size: 12px; padding: 6px 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-weight: 600; }
+    .gov-header {
+      background: #fff;
+      border-top: 5px solid var(--red);
+      border-bottom: 5px solid var(--yellow);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .gov-header img { height: 74px; width: 74px; object-fit: contain; border-radius: 8px; border: 2px solid var(--red); padding: 2px; }
+    .header-titles h4 { color: var(--red); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 800; }
+    .header-titles h1 { color: var(--red-dark); font-size: 22px; font-weight: 900; margin: 2px 0; }
+    .header-titles p { color: #334155; font-size: 13px; font-weight: 600; }
+    .nav-bar { background: linear-gradient(90deg, var(--red-dark), var(--red)); padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .nav-badge { background: var(--yellow); color: var(--red-dark); padding: 3px 12px; border-radius: 4px; font-size: 12px; font-weight: 800; }
+    .nav-note { color: #FEF9C3; font-size: 13px; font-weight: 600; }
+
+    .portal-container { max-width: 1020px; margin: 26px auto; padding: 0 16px 50px; }
+
+    .btn-red { background: var(--red); color: #fff; border: none; padding: 10px 20px; font-size: 14px; font-weight: 700; border-radius: 5px; cursor: pointer; }
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-red:disabled { background: #94A3B8; cursor: not-allowed; }
+    .btn-yellow { background: var(--yellow); color: var(--red-dark); border: 1.5px solid var(--gold); padding: 9px 18px; font-size: 14px; font-weight: 800; border-radius: 5px; cursor: pointer; }
+    .btn-yellow:hover { background: #FDE047; }
+    .btn-navy { background: var(--navy); color: #fff; border: none; padding: 10px 20px; font-size: 14px; font-weight: 700; border-radius: 5px; cursor: pointer; }
+    .btn-navy:hover { background: var(--navy-dark); }
+    .btn-outline { background: #fff; color: var(--red-dark); border: 1.5px solid var(--red); padding: 9px 16px; font-size: 14px; font-weight: 700; border-radius: 5px; cursor: pointer; }
+    .btn-outline:hover { background: #FEF2F2; }
+
+    /* =======================================================
+       ENTRY / VERIFICATION SCREEN
+       ======================================================= */
+    .entry-switch-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .entry-tab-btn {
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      border-radius: 6px;
+      border: 2px solid var(--red);
+      background: #fff;
+      color: var(--red-dark);
+      cursor: pointer;
+    }
+    .entry-tab-btn.active {
+      background: linear-gradient(135deg, #991B1B 0%, #DC2626 100%);
+      color: #FEF08A;
+      border-bottom: 4px solid var(--yellow);
+    }
+
+    .verify-card {
+      background: #fff;
+      border: 2px solid var(--red);
+      border-top: 6px solid var(--yellow);
+      border-radius: 8px;
+      padding: 28px;
+      max-width: 600px;
+      margin: 10px auto;
+      box-shadow: 0 6px 20px rgba(185, 28, 28, 0.1);
+    }
+    .verify-card h2 { color: var(--red-dark); font-size: 20px; margin-bottom: 6px; }
+    .verify-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+    .verify-card .field { margin-bottom: 14px; }
+    .verify-card .field label { display: block; font-size: 13px; font-weight: 700; color: var(--red-dark); margin-bottom: 5px; }
+    .verify-card .field input { width: 100%; padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 4px; font-size: 14px; }
+    .verify-card .field input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12); }
+
+    .alert { margin-top: 14px; padding: 12px 16px; border-radius: 4px; font-size: 13.5px; font-weight: 600; display: none; }
+    .alert.success { display: block; background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+    .alert.error { display: block; background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+
+    /* =======================================================
+       UNIFIED DASHBOARD & MODULE TABS
+       ======================================================= */
+    #portalDashboard { display: none; }
+
+    .action-bar {
+      background: #fff;
+      border: 2px solid var(--yellow);
+      border-left: 6px solid var(--red);
+      padding: 14px 20px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+
+    .main-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .main-tab-btn {
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      border: 2px solid var(--red);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--red-dark);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .main-tab-btn:hover { background: #FEF2F2; }
+    .main-tab-btn.active {
+      background: linear-gradient(135deg, #991B1B 0%, #DC2626 100%);
+      color: #FEF08A;
+      border-bottom: 4px solid var(--yellow);
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.22);
+    }
+
+    .module-panel { display: none; }
+    .module-panel.active-module { display: block; }
+
+    /* =======================================================
+       MODULE 1: REGISTRATION FORM (teacher darta.html)
+       ======================================================= */
+    .darta-wrap .form-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: 6px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(0, 56, 147, 0.07);
+    }
+    .darta-wrap .form-intro {
+      background: #EFF6FF;
+      border-left: 4px solid var(--navy);
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+      color: #1E3A8A;
+    }
+    .darta-wrap .section-title {
+      background: linear-gradient(90deg, var(--navy) 0%, #1D4ED8 100%);
+      color: #fff;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-radius: 4px;
+      margin: 22px 0 16px;
+      border-left: 5px solid var(--crimson);
+    }
+    .darta-wrap .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .darta-wrap .field { display: flex; flex-direction: column; }
+    .darta-wrap .field label { font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    .darta-wrap .field label .req { color: var(--crimson); }
+    .darta-wrap .field input, .darta-wrap .field select {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 14px;
+      background: #FAFAFA;
+    }
+    .darta-wrap .field input:focus, .darta-wrap .field select:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(0, 56, 147, 0.12);
+    }
+    .darta-wrap .submit-row { margin-top: 28px; display: flex; justify-content: flex-end; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .darta-wrap .btn-primary {
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .darta-wrap .btn-primary:hover { background: var(--crimson-dark); }
+    .darta-wrap .btn-primary:disabled { background: #94A3B8; cursor: not-allowed; }
+    .darta-wrap .btn-reset {
+      background: #E2E8F0;
+      color: #334155;
+      border: none;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* =======================================================
+       MODULE 2: ONLINE CLASS LINKS (teacher.html)
+       ======================================================= */
+    .classes-wrap {
+      background: #fffbeb;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1.5px solid #fde68a;
+    }
+    .classes-wrap .cls-header {
+      background: linear-gradient(135deg, #991b1b, #dc2626);
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border-bottom: 5px solid #facc15;
+      box-shadow: 0 6px 16px rgba(185, 28, 28, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .classes-wrap .cls-header h2 { margin: 0 0 4px; font-size: 1.45rem; color: #fef08a; }
+    .classes-wrap .cls-header p { margin: 0; opacity: 0.95; font-size: 0.92rem; }
+    .classes-wrap .online-date-pill {
+      background: rgba(254, 240, 138, 0.16);
+      border: 1.5px solid #facc15;
+      color: #fef08a;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .classes-wrap .panel {
+      background: #ffffff;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(180, 83, 9, 0.06);
+    }
+    .classes-wrap .date-strip-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #991b1b;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .classes-wrap .date-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .classes-wrap .date-btn {
+      background: #fef9c3;
+      color: #991b1b;
+      border: 1.5px solid #fcd34d;
+      border-radius: 10px;
+      padding: 10px 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .classes-wrap .date-btn:hover { background: #facc15; border-color: #dc2626; }
+    .classes-wrap .date-btn.active {
+      background: #dc2626;
+      color: #fff;
+      border-color: #facc15;
+      box-shadow: 0 4px 10px rgba(220, 38, 38, 0.28);
+      transform: translateY(-1px);
+    }
+    .classes-wrap .date-btn .d-label { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; }
+    .classes-wrap .date-btn.active .d-label { color: #fef08a; }
+    .classes-wrap .date-btn .d-num { font-size: 0.95rem; font-weight: 700; }
+    .classes-wrap .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .classes-wrap label { display: block; font-size: 0.82rem; font-weight: 700; color: #991b1b; margin-bottom: 5px; }
+    .classes-wrap input, .classes-wrap select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #fcd34d;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: #1f2937;
+    }
+    .classes-wrap input:focus, .classes-wrap select:focus { outline: 2px solid #facc15; border-color: #dc2626; }
+    .classes-wrap .actions { margin-top: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .classes-wrap button.action-btn {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .classes-wrap button.action-btn:hover { background: #991b1b; }
+    .classes-wrap button.action-btn.secondary { background: #facc15; color: #991b1b; }
+    .classes-wrap button.action-btn.secondary:hover { background: #eab308; }
+    .classes-wrap .status { font-size: 0.9rem; color: #991b1b; font-weight: 600; }
+    .classes-wrap .results-grid { display: grid; gap: 14px; }
+    .classes-wrap .class-card {
+      background: #ffffff;
+      border: 1.5px solid #fde68a;
+      border-left: 6px solid #dc2626;
+      border-radius: 10px;
+      padding: 16px 20px;
+      box-shadow: 0 3px 8px rgba(185, 28, 28, 0.06);
+    }
+    .classes-wrap .class-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #fde68a;
+    }
+    .classes-wrap .class-title { font-size: 1.12rem; font-weight: 700; color: #991b1b; }
+    .classes-wrap .badge {
+      display: inline-block;
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde047;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .classes-wrap .slot-list { display: flex; flex-direction: column; gap: 10px; }
+    .classes-wrap .slot-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #fffdf5;
+      border: 1px solid #fde68a;
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+    .classes-wrap .slot-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .classes-wrap .slot-letter { background: #dc2626; color: #fef08a; font-weight: 700; font-size: 0.85rem; padding: 4px 10px; border-radius: 6px; }
+    .classes-wrap .slot-time { background: #facc15; color: #991b1b; font-weight: 700; font-size: 0.88rem; padding: 4px 10px; border-radius: 6px; }
+    .classes-wrap .join-btn {
+      background: #dc2626;
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 2px solid #facc15;
+    }
+    .classes-wrap .join-btn:hover { background: #991b1b; }
+    .classes-wrap .empty { text-align: center; padding: 36px; color: #6b7280; font-weight: 600; }
+
+    /* =======================================================
+       MODULE 3: ATTENDANCE HUB (CLASS 6 - 10)
+       ======================================================= */
+    .att-panel {
+      background: #fff;
+      border: 2px solid var(--red);
+      border-top: 5px solid var(--yellow);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(185, 28, 28, 0.08);
+    }
+    .att-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid var(--yellow);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .att-header h2 { color: var(--red-dark); font-size: 19px; }
+    .att-class-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .att-class-btn {
+      padding: 9px 18px;
+      border: 1.5px solid var(--red);
+      border-radius: 6px;
+      background: #FFFBEB;
+      color: var(--red-dark);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .att-class-btn.active {
+      background: var(--red);
+      color: #FEF08A;
+      border-bottom: 3px solid var(--yellow);
+    }
+    .att-subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .att-subject-card {
+      background: #FFFDF5;
+      border: 1.5px solid #FDE68A;
+      border-left: 5px solid var(--red);
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .att-subject-card h4 { color: var(--red-dark); font-size: 15px; }
+    .att-subject-card .att-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .att-subject-card.disabled { opacity: 0.65; border-left-color: #94A3B8; background: #F8FAFC; }
+    .att-frame-wrap {
+      display: none;
+      margin-top: 16px;
+      border: 2px solid var(--red);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .att-frame-bar {
+      background: var(--red-dark);
+      color: #FEF08A;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .att-frame-wrap iframe { width: 100%; height: 640px; border: none; background: #fff; }
+
+    /* =======================================================
+       MODULE 4 & 5: PROFILE, AGREEMENT & ID CARD (teacher id.html)
+       ======================================================= */
+    .doc-action-strip {
+      background: #FFFBEB;
+      border: 1.5px solid var(--gold);
+      padding: 12px 18px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .readonly-panel {
+      background: #fff;
+      border: 1px solid #CBD5E1;
+      border-top: 4px solid var(--red);
+      border-radius: 6px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .readonly-panel h3 { color: var(--red-dark); font-size: 16px; border-bottom: 2px solid var(--yellow); padding-bottom: 8px; margin-bottom: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .ro-badge { background: var(--yellow-soft); color: var(--red-dark); font-size: 11px; padding: 3px 9px; border-radius: 4px; border: 1px solid var(--gold); font-weight: 800; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
+    .info-item { background: #FFFBEB; border: 1px solid #FDE68A; padding: 8px 11px; border-radius: 4px; }
+    .info-item .lbl { font-size: 10.5px; text-transform: uppercase; color: var(--red-dark); font-weight: 800; }
+    .info-item .val { font-size: 13.5px; font-weight: 600; color: #0F172A; margin-top: 2px; word-break: break-word; }
+
+    /* Agreement Paper */
+    .agreement-paper {
+      background: #FFFFFF;
+      border: 5px solid var(--red);
+      padding: 8px;
+      box-shadow: 0 8px 26px rgba(185, 28, 28, 0.14);
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .agreement-inner-border { border: 2.5px solid var(--gold); padding: 28px 34px; background: #FFFFFF; }
+    .agr-banner {
+      background: linear-gradient(135deg, #991B1B 0%, #DC2626 70%, #B91C1C 100%);
+      color: #FFFFFF;
+      padding: 16px 20px;
+      border-bottom: 5px solid var(--yellow);
+      border-radius: 6px 6px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .agr-banner img { height: 68px; width: 68px; object-fit: contain; background: #fff; border: 2px solid var(--yellow); border-radius: 8px; padding: 2px; flex-shrink: 0; }
+    .agr-banner-center { flex: 1; text-align: center; }
+    .agr-banner-center h2 { color: #FEF08A; font-size: 20px; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; }
+    .agr-banner-center .slogan { color: #FFFFFF; font-size: 14px; font-weight: 700; margin: 2px 0; }
+    .agr-banner-center p { color: #FEF9C3; font-size: 12px; font-weight: 600; }
+    .agr-ref-box { background: var(--yellow); color: var(--red-dark); padding: 6px 10px; border-radius: 5px; font-size: 11.5px; font-weight: 800; text-align: center; min-width: 96px; }
+    .agr-title-pill {
+      text-align: center;
+      background: var(--yellow-soft);
+      border: 1.5px solid var(--gold);
+      border-left: 6px solid var(--red);
+      border-right: 6px solid var(--red);
+      color: var(--red-dark);
+      font-size: 16px;
+      font-weight: 900;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .agr-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 13px; }
+    .agr-table th, .agr-table td { border: 1px solid #F59E0B; padding: 7px 11px; text-align: left; }
+    .agr-table th { background: #FEF9C3; color: #7F1D1D; width: 32%; font-weight: 800; }
+    .agr-table td { background: #FFFFFF; color: #0F172A; font-weight: 600; }
+
+    .clause-block { margin-bottom: 13px; page-break-inside: avoid; }
+    .clause-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #991B1B;
+      background: linear-gradient(90deg, #FEF9C3 0%, #FFFFFF 80%);
+      border-left: 4px solid #DC2626;
+      padding: 4px 10px;
+      margin-bottom: 5px;
+    }
+    .clause-text { font-size: 13px; text-align: justify; color: #1E293B; padding-left: 14px; line-height: 1.62; }
+
+    .signatures {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 38px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--gold);
+      gap: 30px;
+      page-break-inside: avoid;
+    }
+    .sig-box { width: 44%; border-top: 2px solid var(--red-dark); padding-top: 8px; font-size: 12.5px; color: #1E293B; }
+    .sig-box strong { color: var(--red-dark); font-size: 13.5px; }
+    .agr-bottom-strip {
+      margin-top: 20px;
+      background: linear-gradient(90deg, var(--yellow) 0%, #FDE047 100%);
+      color: var(--red-dark);
+      border-top: 3px solid var(--red);
+      padding: 7px 14px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* ID Card */
+    #idCardCapture { background: #FFFFFF; padding: 18px; border-radius: 8px; border: 1px solid #E2E8F0; }
+    .id-cards-wrapper { display: flex; justify-content: center; align-items: flex-start; gap: 28px; flex-wrap: wrap; }
+    .id-card-box {
+      width: 330px;
+      min-height: 515px;
+      background: #FFFFFF;
+      border: 3px solid #B91C1C;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(185, 28, 28, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .idc-header {
+      background: linear-gradient(135deg, #991B1B 0%, #DC2626 70%, #B91C1C 100%);
+      color: #FFFFFF;
+      padding: 14px 14px 16px;
+      text-align: center;
+      border-bottom: 5px solid #FACC15;
+    }
+    .idc-header-row { display: flex; align-items: center; gap: 10px; text-align: left; }
+    .idc-logo { width: 50px; height: 50px; border-radius: 8px; background: #fff; padding: 2px; border: 2px solid #FACC15; object-fit: contain; flex-shrink: 0; }
+    .idc-org-name { font-size: 13px; font-weight: 800; letter-spacing: 0.4px; color: #FEF08A; text-transform: uppercase; line-height: 1.2; }
+    .idc-org-sub { font-size: 10.5px; color: #FFFFFF; margin-top: 2px; font-weight: 600; }
+    .idc-pill { display: inline-block; background: #FACC15; color: #7F1D1D; font-size: 11px; font-weight: 900; letter-spacing: 1px; padding: 3px 14px; border-radius: 20px; margin-top: 10px; text-transform: uppercase; }
+
+    .idc-photo-wrap { display: flex; justify-content: center; margin-top: 12px; }
+    .idc-photo-frame {
+      width: 100px;
+      height: 110px;
+      border: 3px solid #DC2626;
+      outline: 3px solid #FACC15;
+      border-radius: 8px;
+      background: #FEF9C3;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #991B1B;
+      font-weight: 800;
+      font-size: 28px;
+    }
+    .idc-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+    .idc-name-block { text-align: center; padding: 8px 14px 4px; }
+    .idc-name { font-size: 17px; font-weight: 800; color: #991B1B; text-transform: uppercase; line-height: 1.2; }
+    .idc-role { display: inline-block; margin-top: 4px; background: #FEF08A; color: #7F1D1D; border: 1px solid #EAB308; font-size: 11.5px; font-weight: 700; padding: 2px 10px; border-radius: 4px; }
+
+    .idc-details { padding: 8px 16px 10px; font-size: 12px; }
+    .idc-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #FECACA; padding: 4px 0; gap: 8px; }
+    .idc-row span:first-child { font-weight: 700; color: #7F1D1D; white-space: nowrap; }
+    .idc-row span:last-child { font-weight: 600; color: #1E293B; text-align: right; word-break: break-word; }
+
+    .idc-footer { background: linear-gradient(90deg, #FACC15 0%, #FDE047 100%); border-top: 3px solid #B91C1C; padding: 8px 14px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 10.5px; color: #7F1D1D; font-weight: 700; }
+    .idc-sign { text-align: right; }
+    .idc-sign-line { border-top: 1px solid #7F1D1D; padding-top: 2px; margin-top: 14px; font-size: 10px; }
+
+    .idc-back-body { padding: 12px 16px; font-size: 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .idc-back-box { background: #FEFCE8; border: 1.5px solid #FACC15; border-left: 4px solid #DC2626; padding: 9px 11px; border-radius: 5px; margin-bottom: 10px; font-size: 11.5px; color: #450A0A; line-height: 1.45; }
+    .idc-barcode { height: 30px; margin: 8px auto 4px; width: 85%; background: repeating-linear-gradient(90deg, #1E293B 0px, #1E293B 2px, #fff 2px, #fff 4px, #1E293B 4px, #1E293B 7px, #fff 7px, #fff 9px); }
+
+    .footer { text-align: center; font-size: 12px; color: var(--muted); padding: 20px; border-top: 1px solid var(--border); background: #fff; }
+
+    /* =======================================================
+       PRINT RULES (Preserves clean PDF print for Agreement & ID Card)
+       ======================================================= */
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #fff !important; }
+      .top-strip, .gov-header, .nav-bar, #portalEntryView, .action-bar, .main-tabs, .doc-action-strip, .readonly-panel, .no-print, .footer { display: none !important; }
+      .portal-container { max-width: 100%; margin: 0; padding: 0; }
+      #portalDashboard { display: block !important; }
+      .module-panel { display: none !important; }
+      .module-panel.active-module { display: block !important; }
+      .agreement-paper { border: 4px solid #B91C1C; box-shadow: none; max-width: 100%; }
+      .agreement-inner-border { padding: 18px 24px; }
+      #idCardCapture { border: none; padding: 0; }
+      .id-cards-wrapper { gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">
+    <span>Shikshya Shathi Tuition Service — Pokhara, Nepal | Phone: 9768006667</span>
+    <span>Unified Online Teacher Portal (Class Links • Attendance • Profile • Agreement • ID Card)</span>
+  </div>
+
+  <header class="gov-header">
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizpQoT6kqBzpylWZrjpl2Zys8H_DQcD-zCVk6j4_yQ8VuXc-OutUu9dz-WIc7A2Mhn_6GTnbAFbOl0gsQ2JXA-taVQVMHp9OcFRZm3E4zekxxa-5VClLalqplkq559A-Qh62DXM4rPWllIGKVLpO44knHVhn192iTZ10s8_HpyvSyrTDY2rBumTMx1zQly/s320/ss.jpeg" alt="Shikshya Shathi Logo" />
+    <div class="header-titles">
+      <h4>Academic Administration &amp; Online Teaching Portal</h4>
+      <h1>SHIKSHYA SHATHI TUITION SERVICE — TEACHER PORTAL</h1>
+      <p>“हाम्रो सफलता तपाईंको पनि” | Pokhara, Nepal | Tel: 9768006667</p>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <span class="nav-badge">ALL-IN-ONE TEACHER DASHBOARD</span>
+    <span class="nav-note">Enter your Name &amp; Phone Number once to access Class Links, Attendance, Agreement &amp; ID Card</span>
+  </nav>
+
+  <main class="portal-container">
+
+    <!-- =====================================================
+         ENTRY VIEW: TEACHER LOGIN OR NEW REGISTRATION
+         ===================================================== -->
+    <div id="portalEntryView">
+      <div class="entry-switch-bar">
+        <button type="button" class="entry-tab-btn active" id="entryLoginTab" onclick="switchEntryMode('login')">1. Teacher Login (Open All Access)</button>
+        <button type="button" class="entry-tab-btn" id="entryRegTab" onclick="switchEntryMode('register')">2. New Teacher Registration (Form 01)</button>
+      </div>
+
+      <!-- Login Card (from teacher id.html) -->
+      <div class="verify-card" id="loginCardBox">
+        <h2>Teacher Portal Login</h2>
+        <p>Enter your <strong>Real Name</strong> and registered <strong>Phone Number</strong> to unlock your Online Class Links, Attendance, Official Profile, Agreement &amp; ID Card.</p>
+        <form id="lookupForm">
+          <div class="field">
+            <label>Real Name (Exact Full Name)</label>
+            <input type="text" id="lookupName" required placeholder="e.g., Ram Bahadur Thapa" />
+          </div>
+          <div class="field">
+            <label>Registered Phone Number</label>
+            <input type="tel" id="lookupPhone" required placeholder="e.g., 98XXXXXXXX" />
+          </div>
+          <button type="submit" class="btn-red" id="lookupBtn">Open My Teacher Portal</button>
+          <div id="lookupAlert" class="alert"></div>
+        </form>
+      </div>
+
+      <!-- Registration Form (from teacher darta.html) -->
+      <div class="darta-wrap" id="registerCardBox" style="display:none;">
+        <div class="form-card">
+          <div class="form-intro">
+            <strong>Instructions:</strong> Please fill in your accurate legal details as shown on your Citizenship / National ID card. Fields marked with <span style="color:#C8102E;font-weight:bold;">*</span> are mandatory. Once submitted, Admin will verify your profile and issue your Agreement.
+          </div>
+
+          <form id="teacherForm">
+            <div class="section-title">1. Personal &amp; Identity Details</div>
+            <div class="grid">
+              <div class="field">
+                <label>Full Real Name <span class="req">*</span></label>
+                <input type="text" id="reg_name" required placeholder="e.g., Ram Bahadur Thapa" />
+              </div>
+              <div class="field">
+                <label>Date of Birth (B.S.) <span class="req">*</span></label>
+                <input type="text" id="reg_dob_bs" required placeholder="YYYY-MM-DD (e.g., 2052-04-15)" />
+              </div>
+              <div class="field">
+                <label>Date of Birth (A.D.) <span class="req">*</span></label>
+                <input type="date" id="reg_dob_ad" required />
+              </div>
+              <div class="field">
+                <label>Citizenship No. <span class="req">*</span></label>
+                <input type="text" id="reg_citizenship_no" required placeholder="e.g., 27-01-75-12345" />
+              </div>
+              <div class="field">
+                <label>National Identity No. (NID)</label>
+                <input type="text" id="reg_national_id" placeholder="e.g., 123-456-789-0" />
+              </div>
+              <div class="field">
+                <label>PAN No.</label>
+                <input type="text" id="reg_pan_no" placeholder="9-digit PAN Number" />
+              </div>
+            </div>
+
+            <div class="section-title">2. Contact &amp; Residential Details</div>
+            <div class="grid">
+              <div class="field">
+                <label>Phone Number <span class="req">*</span></label>
+                <input type="tel" id="reg_phone" required placeholder="e.g., 98XXXXXXXX" />
+              </div>
+              <div class="field">
+                <label>Email Address <span class="req">*</span></label>
+                <input type="email" id="reg_email" required placeholder="teacher@example.com" />
+              </div>
+              <div class="field">
+                <label>Full Permanent / Current Address <span class="req">*</span></label>
+                <input type="text" id="reg_address" required placeholder="Ward, Municipality, District" />
+              </div>
+            </div>
+
+            <div class="section-title">3. Academic &amp; Teaching Qualification</div>
+            <div class="grid">
+              <div class="field">
+                <label>Highest Qualification <span class="req">*</span></label>
+                <input type="text" id="reg_qualification" required placeholder="e.g., M.Sc. Physics / B.Ed." />
+              </div>
+              <div class="field">
+                <label>University / Institution <span class="req">*</span></label>
+                <input type="text" id="reg_university" required placeholder="e.g., Tribhuvan University" />
+              </div>
+              <div class="field">
+                <label>Subject Applied For <span class="req">*</span></label>
+                <input type="text" id="reg_subject" required placeholder="e.g., Mathematics" />
+              </div>
+              <div class="field">
+                <label>Primary Subject Specialization <span class="req">*</span></label>
+                <input type="text" id="reg_primary_subject" required placeholder="e.g., Compulsory Mathematics" />
+              </div>
+              <div class="field">
+                <label>Years of Experience <span class="req">*</span></label>
+                <input type="number" step="0.5" min="0" id="reg_experience" required placeholder="e.g., 3" />
+              </div>
+            </div>
+
+            <div class="section-title">4. Banking Details (For Remuneration)</div>
+            <div class="grid">
+              <div class="field">
+                <label>Bank Name <span class="req">*</span></label>
+                <input type="text" id="reg_bank_name" required placeholder="e.g., Nabil Bank / Rastriya Banijya Bank" />
+              </div>
+              <div class="field">
+                <label>Account Holder Name <span class="req">*</span></label>
+                <input type="text" id="reg_account_holder" required placeholder="Exact name on bank account" />
+              </div>
+              <div class="field">
+                <label>Account Number <span class="req">*</span></label>
+                <input type="text" id="reg_account_number" required placeholder="Bank Account Number" />
+              </div>
+            </div>
+
+            <div class="submit-row">
+              <button type="reset" class="btn-reset">Clear Form</button>
+              <button type="submit" class="btn-primary" id="submitRegBtn">Submit Teacher Profile</button>
+            </div>
+
+            <div id="regStatusAlert" class="alert"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         AUTHENTICATED TEACHER DASHBOARD (ALL MODULES)
+         ===================================================== -->
+    <div id="portalDashboard">
+      <div class="action-bar no-print">
+        <div>
+          <strong style="color:var(--red-dark); font-size:16px;">Verified Online Teacher: <span id="topTeacherName"></span></strong>
+          <div style="font-size:12.5px; color:var(--muted);">
+            Phone: <strong id="topTeacherPhone"></strong> &nbsp;|&nbsp;
+            Teacher ID No: <strong id="topTeacherNo">Pending Admin Assignment</strong> &nbsp;|&nbsp;
+            Subject: <strong id="topTeacherSubject">—</strong>
+          </div>
+        </div>
+        <button class="btn-outline" onclick="logoutView()">Switch Teacher / Logout</button>
+      </div>
+
+      <!-- Unified Portal Navigation Tabs -->
+      <div class="main-tabs no-print">
+        <button type="button" class="main-tab-btn active" id="navClassesBtn" onclick="switchDashboardTab('classes')">1. Online Class Links</button>
+        <button type="button" class="main-tab-btn" id="navAttendanceBtn" onclick="switchDashboardTab('attendance')">2. Attendance (Class 6–10)</button>
+        <button type="button" class="main-tab-btn" id="navAgreementBtn" onclick="switchDashboardTab('agreement')">3. Profile &amp; Agreement</button>
+        <button type="button" class="main-tab-btn" id="navIdCardBtn" onclick="switchDashboardTab('idcard')">4. Teacher ID Card</button>
+      </div>
+
+      <!-- ===================================================
+           TAB 1: ONLINE CLASS LINKS (from teacher.html)
+           =================================================== -->
+      <div class="module-panel active-module" id="modClasses">
+        <div class="classes-wrap">
+          <div class="cls-header">
+            <div>
+              <h2>Teacher Class Link Portal</h2>
+              <p>Select a date button below to view and join your scheduled online classes.</p>
+            </div>
+            <div class="online-date-pill" id="onlineDatePill">Loading online date...</div>
+          </div>
+
+          <div class="panel">
+            <div class="date-strip-title">
+              <span>📅 Quick Select Date (Today + Next 7 Days)</span>
+              <span id="selectedDateBadge" style="color: #6b7280; font-weight: 600;"></span>
+            </div>
+            <div class="date-buttons" id="dateButtons"></div>
+
+            <div class="grid">
+              <div>
+                <label for="cls_phone">Phone Number</label>
+                <input type="text" id="cls_phone" placeholder="e.g. 98XXXXXXXX" />
+              </div>
+              <div>
+                <label for="cls_teacher">Teacher Name</label>
+                <input type="text" id="cls_teacher" placeholder="Type your full name" autocomplete="off" />
+              </div>
+              <div>
+                <label for="cls_month">Month</label>
+                <select id="cls_month"></select>
+              </div>
+              <div>
+                <label for="cls_day">Date (Day)</label>
+                <select id="cls_day"></select>
+              </div>
+              <div>
+                <label for="cls_className">Class</label>
+                <select id="cls_className"><option value="">All Classes</option></select>
+              </div>
+              <div>
+                <label for="cls_subject">Subject</label>
+                <select id="cls_subject"><option value="">All Subjects</option></select>
+              </div>
+              <div>
+                <label for="cls_timeQuery">Filter by Time (optional)</label>
+                <input type="text" id="cls_timeQuery" placeholder="e.g. 10:00 AM" />
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="button" class="action-btn" onclick="clsFindClasses()">Find My Class Links</button>
+              <button type="button" class="action-btn secondary" onclick="clsResetFilters()">Reset</button>
+              <span class="status" id="cls_statusText"></span>
+            </div>
+          </div>
+
+          <div id="cls_results" class="results-grid"></div>
+        </div>
+      </div>
+
+      <!-- ===================================================
+           TAB 2: ATTENDANCE HUB (CLASS 6 - 10 URLS)
+           =================================================== -->
+      <div class="module-panel" id="modAttendance">
+        <div class="att-panel">
+          <div class="att-header">
+            <div>
+              <h2>Class &amp; Subject Attendance Portals (Class 6 – 10)</h2>
+              <p style="font-size:13px; color:var(--muted);">Select your Class and Subject below to open your Attendance Apps Script portal.</p>
+            </div>
+          </div>
+
+          <div class="att-class-tabs" id="attClassTabs"></div>
+          <div class="att-subjects-grid" id="attSubjectsGrid"></div>
+
+          <div class="att-frame-wrap" id="attFrameWrap">
+            <div class="att-frame-bar">
+              <span id="attFrameTitle">Attendance Portal</span>
+              <div style="display:flex; gap:8px;">
+                <a id="attExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-yellow" style="padding:4px 10px; font-size:12px; text-decoration:none;">Open in New Tab ↗</a>
+                <button type="button" class="btn-outline" style="padding:4px 10px; font-size:12px;" onclick="closeAttendanceFrame()">Close Preview</button>
+              </div>
+            </div>
+            <iframe id="attIframe" src="about:blank"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================
+           TAB 3: PROFILE & OFFICIAL AGREEMENT (from teacher id.html)
+           =================================================== -->
+      <div class="module-panel" id="modAgreement">
+        <!-- Read-Only Profile Summary -->
+        <div class="readonly-panel no-print">
+          <h3>
+            <span>Official Teacher Profile &amp; Admin Assignment (Read-Only)</span>
+            <span class="ro-badge">READ-ONLY RECORD</span>
+          </h3>
+          <div class="info-grid" id="readonlyGrid"></div>
+        </div>
+
+        <div class="doc-action-strip no-print">
+          <strong style="color:var(--red-dark); font-size:14px;">Download / Print Your Official Agreement:</strong>
+          <div class="btn-group">
+            <button type="button" class="btn-yellow" onclick="downloadDoc()">Download Agreement (.doc)</button>
+            <button type="button" class="btn-red" onclick="window.print()">Download / Print Agreement (PDF)</button>
+          </div>
+        </div>
+
+        <div class="agreement-paper" id="agreementDocument">
+          <div class="agreement-inner-border">
+            <div class="agr-banner">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizpQoT6kqBzpylWZrjpl2Zys8H_DQcD-zCVk6j4_yQ8VuXc-OutUu9dz-WIc7A2Mhn_6GTnbAFbOl0gsQ2JXA-taVQVMHp9OcFRZm3E4zekxxa-5VClLalqplkq559A-Qh62DXM4rPWllIGKVLpO44knHVhn192iTZ10s8_HpyvSyrTDY2rBumTMx1zQly/s320/ss.jpeg" alt="Logo" />
+              <div class="agr-banner-center">
+                <h2>SHIKSHYA SHATHI TUITION SERVICE</h2>
+                <div class="slogan">“हाम्रो सफलता तपाईंको पनि”</div>
+                <p>Pokhara, Nepal &nbsp;|&nbsp; Phone No: 9768006667</p>
+              </div>
+              <div class="agr-ref-box">
+                Teacher ID<br><span id="agrRef">Pending</span>
+              </div>
+            </div>
+
+            <div class="agr-title-pill">Online Teacher Employment / Service Agreement</div>
+
+            <table class="agr-table">
+              <tr><th>Organization</th><td>Shikshya Shathi Tuition Service, Pokhara, Nepal (Ph: 9768006667)</td></tr>
+              <tr><th>Agreement Date</th><td id="agrDate">-</td></tr>
+              <tr><th>Online Teacher Name</th><td id="agrName">-</td></tr>
+              <tr><th>Address</th><td id="agrAddr">-</td></tr>
+              <tr><th>Phone &amp; Email</th><td id="agrContact">-</td></tr>
+              <tr><th>Assigned Subject / Primary</th><td id="agrSubject">-</td></tr>
+              <tr><th>Employment Type &amp; Duration</th><td id="agrTermSummary">-</td></tr>
+              <tr><th>Schedule &amp; Total Hours</th><td id="agrSchedule">-</td></tr>
+              <tr><th>PAN Number</th><td id="agrPan">-</td></tr>
+              <tr><th>Bank Account (For Payment)</th><td id="agrBank">-</td></tr>
+            </table>
+
+            <div class="clause-block">
+              <div class="clause-title">1. Position and Subjects</div>
+              <div class="clause-text">
+                The Teacher will deliver online lessons as an <strong>Online Teacher</strong> in the subjects and classes listed above (<strong id="c1Subject">-</strong>). Subjects and classes may vary with teaching needs. The Teacher will teach the subjects and classes assigned by the Organization and follow its communicated timetable.
+              </div>
+            </div>
+
+            <div class="clause-block">
+              <div class="clause-title">2. Term of Agreement</div>
+              <div class="clause-text">
+                This Agreement takes effect on <strong id="c2Start">________</strong> and continues through <strong id="c2End">________</strong> (Contract Duration: <strong id="c2Duration">________</strong>), unless terminated earlier under Clause 8. The parties may renew it by mutual written agreement.
+              </div>
+            </div>
+
+            <div class="clause-block">
+              <div class="clause-title">3. Remuneration</div>
+              <div class="clause-text">
+                The Organization will pay the Teacher the remuneration mutually agreed by both parties. Monthly remuneration will be paid by bank transfer (<span id="c3Bank">registered bank account</span>) after 15 calendar days have elapsed from the end of the teaching month, or earlier where applicable law requires. Any required tax withholding will be applied. Changes to remuneration require mutual written agreement.
+              </div>
+            </div>
+
+            <div class="clause-block">
+              <div class="clause-title">4. Working Hours and Schedule</div>
+              <div class="clause-text">
+                The Teacher and the Organization will discuss and agree on working hours (Assigned Classes/Day: <strong id="c4Classes">-</strong>; Total Hours Assigned/Taught: <strong id="c4Hours">-</strong>). The Teacher will follow the timetable communicated by the Organization, attend classes punctually, and give advance notice of unavoidable absences or scheduling changes.
+              </div>
+            </div>
+
+            <div class="clause-block">
+              <div class="clause-title">5. Duties and Responsibilities of the Teacher</div>
+              <div class="clause-text">
+                Deliver lessons in line with the curriculum prescribed by Nepal's Curriculum Development Centre or as directed by the Organization. Prepare lesson plans, assignments and assessments as required. Maintain attendance and progress records, communicate student progress and concerns, and provide a respectful learning environment. Avoid activities that conflict with your duties to the Organization.
+              </div>
+            </div>
+
+            <div class="clause-block">
+              <div class="clause-title">6. Confidentiality</div>
+              <div class="clause-text">
+                The Teacher will keep student records, teaching materials, business operations and other sensitive information confidential during and after this Agreement, subject to any disclosure required by law.
+              </div>
+            </div>
+
+            <div class="clause-block">
+              <div class="clause-title">7. Code of Conduct</div>
+              <div class="clause-text">
+                The Teacher will act professionally and protect student safety and wellbeing. The Teacher may arrange private tuition or accept payment from students introduced by the Organization only with its prior written consent.
+              </div>
+            </div>
+
+            <div class="clause-block">
+              <div class="clause-title">8. Termination</div>
+              <div class="clause-text">
+                Either party may terminate this Agreement by giving 30 days' written notice. The Organization may terminate for gross misconduct, a breach of confidentiality, repeated unexcused absences or conduct harmful to students, subject to applicable law. The Teacher will return the Organization's property, materials and records when the Agreement ends. Final remuneration and any deductions are governed by applicable law.
+              </div>
+            </div>
+
+            <div class="clause-block">
+              <div class="clause-title">9. Leave</div>
+              <div class="clause-text">
+                The Teacher is entitled to two teaching hours of paid leave per month, plus public holidays observed by the Organization and any leave required by law. Unused hours carry forward with written approval where permitted. Request leave three to five days in advance where possible and report emergencies promptly.
+              </div>
+            </div>
+
+            <div class="clause-block">
+              <div class="clause-title">10. Missed Classes</div>
+              <div class="clause-text">
+                The Teacher will notify the Organization of missed classes and, where possible, notify the affected students or parents. The Teacher and the Organization will arrange make-up classes within a reasonable period. Repeated or unapproved cancellations may be addressed under Clause 8. Any deductions are subject to applicable law.
+              </div>
+            </div>
+
+            <div class="clause-block">
+              <div class="clause-title">11. Dispute Resolution</div>
+              <div class="clause-text">
+                The parties will first try to resolve disputes through discussion. Unresolved disputes will be handled under the laws of Nepal by the competent authority or court.
+              </div>
+            </div>
+
+            <div class="clause-block">
+              <div class="clause-title">12. General</div>
+              <div class="clause-text">
+                This Agreement records the parties' understanding for this teaching term. Amendments must be in writing and agreed by both parties. Applicable statutory rights and obligations take precedence. Periodic performance review (<strong id="c12Review">Standard Review</strong>) and issuance of <strong id="c12Cert">Service Certificate</strong> shall follow institutional records.
+              </div>
+            </div>
+
+            <div class="signatures">
+              <div class="sig-box">
+                <strong>Organization Signature</strong><br>
+                Shikshya Shathi Tuition Service<br>
+                Authorized Signatory: <span id="agrAuthSign">-</span><br>
+                Pokhara, Nepal | Tel: 9768006667
+              </div>
+              <div class="sig-box">
+                <strong>Online Teacher Signature</strong><br>
+                Name: <span id="agrSigTeacher">-</span><br>
+                Teacher ID: <span id="agrSigId">-</span><br>
+                Date: <span id="agrSigDate">-</span>
+              </div>
+            </div>
+
+            <div class="agr-bottom-strip">
+              SHIKSHYA SHATHI TUITION SERVICE • “हाम्रो सफलता तपाईंको पनि” • POKHARA, NEPAL • PHONE: 9768006667
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================
+           TAB 4: ONLINE TEACHER ID CARD (from teacher id.html)
+           =================================================== -->
+      <div class="module-panel" id="modIdCard">
+        <div class="doc-action-strip no-print">
+          <div>
+            <strong style="color:var(--red-dark); font-size:14px;">Online Teacher ID Card (Front &amp; Back)</strong>
+            <div style="margin-top:5px;">
+              <label style="font-size:12px; font-weight:700; color:#7F1D1D;">Attach Your Passport Photo (Optional): </label>
+              <input type="file" id="teacherPhotoInput" accept="image/*" onchange="handlePhotoUpload(event)" style="font-size:12px;" />
+            </div>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn-navy" id="saveIdImgBtn" onclick="saveIdCardAsImage()">Save ID Card as Image (PNG)</button>
+            <button type="button" class="btn-red" onclick="window.print()">Download / Print ID Card (PDF)</button>
+          </div>
+        </div>
+
+        <div id="idCardCapture">
+          <div id="idCardContainer"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 Shikshya Shathi Tuition Service, Pokhara, Nepal. All Rights Reserved. | Unified Teacher Portal
+  </footer>
+
+  <script>
+    // =========================================================================
+    // SHARED CONSTANTS & BACKEND SCRIPT URLS
+    // =========================================================================
+    const PROFILE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz2M1_pNmyrtmwD0pmnF3YyAuPAA9k_6ktRNQYolt0WsTVZbxsfAm0penvCQ3hfXOeEBA/exec";
+    const CLASS_LINKS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbylgg9Yf3q9lWBvzlRPzjTai33aqfQTMquVEWXTw7AmT7UYRRk5UXM1PmayrOIj1ykH/exec";
+    const LOGO_URL = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizpQoT6kqBzpylWZrjpl2Zys8H_DQcD-zCVk6j4_yQ8VuXc-OutUu9dz-WIc7A2Mhn_6GTnbAFbOl0gsQ2JXA-taVQVMHp9OcFRZm3E4zekxxa-5VClLalqplkq559A-Qh62DXM4rPWllIGKVLpO44knHVhn192iTZ10s8_HpyvSyrTDY2rBumTMx1zQly/s320/ss.jpeg";
+
+    const ATTENDANCE_URLS = {
+      "Class 6": [
+        { subject: "Maths", url: "https://script.google.com/macros/s/AKfycbyyqZm7-sr-uYmFVyzOnz0U_g1_7pPea2D2xXQAfWiY-VStZdgqVG7nWL79pOpGlBh0eA/exec" },
+        { subject: "Science", url: "https://script.google.com/macros/s/AKfycbw2uVMLpHBPxU0Ut5YeAUxTSsbUfs53J1rk3KqWB4glqdkTOBpAK7LpBfcQozAAoHNQ/exec" },
+        { subject: "English", url: "https://script.google.com/macros/s/AKfycbxK40FsOcOZZTrJs7zg3xSzqOLqani5n2zsImZfmPhklX2DZj5-mcW2A1lVqv9vGNTVeQ/exec" },
+        { subject: "Social", url: "https://script.google.com/macros/s/AKfycbzlsdJlgN0MeS-6giWhYBoidqvmzf0VNyLp3ViK7E6ePYIafpSJUfNWzglr4Gm4vTc/exec" },
+        { subject: "Nepali", url: "" }
+      ],
+      "Class 7": [
+        { subject: "Maths", url: "https://script.google.com/macros/s/AKfycby9Wj1C1e2CbPucNkxcb5Gd0MoA5B6lyQB5_WgrbszcmK_mMlCF3FMAnzmdtuuRSU29/exec" },
+        { subject: "Science", url: "https://script.google.com/macros/s/AKfycbwmKKVh0AgSZJ7eIEOyBmRIymTiueBurLLiH1LJOwECmJ7L9UxWxMionCSRRgS6b_Zw/exec" },
+        { subject: "English", url: "https://script.google.com/macros/s/AKfycbyVmorrXXvq5o85cYz1z0yxoyQV3utUnDUVzp58Co3iFDM0bAj9eN5FLG7BnvPiTBXLNg/exec" },
+        { subject: "Social", url: "https://script.google.com/macros/s/AKfycbxEhCXpryXw1pple9l1LN4EHda4rt5KwilciqZWaN0GSEaBzmOlj8cYpPyZhBRTww3E/exec" },
+        { subject: "Nepali", url: "https://script.google.com/macros/s/AKfycbxCh7Y_MKQx7k4v7kFEy34Nb010cCYvcAyD3HzxbfNVBa5Pi-e8S6xxjLWGHMzaBDRqEQ/exec" }
+      ],
+      "Class 8": [
+        { subject: "Maths", url: "https://script.google.com/macros/s/AKfycbxr3DXS3TfFpKbcA7BYhQh3FU2B3DLuMRQOKRkmi-EPKhKCwEiv3WJTEaChIbeayvK2sA/exec" },
+        { subject: "Science", url: "https://script.google.com/macros/s/AKfycbwueBqeUQL32U7Gg5jjO1yDc-j7av_GMBwOWVtFpOI1OeWKnP4OP0nYrKf8ISPyPR6GqA/exec" },
+        { subject: "English", url: "https://script.google.com/macros/s/AKfycbz1avkZ4vlN_JCI2SNnQkLUYMcdC59MSjJv1bLeLiFjnm0nnqYVSXKP7499OU89KdVC2Q/exec" },
+        { subject: "Social", url: "https://script.google.com/macros/s/AKfycbzZ1lQOqVdK34F57_TxFciVMq-L9VkX4US9FdgOLqhIBAJH2pgrivjUyr4zVnEYxZOOOw/exec" },
+        { subject: "Nepali", url: "https://script.google.com/macros/s/AKfycbyT8Xl5HO0fGUOCNltOhE3srCaSUs8Rx41m0ATnrsT1MYAjoCZ9lFF-2vxsC_S_8TuaPA/exec" }
+      ],
+      "Class 9": [
+        { subject: "Maths", url: "https://script.google.com/macros/s/AKfycbx7MShc0GRkJoCf_PIVTPRZrSBdW8ze7mCyqw5KcJttRSBEKChIt4EapF0U8STHiyRC/exec" },
+        { subject: "Science", url: "https://script.google.com/macros/s/AKfycbyHUgmU2I5LdRCqnYQMVTZw_L7ZW0yZhduKEzAQ6RX_245IeyqRhZQT9tAnS6Ne8XLM/exec" },
+        { subject: "English", url: "https://script.google.com/macros/s/AKfycbwT0PKrXFrgAADSKFh4gwTbzVglXtSkKslBeT2ePXP8nk6gfM3yTX1gulrRMTDHyieNLg/exec" },
+        { subject: "Social", url: "https://script.google.com/macros/s/AKfycbxXAuQQdgEYcU8gWdpIcpxtONtiSIrCk3oPAmMFmsqHegpmzv3ToRRheoFFNX-HkUW4/exec" },
+        { subject: "Nepali", url: "https://script.google.com/macros/s/AKfycbyQLHtbVyaRKZvP95oVnd0DeLFrqeAceeHE0BvHnIUvuicbrdGrUNwsSJaI5gIgICnU/exec" },
+        { subject: "Account", url: "https://script.google.com/macros/s/AKfycby4YCWaBq7-ZHH1pkXTi1czkfAnrPno2hUbV5MquHl8tIZ8L2FWfJQFRyZBwzv-wbP0ZA/exec" },
+        { subject: "Opt Maths", url: "" }
+      ],
+      "Class 10": [
+        { subject: "Maths", url: "https://script.google.com/macros/s/AKfycbwhyNUiXZYvAxw_a8zmP8d4HvZgjKtB774A7Q9ybUcFpZ_e-DrTnz_Nd9kg5Z8HQbhT/exec" },
+        { subject: "Science", url: "https://script.google.com/macros/s/AKfycbweapHLxJEI0CqiOc7Vh9btr66lvXQUjJi26GQM3ydkrbC42doIXiPI9rLSDJH1pn8DHA/exec" },
+        { subject: "English", url: "https://script.google.com/macros/s/AKfycbyxJi-FiECKB2cIt9R2Kpaeb2cHMwqvkpK_ML1DhVmtGnJaAxGIyI1OBYYivcZa9PEC/exec" },
+        { subject: "Social", url: "https://script.google.com/macros/s/AKfycbwMsTO7BvnJz4NYjbrQi1QODeVbVUsyLgrpBgpnHoVo_EOq06y3mB37XNqqp9ehlmX8/exec" },
+        { subject: "Nepali", url: "https://script.google.com/macros/s/AKfycbzcSExjma0qmijrnmOkMEWK8BamLPIOZfdF8KAVw7ETruUR8ju-4J7aV8Zkhb9eAXkk/exec" },
+        { subject: "Opt Maths", url: "https://script.google.com/macros/s/AKfycbwH2CTQc3kH6gsEQ_2XAnOizXUPowDsZU5kOxSD5wW6JREQFo4gbPt02_YIpEJTRiC0/exec" },
+        { subject: "Economics", url: "https://script.google.com/macros/s/AKfycbxc3sh6IibHHzdYtFjJEnXB73lxE11V4HZyvy7XZNIzc_GQiNBNFgpGeYHQdEE79a_Y/exec" }
+      ]
+    };
+
+    let currentTeacher = null;
+
+    // =========================================================================
+    // ENTRY VIEW SWITCHING (LOGIN vs NEW REGISTRATION)
+    // =========================================================================
+    function switchEntryMode(mode) {
+      const loginTab = document.getElementById("entryLoginTab");
+      const regTab = document.getElementById("entryRegTab");
+      const loginBox = document.getElementById("loginCardBox");
+      const regBox = document.getElementById("registerCardBox");
+
+      if (mode === "register") {
+        loginTab.classList.remove("active");
+        regTab.classList.add("active");
+        loginBox.style.display = "none";
+        regBox.style.display = "block";
+      } else {
+        regTab.classList.remove("active");
+        loginTab.classList.add("active");
+        regBox.style.display = "none";
+        loginBox.style.display = "block";
+      }
+    }
+
+    // =========================================================================
+    // DASHBOARD TAB SWITCHING
+    // =========================================================================
+    function switchDashboardTab(tab) {
+      const map = {
+        classes: { btn: "navClassesBtn", panel: "modClasses" },
+        attendance: { btn: "navAttendanceBtn", panel: "modAttendance" },
+        agreement: { btn: "navAgreementBtn", panel: "modAgreement" },
+        idcard: { btn: "navIdCardBtn", panel: "modIdCard" }
+      };
+      Object.values(map).forEach(({ btn, panel }) => {
+        document.getElementById(btn).classList.remove("active");
+        document.getElementById(panel).classList.remove("active-module");
+      });
+      document.getElementById(map[tab].btn).classList.add("active");
+      document.getElementById(map[tab].panel).classList.add("active-module");
+    }
+
+    // =========================================================================
+    // TEACHER LOGIN / VERIFICATION (from teacher id.html)
+    // =========================================================================
+    const lookupForm = document.getElementById("lookupForm");
+    const lookupBtn = document.getElementById("lookupBtn");
+    const lookupAlert = document.getElementById("lookupAlert");
+
+    lookupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      lookupAlert.style.display = "none";
+      lookupBtn.disabled = true;
+      lookupBtn.textContent = "Verifying Record...";
+
+      try {
+        const res = await fetch(PROFILE_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "lookupTeacher",
+            name: document.getElementById("lookupName").value.trim(),
+            phone: document.getElementById("lookupPhone").value.trim()
+          })
+        });
+
+        const result = await res.json();
+        if (result.success && result.teacher) {
+          openVerifiedPortal(result.teacher);
+        } else {
+          showLookupErr(result.message || "Teacher record not found.");
+        }
+      } catch (err) {
+        showLookupErr("Connection Error: " + err.message);
+      } finally {
+        lookupBtn.disabled = false;
+        lookupBtn.textContent = "Open My Teacher Portal";
+      }
+    });
+
+    function showLookupErr(msg) {
+      lookupAlert.className = "alert error";
+      lookupAlert.textContent = msg;
+      lookupAlert.style.display = "block";
+    }
+
+    async function openVerifiedPortal(t) {
+      currentTeacher = t;
+      document.getElementById("portalEntryView").style.display = "none";
+      document.getElementById("portalDashboard").style.display = "block";
+
+      // Top Summary Bar
+      document.getElementById("topTeacherName").textContent = valOrDash(t.name);
+      document.getElementById("topTeacherPhone").textContent = valOrDash(t.phone);
+      document.getElementById("topTeacherNo").textContent = valOrDash(t.teacher_no);
+      document.getElementById("topTeacherSubject").textContent = valOrDash(t.subject);
+
+      // Render Profile, Agreement & ID Card
+      renderTeacherRecord(t);
+
+      // Pre-fill Class Links Portal & auto-search Today's Classes
+      document.getElementById("cls_phone").value = t.phone || "";
+      document.getElementById("cls_teacher").value = t.name || "";
+      switchDashboardTab("classes");
+
+      await clsEnsureInitialized();
+      clsFindClasses();
+    }
+
+    function logoutView() {
+      currentTeacher = null;
+      document.getElementById("portalDashboard").style.display = "none";
+      document.getElementById("portalEntryView").style.display = "block";
+      switchEntryMode("login");
+      lookupForm.reset();
+      document.getElementById("cls_results").innerHTML = "";
+      closeAttendanceFrame();
+    }
+
+    // =========================================================================
+    // NEW TEACHER REGISTRATION (from teacher darta.html)
+    // =========================================================================
+    const teacherForm = document.getElementById("teacherForm");
+    const submitRegBtn = document.getElementById("submitRegBtn");
+    const regStatusAlert = document.getElementById("regStatusAlert");
+
+    teacherForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      regStatusAlert.className = "alert";
+      regStatusAlert.style.display = "none";
+      submitRegBtn.disabled = true;
+      submitRegBtn.textContent = "Submitting to Sheet...";
+
+      const payload = {
+        action: "submitTeacher",
+        data: {
+          name: document.getElementById("reg_name").value.trim(),
+          dob_bs: document.getElementById("reg_dob_bs").value.trim(),
+          dob_ad: document.getElementById("reg_dob_ad").value.trim(),
+          citizenship_no: document.getElementById("reg_citizenship_no").value.trim(),
+          national_id: document.getElementById("reg_national_id").value.trim(),
+          pan_no: document.getElementById("reg_pan_no").value.trim(),
+          phone: document.getElementById("reg_phone").value.trim(),
+          email: document.getElementById("reg_email").value.trim(),
+          address: document.getElementById("reg_address").value.trim(),
+          qualification: document.getElementById("reg_qualification").value.trim(),
+          university: document.getElementById("reg_university").value.trim(),
+          subject: document.getElementById("reg_subject").value.trim(),
+          primary_subject: document.getElementById("reg_primary_subject").value.trim(),
+          experience: document.getElementById("reg_experience").value.trim(),
+          bank_name: document.getElementById("reg_bank_name").value.trim(),
+          account_holder: document.getElementById("reg_account_holder").value.trim(),
+          account_number: document.getElementById("reg_account_number").value.trim()
+        }
+      };
+
+      try {
+        const res = await fetch(PROFILE_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+
+        if (result.success) {
+          showRegAlert("success", result.message);
+          teacherForm.reset();
+        } else {
+          showRegAlert("error", result.message || "Submission failed.");
+        }
+      } catch (err) {
+        showRegAlert("error", "Network error while connecting to Google Sheet: " + err.message);
+      } finally {
+        submitRegBtn.disabled = false;
+        submitRegBtn.textContent = "Submit Teacher Profile";
+      }
+    });
+
+    function showRegAlert(type, msg) {
+      regStatusAlert.className = "alert " + type;
+      regStatusAlert.textContent = msg;
+      regStatusAlert.style.display = "block";
+    }
+
+    // =========================================================================
+    // PROFILE, AGREEMENT & ID CARD RENDERING (from teacher id.html)
+    // =========================================================================
+    function valOrDash(v) { return (v && String(v).trim() !== "") ? v : "—"; }
+
+    function getInitials(name) {
+      return (name || "T").trim().split(/\s+/).slice(0, 2).map(w => w[0].toUpperCase()).join("");
+    }
+
+    function formatDurationText(t) {
+      const start = t.starting_date || "";
+      const end = t.ending_date || "";
+      const dur = t.contract_duration || "";
+      if (start && end && dur) return `${start} to ${end} (${dur})`;
+      if (start && end) return `${start} to ${end}`;
+      if (dur) return dur;
+      return "—";
+    }
+
+    function renderTeacherRecord(t) {
+      const fields = [
+        ["Submission Date", t.date],
+        ["Teacher No (Admin)", t.teacher_no],
+        ["Full Name", t.name],
+        ["DOB (B.S.)", t.dob_bs],
+        ["DOB (A.D.)", t.dob_ad],
+        ["Citizenship No", t.citizenship_no],
+        ["National Identity", t.national_id],
+        ["PAN No", t.pan_no],
+        ["Phone No", t.phone],
+        ["Email Address", t.email],
+        ["Address (Col I)", t.address],
+        ["Subject", t.subject],
+        ["Primary Subject", t.primary_subject],
+        ["Highest Qualification", t.qualification],
+        ["University / Institution", t.university],
+        ["Years of Experience", t.experience],
+        ["Starting Date (Admin)", t.starting_date],
+        ["Ending Date (Admin)", t.ending_date],
+        ["Agreement Date (Admin)", t.agreement_date],
+        ["Classes Per Day (Admin)", t.classes_per_day],
+        ["Contract Duration (Admin)", t.contract_duration],
+        ["Employment Type (Admin)", t.employment_type],
+        ["Review (Admin)", t.review],
+        ["Bank Name", t.bank_name],
+        ["Account Holder", t.account_holder],
+        ["Account Number", t.account_number],
+        ["Certificate Type (Admin)", t.certificate_type],
+        ["Authorized Signatory (Admin)", t.authorized_signatory],
+        ["Total Hours Taught (Admin)", t.total_hours_taught]
+      ];
+
+      document.getElementById("readonlyGrid").innerHTML = fields.map(([k, v]) => `
+        <div class="info-item">
+          <div class="lbl">${k}</div>
+          <div class="val">${valOrDash(v)}</div>
+        </div>
+      `).join("");
+
+      const subjectText = `${valOrDash(t.subject)} (${valOrDash(t.primary_subject)})`;
+      const bankText = `${valOrDash(t.bank_name)} | Holder: ${valOrDash(t.account_holder)} | A/C: ${valOrDash(t.account_number)}`;
+
+      document.getElementById("agrRef").textContent = valOrDash(t.teacher_no);
+      document.getElementById("agrDate").textContent = valOrDash(t.agreement_date);
+      document.getElementById("agrName").textContent = valOrDash(t.name);
+      document.getElementById("agrAddr").textContent = valOrDash(t.address);
+      document.getElementById("agrContact").textContent = `${valOrDash(t.phone)} | ${valOrDash(t.email)}`;
+      document.getElementById("agrSubject").textContent = subjectText;
+      document.getElementById("agrTermSummary").textContent = `${valOrDash(t.employment_type)} | ${valOrDash(t.contract_duration)} (${valOrDash(t.starting_date)} to ${valOrDash(t.ending_date)})`;
+      document.getElementById("agrSchedule").textContent = `${valOrDash(t.classes_per_day)} classes/day | Total Hours: ${valOrDash(t.total_hours_taught)}`;
+      document.getElementById("agrPan").textContent = valOrDash(t.pan_no);
+      document.getElementById("agrBank").textContent = bankText;
+
+      document.getElementById("c1Subject").textContent = subjectText;
+      document.getElementById("c2Start").textContent = valOrDash(t.starting_date);
+      document.getElementById("c2End").textContent = valOrDash(t.ending_date);
+      document.getElementById("c2Duration").textContent = valOrDash(t.contract_duration);
+      document.getElementById("c3Bank").textContent = bankText;
+      document.getElementById("c4Classes").textContent = valOrDash(t.classes_per_day);
+      document.getElementById("c4Hours").textContent = valOrDash(t.total_hours_taught);
+      document.getElementById("c12Review").textContent = valOrDash(t.review);
+      document.getElementById("c12Cert").textContent = valOrDash(t.certificate_type);
+
+      document.getElementById("agrAuthSign").textContent = valOrDash(t.authorized_signatory);
+      document.getElementById("agrSigTeacher").textContent = valOrDash(t.name);
+      document.getElementById("agrSigId").textContent = valOrDash(t.teacher_no);
+      document.getElementById("agrSigDate").textContent = valOrDash(t.agreement_date);
+
+      const initials = getInitials(t.name);
+      const durationStr = formatDurationText(t);
+      const teacherAddress = valOrDash(t.address);
+      const roleLabel = t.employment_type
+        ? `${t.subject || "Subject"} — Online Teacher (${t.employment_type})`
+        : `${t.subject || "Subject"} — Online Teacher`;
+
+      document.getElementById("idCardContainer").innerHTML = `
+        <div class="id-cards-wrapper">
+          <div class="id-card-box">
+            <div>
+              <div class="idc-header">
+                <div class="idc-header-row">
+                  <img class="idc-logo" crossorigin="anonymous" src="${LOGO_URL}" alt="Logo" />
+                  <div>
+                    <div class="idc-org-name">SHIKSHYA SHATHI TUITION SERVICE</div>
+                    <div class="idc-org-sub">Pokhara, Nepal | Ph: 9768006667</div>
+                  </div>
+                </div>
+                <div class="idc-pill">ONLINE TEACHER ID CARD</div>
+              </div>
+
+              <div class="idc-photo-wrap">
+                <div class="idc-photo-frame" id="idcPhotoFrame">${initials}</div>
+              </div>
+
+              <div class="idc-name-block">
+                <div class="idc-name">${valOrDash(t.name)}</div>
+                <div class="idc-role">${roleLabel}</div>
+              </div>
+
+              <div class="idc-details">
+                <div class="idc-row"><span>Teacher ID:</span><span>${t.teacher_no || "Pending"}</span></div>
+                <div class="idc-row"><span>Address:</span><span>${teacherAddress}</span></div>
+                <div class="idc-row"><span>Phone No:</span><span>${valOrDash(t.phone)}</span></div>
+                <div class="idc-row"><span>Duration:</span><span>${durationStr}</span></div>
+                <div class="idc-row"><span>Hours Taught:</span><span>${valOrDash(t.total_hours_taught)}</span></div>
+              </div>
+            </div>
+
+            <div class="idc-footer">
+              <div>
+                <div>Shikshya Shathi</div>
+                <div>Pokhara, Nepal</div>
+              </div>
+              <div class="idc-sign">
+                <div class="idc-sign-line">${t.authorized_signatory || "Authorized Signatory"}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="id-card-box">
+            <div>
+              <div class="idc-header" style="padding: 12px 14px;">
+                <div class="idc-org-name" style="text-align:center;">SHIKSHYA SHATHI TUITION SERVICE</div>
+                <div class="idc-org-sub" style="text-align:center;">Pokhara, Nepal | Tel: 9768006667</div>
+                <div class="idc-pill">ONLINE TEACHER DETAILS</div>
+              </div>
+
+              <div class="idc-details" style="margin-top: 8px;">
+                <div class="idc-row"><span>Full Name:</span><span>${valOrDash(t.name)}</span></div>
+                <div class="idc-row"><span>Address:</span><span>${teacherAddress}</span></div>
+                <div class="idc-row"><span>Qualification:</span><span>${valOrDash(t.qualification)}</span></div>
+                <div class="idc-row"><span>Email:</span><span>${valOrDash(t.email)}</span></div>
+                <div class="idc-row"><span>Start Date:</span><span>${valOrDash(t.starting_date)}</span></div>
+                <div class="idc-row"><span>End Date:</span><span>${valOrDash(t.ending_date)}</span></div>
+                <div class="idc-row"><span>Teaching Duration:</span><span>${valOrDash(t.contract_duration)}</span></div>
+              </div>
+            </div>
+
+            <div class="idc-back-body">
+              <div class="idc-back-box">
+                <strong>TERMS &amp; INSTRUCTIONS:</strong><br>
+                1. This ID card is non-transferable and remains the property of <strong>Shikshya Shathi Tuition Service</strong>.<br>
+                2. If found, please return to our office at <strong>Pokhara, Nepal</strong> or contact <strong>9768006667</strong>.
+              </div>
+              <div>
+                <div class="idc-barcode"></div>
+                <div style="text-align:center; font-size:10px; font-weight:700; color:#991B1B; letter-spacing:1.5px;">
+                  ${t.teacher_no || "SS-ONLINE-TEACHER"}
+                </div>
+              </div>
+            </div>
+
+            <div class="idc-footer" style="justify-content:center;">
+              <span>OFFICE HELPLINE: 9768006667 | POKHARA, NEPAL</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const frame = document.getElementById("idcPhotoFrame");
+        if (frame) frame.innerHTML = `<img src="${e.target.result}" alt="Teacher Photo" />`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveIdCardAsImage() {
+      const btn = document.getElementById("saveIdImgBtn");
+      const target = document.getElementById("idCardCapture");
+      btn.disabled = true;
+      btn.textContent = "Creating Image...";
+
+      try {
+        let canvas;
+        try {
+          canvas = await html2canvas(target, { scale: 2, useCORS: true, allowTaint: false, backgroundColor: "#FFFFFF" });
+        } catch (err) {
+          const imgs = target.querySelectorAll("img[src^='http']");
+          const backups = [];
+          imgs.forEach(img => {
+            backups.push({ img, src: img.src });
+            img.removeAttribute("src");
+          });
+          canvas = await html2canvas(target, { scale: 2, backgroundColor: "#FFFFFF" });
+          backups.forEach(b => b.img.src = b.src);
+        }
+
+        const safeName = ((currentTeacher && currentTeacher.name) ? currentTeacher.name : "Teacher").replace(/[^a-z0-9]/gi, "_");
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Shikshya_Shathi_ID_Card_${safeName}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        alert("Failed to save ID Card image: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save ID Card as Image (PNG)";
+      }
+    }
+
+    function downloadDoc() {
+      const content = document.getElementById("agreementDocument").innerHTML;
+      const html = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>Online Teacher Agreement</title>
+        <style>
+          body { font-family: Arial, sans-serif; padding: 18px; color: #1E293B; }
+          table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+          th, td { border: 1px solid #F59E0B; padding: 6px 10px; text-align: left; }
+          th { background: #FEF9C3; color: #7F1D1D; }
+          .clause-title { font-weight: bold; color: #991B1B; margin-top: 10px; }
+          .clause-text { margin-bottom: 8px; text-align: justify; }
+        </style></head>
+        <body>${content}</body></html>`;
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Shikshya_Shathi_Online_Teacher_Agreement.doc";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // ONLINE CLASS LINKS MODULE (from teacher.html)
+    // =========================================================================
+    const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const SHORT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    let clsLoadedMonth = "";
+    let clsInitialized = false;
+
+    async function clsCallApi(action, data = {}) {
+      if (typeof google !== "undefined" && google.script && google.script.run) {
+        return new Promise((resolve, reject) => {
+          google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(reject)
+            .handleApiRequest({ action, ...data });
+        });
+      } else {
+        const res = await fetch(CLASS_LINKS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, ...data })
+        });
+        const text = await res.text();
+        try {
+          return JSON.parse(text);
+        } catch (e) {
+          throw new Error("Server returned an unexpected response. Ensure Code.gs is deployed for 'Anyone'.");
+        }
+      }
+    }
+
+    async function fetchOnlineDate() {
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 3500);
+        const res = await fetch("https://timeapi.io/api/Time/current/zone?timeZone=Asia/Kathmandu", { signal: ctrl.signal });
+        clearTimeout(t);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.year && data.month && data.day) {
+            return { date: new Date(data.year, data.month - 1, data.day), source: "Online" };
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 3500);
+        const res = await fetch("https://worldtimeapi.org/api/timezone/Asia/Kathmandu", { signal: ctrl.signal });
+        clearTimeout(t);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.datetime) {
+            const [y, m, d] = data.datetime.slice(0, 10).split("-").map(Number);
+            return { date: new Date(y, m - 1, d), source: "Online" };
+          }
+        }
+      } catch (e) {}
+
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kathmandu",
+        year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date()).split("-").map(Number);
+      return { date: new Date(parts[0], parts[1] - 1, parts[2]), source: "Device" };
+    }
+
+    async function clsEnsureInitialized() {
+      if (clsInitialized) return;
+      clsInitialized = true;
+
+      const monthSel = document.getElementById("cls_month");
+      const daySel = document.getElementById("cls_day");
+
+      MONTHS.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = m;
+        monthSel.appendChild(opt);
+      });
+
+      for (let d = 1; d <= 31; d++) {
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d;
+        daySel.appendChild(opt);
+      }
+
+      monthSel.addEventListener("change", () => {
+        clsSyncButtonHighlight();
+        clsLoadMeta();
+      });
+      daySel.addEventListener("change", clsSyncButtonHighlight);
+
+      const { date: today, source } = await fetchOnlineDate();
+      document.getElementById("onlineDatePill").textContent =
+        `🕒 ${source} Date: ${SHORT_DAYS[today.getDay()]}, ${SHORT_MONTHS[today.getMonth()]} ${today.getDate()}, ${today.getFullYear()}`;
+
+      clsBuildDateButtons(today);
+      await clsSelectQuickDate(today, 0, false);
+    }
+
+    function clsBuildDateButtons(baseDate) {
+      const container = document.getElementById("dateButtons");
+      container.innerHTML = "";
+
+      for (let i = 0; i <= 7; i++) {
+        const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + i);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "date-btn";
+        btn.dataset.month = MONTHS[d.getMonth()];
+        btn.dataset.day = String(d.getDate());
+
+        const topLabel = i === 0 ? "Today Class" : SHORT_DAYS[d.getDay()];
+        const bottomLabel = `${SHORT_MONTHS[d.getMonth()]} ${d.getDate()}`;
+
+        btn.innerHTML = `
+          <span class="d-label">${topLabel}</span>
+          <span class="d-num">${bottomLabel}</span>
+        `;
+        btn.onclick = () => clsSelectQuickDate(d, i, true);
+        container.appendChild(btn);
+      }
+    }
+
+    async function clsSelectQuickDate(dateObj, offsetIndex, autoSearch) {
+      const mName = MONTHS[dateObj.getMonth()];
+      const dayNum = String(dateObj.getDate());
+
+      document.getElementById("cls_month").value = mName;
+      document.getElementById("cls_day").value = dayNum;
+      clsSyncButtonHighlight();
+
+      const labelPrefix = offsetIndex === 0 ? "Today Class — " : "";
+      document.getElementById("selectedDateBadge").textContent =
+        `${labelPrefix}${mName} ${dayNum}, ${dateObj.getFullYear()}`;
+
+      if (clsLoadedMonth !== mName) {
+        await clsLoadMeta();
+      }
+
+      if (autoSearch) {
+        const phone = document.getElementById("cls_phone").value.trim();
+        const teacher = document.getElementById("cls_teacher").value.trim();
+        if (phone || teacher) clsFindClasses();
+      }
+    }
+
+    function clsSyncButtonHighlight() {
+      const m = document.getElementById("cls_month").value;
+      const d = document.getElementById("cls_day").value;
+      document.querySelectorAll(".date-btn").forEach(btn => {
+        if (btn.dataset.month === m && btn.dataset.day === d) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+    }
+
+    async function clsLoadMeta() {
+      const month = document.getElementById("cls_month").value;
+      clsSetStatus("Loading classes & subjects...");
+      try {
+        const res = await clsCallApi("getTeacherMeta", { month });
+        if (!res.success) { clsSetStatus(res.message); return; }
+        clsLoadedMonth = month;
+        clsFillSelect("cls_className", res.classes, "All Classes");
+        clsFillSelect("cls_subject", res.subjects, "All Subjects");
+        clsSetStatus("Ready");
+      } catch (err) {
+        clsSetStatus("Error loading data: " + err.message);
+      }
+    }
+
+    function clsFillSelect(id, items, defaultLabel) {
+      const sel = document.getElementById(id);
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">${defaultLabel}</option>`;
+      items.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item;
+        opt.textContent = item;
+        if (item === prev) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    async function clsFindClasses() {
+      const phone = document.getElementById("cls_phone").value.trim();
+      const teacher = document.getElementById("cls_teacher").value.trim();
+      if (!phone && !teacher) {
+        alert("Please type your Phone Number or Teacher Name.");
+        return;
+      }
+
+      clsSetStatus("Searching for class links...");
+      const payload = {
+        month: document.getElementById("cls_month").value,
+        day: document.getElementById("cls_day").value,
+        phone,
+        teacher,
+        className: document.getElementById("cls_className").value,
+        subject: document.getElementById("cls_subject").value,
+        timeQuery: document.getElementById("cls_timeQuery").value
+      };
+
+      try {
+        const res = await clsCallApi("getTeacherLinks", payload);
+        if (!res.success) {
+          clsSetStatus(res.message);
+          document.getElementById("cls_results").innerHTML = "";
+          return;
+        }
+        clsRenderResults(res.records);
+        clsSetStatus(`Found ${res.records.length} matching subject(s) for ${payload.month} ${payload.day}.`);
+      } catch (err) {
+        clsSetStatus("Error: " + err.message);
+      }
+    }
+
+    function clsRenderResults(records) {
+      const container = document.getElementById("cls_results");
+      if (!records || records.length === 0) {
+        container.innerHTML = `<div class="panel empty">No class links scheduled for the selected date &amp; filters.</div>`;
+        return;
+      }
+
+      container.innerHTML = records.map(rec => `
+        <div class="class-card">
+          <div class="class-card-header">
+            <div class="class-title">${escapeHtml(rec.subject)} — ${escapeHtml(rec.className)}</div>
+            <div>
+              <span class="badge">Teacher: ${escapeHtml(rec.teacher)}</span>
+              ${rec.phone ? `<span class="badge">📞 ${escapeHtml(rec.phone)}</span>` : ""}
+            </div>
+          </div>
+          <div class="slot-list">
+            ${rec.links.map(link => `
+              <div class="slot-item">
+                <div class="slot-info">
+                  <span class="slot-letter">🔹 Link ${escapeHtml(link.letter)}</span>
+                  <span class="slot-time">🕒 [${escapeHtml(link.time)}]</span>
+                </div>
+                <a class="join-btn" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">
+                  Join Class →
+                </a>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function clsResetFilters() {
+      document.getElementById("cls_phone").value = currentTeacher ? (currentTeacher.phone || "") : "";
+      document.getElementById("cls_teacher").value = currentTeacher ? (currentTeacher.name || "") : "";
+      document.getElementById("cls_className").value = "";
+      document.getElementById("cls_subject").value = "";
+      document.getElementById("cls_timeQuery").value = "";
+      document.getElementById("cls_results").innerHTML = "";
+      clsSetStatus("");
+    }
+
+    function clsSetStatus(msg) { document.getElementById("cls_statusText").textContent = msg; }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // =========================================================================
+    // ATTENDANCE HUB (CLASS 6 - 10 APPS SCRIPT URLS)
+    // =========================================================================
+    let activeAttClass = "Class 6";
+
+    function initAttendanceHub() {
+      const tabsEl = document.getElementById("attClassTabs");
+      tabsEl.innerHTML = Object.keys(ATTENDANCE_URLS).map(cls => `
+        <button type="button" class="att-class-btn ${cls === activeAttClass ? 'active' : ''}" onclick="selectAttClass('${cls}')">${cls}</button>
+      `).join("");
+      renderAttendanceSubjects();
+    }
+
+    function selectAttClass(cls) {
+      activeAttClass = cls;
+      initAttendanceHub();
+    }
+
+    function renderAttendanceSubjects() {
+      const grid = document.getElementById("attSubjectsGrid");
+      const items = ATTENDANCE_URLS[activeAttClass] || [];
+      grid.innerHTML = items.map(item => {
+        if (!item.url) {
+          return `
+            <div class="att-subject-card disabled">
+              <div>
+                <h4>${activeAttClass} — ${escapeHtml(item.subject)}</h4>
+                <p style="font-size:12px; color:#64748B; margin-top:4px;">Script URL not configured yet.</p>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="att-subject-card">
+            <div>
+              <h4>${activeAttClass} — ${escapeHtml(item.subject)}</h4>
+              <p style="font-size:12px; color:#64748B; margin-top:4px;">Attendance Apps Script</p>
+            </div>
+            <div class="att-actions">
+              <button type="button" class="btn-red" style="padding:7px 12px; font-size:12.5px;" onclick="openAttendanceFrame('${activeAttClass}', '${escapeHtml(item.subject)}', '${item.url}')">Load Here</button>
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-yellow" style="padding:7px 12px; font-size:12.5px; text-decoration:none;">Open Tab ↗</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openAttendanceFrame(cls, subject, url) {
+      const wrap = document.getElementById("attFrameWrap");
+      document.getElementById("attFrameTitle").textContent = `${cls} — ${subject} Attendance Portal`;
+      document.getElementById("attExternalLink").href = url;
+      document.getElementById("attIframe").src = url;
+      wrap.style.display = "block";
+      wrap.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function closeAttendanceFrame() {
+      const wrap = document.getElementById("attFrameWrap");
+      wrap.style.display = "none";
+      document.getElementById("attIframe").src = "about:blank";
+    }
+
+    initAttendanceHub();
+  </script>
+</body>
+</html>

@@ -1,10 +1,10 @@
- 
+html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shiksha Sathi | Student Portal</title>
+  <title>Shikshya Sathi Tuition Service | Student Portal</title>
   <style>
     :root {
       --red-900: #7f1d1d;
@@ -47,7 +47,7 @@
       background: linear-gradient(135deg, var(--red-800), var(--red-600));
       color: var(--white);
       border-bottom: 4px solid var(--yellow-400);
-      padding: 14px 20px;
+      padding: 12px 18px;
       box-shadow: var(--shadow-md);
       position: sticky;
       top: 0;
@@ -60,37 +60,38 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
 
     .brand-badge {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       background: var(--yellow-400);
       color: var(--red-900);
       font-weight: 900;
-      font-size: 22px;
+      font-size: 21px;
       display: grid;
       place-items: center;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
     }
 
-    .brand h1 { font-size: 1.25rem; font-weight: 800; }
-    .brand p { font-size: 0.78rem; color: var(--yellow-200); }
+    .brand h1 { font-size: 1.18rem; font-weight: 800; color: var(--yellow-300); line-height: 1.2; }
+    .brand p { font-size: 0.8rem; color: #ffffff; font-weight: 600; margin-top: 2px; }
 
     .user-pill {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(250, 204, 21, 0.5);
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 600;
     }
 
@@ -105,7 +106,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       text-decoration: none;
     }
 
@@ -139,18 +140,18 @@
     }
     .btn-light:hover { background: var(--red-100); }
 
-    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 8px; }
+    .btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: 8px; }
 
     .container {
       max-width: 1180px;
-      margin: 20px auto;
+      margin: 18px auto;
       padding: 0 16px 48px;
     }
 
     .hidden { display: none !important; }
 
     /* Card & Form */
-    .login-wrap { max-width: 470px; margin: 36px auto; }
+    .login-wrap { max-width: 470px; margin: 30px auto; }
 
     .card {
       background: var(--white);
@@ -206,7 +207,7 @@
     .alert-warning { background: var(--yellow-100); color: #854d0e; border: 1px solid var(--yellow-500); }
     .alert-success { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
 
-    /* 5-Tab Navigation (Compact & Clean) */
+    /* 5-Tab Navigation */
     .portal-nav {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -253,7 +254,7 @@
     .badge-green { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
 
     /* =====================================================================
-       DIV 1: REDESIGNED ATTRACTIVE PROFILE (RED & YELLOW, NO BOX-BOX SPAM)
+       DIV 1: PROFILE
        ===================================================================== */
     .profile-hero {
       background: linear-gradient(135deg, var(--red-800) 0%, var(--red-600) 100%);
@@ -323,10 +324,6 @@
       border-color: var(--yellow-300);
     }
 
-    .mobile-logout-btn {
-      display: none;
-    }
-
     .profile-sections {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -353,9 +350,7 @@
       gap: 7px;
     }
 
-    .profile-rows {
-      padding: 4px 15px;
-    }
+    .profile-rows { padding: 4px 15px; }
 
     .profile-row {
       display: flex;
@@ -393,7 +388,7 @@
       overflow: hidden;
     }
 
-    /* Div 2: Shiksha Sathi Notes Library */
+    /* Div 2: Notes Library */
     .toolbar {
       background: var(--bg-cream);
       border: 1.5px solid var(--border-warm);
@@ -501,8 +496,14 @@
       background: var(--yellow-100);
       border: 1.5px solid var(--border-warm);
     }
-    .file-actions { padding-top: 8px; border-top: 1px solid #fef3c7; }
-    .file-actions .btn { width: 100%; }
+    .file-actions {
+      padding-top: 8px;
+      border-top: 1px solid #fef3c7;
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .file-actions .btn-view-note { flex: 1; }
 
     .status-box {
       text-align: center;
@@ -524,7 +525,7 @@
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* =====================================================================
-       ENHANCED VIEW-ONLY READER MODAL (Phone & Laptop Friendly)
+       VIEW-ONLY READER MODAL (FOR NOTES)
        ===================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -968,7 +969,7 @@
     .id-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
     /* =====================================================================
-       DIV 4: CLASS VIDEOS (REGULAR TEXTBOOK MODE & RECORDED DAY-WISE MODE)
+       DIV 4: CLASS VIDEOS (NO DEFAULT PLAYER, SUBJECT GUI, FILTER POPUP)
        ===================================================================== */
     .vid-top-bar {
       display: flex;
@@ -976,7 +977,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .vid-mode-switcher {
@@ -1006,6 +1007,47 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
 
+    /* Elongated Filter / Search Button Bar */
+    .vid-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .vid-filter-trigger {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      background: linear-gradient(90deg, var(--yellow-100), var(--red-50));
+      border: 2px solid var(--red-600);
+      border-radius: 12px;
+      color: var(--red-900);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s, transform 0.1s;
+    }
+    .vid-filter-trigger:hover {
+      background: linear-gradient(90deg, var(--yellow-200), var(--red-100));
+    }
+    .vid-filter-trigger:active { transform: scale(0.99); }
+
+    .vid-filter-badge {
+      background: var(--red-600);
+      color: var(--yellow-300);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
     .vid-workspace {
       display: flex;
       flex-wrap: wrap;
@@ -1023,20 +1065,29 @@
     }
 
     .vid-content-panel {
+      width: 100%;
       background: var(--bg-cream);
       border: 2px solid var(--yellow-500);
       border-radius: 12px;
-      padding: 12px;
+      padding: 14px;
     }
 
-    .vid-workspace.half-view .vid-player-panel { width: calc(50% - 8px); }
-    .vid-workspace.half-view .vid-content-panel { width: calc(50% - 8px); }
-    .vid-workspace.full-view .vid-player-panel { width: 100%; }
-    .vid-workspace.full-view .vid-content-panel { width: 100%; }
+    .vid-workspace.has-player.half-view .vid-player-panel { width: calc(50% - 8px); }
+    .vid-workspace.has-player.half-view .vid-content-panel { width: calc(50% - 8px); }
+    .vid-workspace.has-player.full-view .vid-player-panel { width: 100%; }
+    .vid-workspace.has-player.full-view .vid-content-panel { width: 100%; }
 
     @media (max-width: 920px) {
-      .vid-workspace.half-view .vid-player-panel,
-      .vid-workspace.half-view .vid-content-panel { width: 100%; }
+      .vid-workspace.has-player.half-view .vid-player-panel {
+        width: 50%;
+        min-width: 240px;
+        margin: 0 auto;
+      }
+      .vid-workspace.has-player.half-view .vid-content-panel,
+      .vid-workspace.has-player.full-view .vid-player-panel,
+      .vid-workspace.has-player.full-view .vid-content-panel {
+        width: 100%;
+      }
     }
 
     .vid-player-header {
@@ -1055,10 +1106,10 @@
       background: var(--yellow-400);
       color: var(--red-900);
       border: none;
-      padding: 5px 9px;
+      padding: 5px 10px;
       border-radius: 6px;
       font-weight: 700;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       cursor: pointer;
       text-decoration: none;
     }
@@ -1076,24 +1127,21 @@
       width: 100%; height: 100%;
       border: none;
     }
-    .vid-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--yellow-300);
-      text-align: center;
-      padding: 18px;
-    }
 
     .vid-now-playing {
       padding: 12px 14px;
       background: var(--yellow-100);
       border-top: 2px solid var(--yellow-400);
     }
-    .vid-now-playing h3 { color: var(--red-900); font-size: 0.96rem; margin-bottom: 6px; }
+    .vid-now-playing-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .vid-now-playing h3 { color: var(--red-900); font-size: 0.96rem; }
     .vid-meta-badges { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.76rem; }
     .vid-badge {
       background: var(--red-600);
@@ -1104,43 +1152,16 @@
     }
     .vid-badge.yellow { background: var(--yellow-400); color: var(--red-900); }
 
-    .vid-filter-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 9px;
-      background: var(--red-100);
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--red-500);
-      margin-bottom: 12px;
-    }
-    .vid-filter-group label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--red-900);
-      margin-bottom: 4px;
-    }
-    .vid-filter-group select,
-    .vid-filter-group input {
-      width: 100%;
-      padding: 7px 9px;
-      border: 1.5px solid var(--red-600);
-      border-radius: 6px;
-      background: var(--white);
-      font-size: 0.85rem;
-    }
-
-    .vid-day-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .vid-day-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
     .vid-day-pill {
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 20px;
       border: 1.5px solid var(--red-600);
       background: var(--white);
       color: var(--red-900);
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
     }
     .vid-day-pill.active { background: var(--red-600); color: var(--yellow-300); }
 
@@ -1180,8 +1201,10 @@
     }
     .vid-item:hover { background: var(--yellow-50); }
     .vid-item.playing { background: var(--red-100); border-left: 5px solid var(--red-600); }
+    .vid-item-info { flex: 1; min-width: 0; }
     .vid-item-title { font-weight: 700; color: #111827; font-size: 0.88rem; }
     .vid-item-sub { font-size: 0.75rem; color: #4b5563; margin-top: 2px; }
+    .vid-item-actions { display: flex; gap: 6px; flex-shrink: 0; align-items: center; }
     .vid-play-btn {
       background: var(--red-600);
       color: var(--yellow-300);
@@ -1193,7 +1216,81 @@
       white-space: nowrap;
       cursor: pointer;
     }
+    .vid-share-btn {
+      background: var(--yellow-200);
+      color: var(--red-900);
+      border: 1px solid var(--yellow-500);
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
     .vid-status-msg { text-align: center; padding: 26px; color: var(--red-800); font-weight: 600; font-size: 0.9rem; }
+
+    /* Popup Filter Modal & Share Modal */
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 8, 8, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 950;
+    }
+    .popup-backdrop.open { display: flex; }
+    .popup-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--white);
+      border: 3px solid var(--red-600);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .popup-head {
+      background: linear-gradient(135deg, var(--red-800), var(--red-600));
+      color: var(--yellow-300);
+      padding: 13px 16px;
+      border-bottom: 3px solid var(--yellow-400);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .popup-body { padding: 16px; background: var(--bg-cream); }
+    .popup-foot {
+      padding: 12px 16px;
+      background: var(--yellow-50);
+      border-top: 1.5px solid var(--border-warm);
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    /* Global Toast */
+    .global-toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--red-900);
+      color: var(--yellow-300);
+      border: 2px solid var(--yellow-400);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      z-index: 1200;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      max-width: 92vw;
+      text-align: center;
+    }
+    .global-toast.show { display: block; }
 
     /* Div 5: Refer & Earn */
     .offer-banner {
@@ -1253,27 +1350,31 @@
     }
 
     /* =====================================================================
-       MOBILE VIEW OPTIMIZATION (Hide Header, Compact Top 5-Tab Bar)
+       MOBILE VIEW OPTIMIZATION
        ===================================================================== */
     @media (max-width: 760px) {
-      /* Hide main top header on mobile once logged into the portal */
-      body.portal-active .topbar {
-        display: none !important;
+      .topbar {
+        position: relative;
+        padding: 10px 12px;
       }
+      .brand-badge { width: 36px; height: 36px; font-size: 18px; }
+      .brand h1 { font-size: 1rem; }
+      .brand p { font-size: 0.72rem; }
+      .user-pill { padding: 4px 8px; font-size: 0.75rem; }
 
       body.portal-active .container {
         margin: 0 auto;
         padding: 0 8px 28px;
       }
 
-      /* Compact single-row 5 options pinned at the very top */
+      /* Compact single-row 5 options sticky at top on scroll */
       .portal-nav {
         position: sticky;
         top: 0;
         z-index: 60;
         background: linear-gradient(135deg, var(--red-800), var(--red-600));
         margin: 0 -8px 12px -8px;
-        padding: 6px 6px;
+        padding: 6px;
         border-bottom: 3px solid var(--yellow-400);
         grid-template-columns: repeat(5, 1fr);
         gap: 4px;
@@ -1290,23 +1391,15 @@
         gap: 2px;
       }
 
-      .nav-tab span.tab-icon {
-        font-size: 1rem;
-        margin-bottom: 1px;
-      }
+      .nav-tab span.tab-icon { font-size: 1rem; margin-bottom: 1px; }
 
       .nav-tab.active {
         background: var(--yellow-400);
         color: var(--red-900);
         border-color: var(--white);
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
       }
 
       .card-body { padding: 12px; }
-
-      .mobile-logout-btn {
-        display: inline-flex;
-      }
 
       .profile-hero { padding: 14px; gap: 10px; }
       .profile-avatar { width: 54px; height: 54px; font-size: 1.25rem; }
@@ -1325,7 +1418,8 @@
 
       .vid-mode-switcher { width: 100%; }
       .vid-mode-btn { flex: 1; text-align: center; padding: 8px 6px; font-size: 0.78rem; }
-      .vid-filter-bar { grid-template-columns: 1fr; gap: 8px; }
+      .vid-item { flex-direction: column; align-items: flex-start; }
+      .vid-item-actions { width: 100%; justify-content: flex-end; }
 
       .reward-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
 
@@ -1338,7 +1432,7 @@
 
     @media print {
       body { background: #fff !important; }
-      .topbar, .portal-nav, #div1-profile, #div2-notes, #div4-videos, #div5-refer, .id-actions, .no-print, #previewModal { display: none !important; }
+      .topbar, .portal-nav, #div1-profile, #div2-notes, #div4-videos, #div5-refer, .id-actions, .no-print, #previewModal, #videoFilterModal, #shareModal { display: none !important; }
       #div3-idcard { display: block !important; border: none !important; box-shadow: none !important; }
       .id-card-preview { box-shadow: none !important; margin: 20px auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
@@ -1346,14 +1440,14 @@
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Top Header -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-badge">📚</div>
         <div>
-          <h1>Shiksha Sathi Portal</h1>
-          <p>Profile &bull; Class Notes &bull; ID Card &bull; Class Videos &bull; Refer &amp; Earn</p>
+          <h1>Shikshya Sathi Tuition Service</h1>
+          <p>📍 Pokhara, Nepal</p>
         </div>
       </div>
       <div id="topbarUser" class="user-pill hidden">
@@ -1373,6 +1467,7 @@
           <p>Enter Your Full Name and others info</p>
         </div>
         <div class="card-body">
+          <div id="sharedLinkNotice" class="alert alert-warning hidden"></div>
           <div id="loginStatus" class="alert alert-warning hidden"></div>
           <form id="loginForm">
             <div class="form-group">
@@ -1422,7 +1517,7 @@
         </button>
       </div>
 
-      <!-- TAB 1 / DIV 1: PROFILE (No Inner Header + Attractive Clean Design) -->
+      <!-- TAB 1 / DIV 1: PROFILE -->
       <div id="div1-profile" class="portal-div card">
         <div class="card-body">
           <div class="profile-hero">
@@ -1437,9 +1532,6 @@
                 </div>
               </div>
             </div>
-            <button id="mobileLogoutBtn" class="btn btn-yellow btn-sm mobile-logout-btn" type="button" onclick="performLogout()">
-              🚪 Logout
-            </button>
           </div>
 
           <div id="profileMissingNotice" class="alert alert-warning hidden"></div>
@@ -1447,7 +1539,7 @@
         </div>
       </div>
 
-      <!-- TAB 2 / DIV 2: ALL NOTES FOR STUDENT'S CLASS (No Inner Header) -->
+      <!-- TAB 2 / DIV 2: NOTES (STUDENT CLASS ONLY + COPY NOTE LINK) -->
       <div id="div2-notes" class="portal-div card hidden">
         <div class="card-body">
           <div class="toolbar">
@@ -1463,7 +1555,7 @@
         </div>
       </div>
 
-      <!-- TAB 3 / DIV 3: STUDENT ID CARD (No Inner Header) -->
+      <!-- TAB 3 / DIV 3: STUDENT ID CARD -->
       <div id="div3-idcard" class="portal-div card hidden">
         <div class="card-body">
           <div class="id-stage">
@@ -1471,7 +1563,7 @@
               <div class="id-top">
                 <div>
                   <h3>STUDENT IDENTITY CARD</h3>
-                  <small id="idCardSchoolTop">Shiksha Sathi Portal</small>
+                  <small id="idCardSchoolTop">Shikshya Sathi Tuition Service • Pokhara</small>
                 </div>
                 <span class="badge badge-yellow" id="idCardBadgeId">ID: -</span>
               </div>
@@ -1505,10 +1597,11 @@
         </div>
       </div>
 
-      <!-- TAB 4 / DIV 4: CLASS VIDEOS (No Inner Header) -->
+      <!-- TAB 4 / DIV 4: CLASS VIDEOS -->
       <div id="div4-videos" class="portal-div card hidden">
         <div class="card-body">
 
+          <!-- Mode Switcher & Refresh -->
           <div class="vid-top-bar">
             <div class="vid-mode-switcher">
               <button class="vid-mode-btn active" id="btnRegularMode" type="button" onclick="switchVideoMode('regular')">
@@ -1522,27 +1615,34 @@
             <button class="btn btn-yellow btn-sm" type="button" onclick="loadVideos()">🔄 Refresh</button>
           </div>
 
+          <!-- Elongated Filter / Search Button (Opens Popup) -->
+          <div class="vid-filter-row">
+            <button type="button" class="vid-filter-trigger" onclick="openVideoFilterModal()">
+              <span>🔍 Filter / Search</span>
+              <span class="vid-filter-badge" id="activeFilterBadge">All</span>
+            </button>
+            <button type="button" class="btn btn-light btn-sm hidden" id="vidBackSubjectsBtn" onclick="backToVideoSubjects()">
+              ⬅️ Back to Subjects
+            </button>
+          </div>
+
+          <!-- Video Workspace (Player hidden by default until video clicked) -->
           <div class="vid-workspace half-view" id="vidWorkspace">
 
-            <div class="vid-player-panel">
+            <!-- Video Player Panel (Hidden initially!) -->
+            <div class="vid-player-panel hidden" id="vidPlayerPanel">
               <div class="vid-player-header">
                 <strong>Video Player</strong>
                 <div class="vid-player-controls">
-                  <button class="vid-size-btn active" id="btnHalf" type="button" onclick="setVideoPlayerSize('half')">Half (50%)</button>
-                  <button class="vid-size-btn" id="btnFull" type="button" onclick="setVideoPlayerSize('full')">Full (100%)</button>
-                  <button class="vid-size-btn" type="button" onclick="openVideoFullscreen()">Fullscreen</button>
-                  <a class="vid-size-btn" id="externalLinkBtn" href="#" target="_blank" rel="noopener" style="display:none;">Open on YouTube</a>
+                  <button class="vid-size-btn active" id="btnHalf" type="button" onclick="setVideoPlayerSize('half')">50%</button>
+                  <button class="vid-size-btn" id="btnFull" type="button" onclick="setVideoPlayerSize('full')">Full</button>
+                  <button class="vid-size-btn" type="button" onclick="closeVideoPlayer()">✖ Close</button>
                 </div>
               </div>
 
               <div class="vid-box" id="videoBox">
-                <div class="vid-placeholder" id="vidPlaceholder">
-                  <h3>Welcome to Shikshya Sathi</h3>
-                  <p style="margin-top:6px; color:#fff; font-size:0.86rem;">Select any class video from the list to start watching.</p>
-                </div>
                 <iframe
                   id="ytPlayer"
-                  style="display:none;"
                   referrerpolicy="strict-origin-when-cross-origin"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowfullscreen>
@@ -1550,68 +1650,26 @@
               </div>
 
               <div class="vid-now-playing" id="nowPlayingInfo">
-                <h3 id="npTitle">No video selected</h3>
+                <div class="vid-now-playing-top">
+                  <h3 id="npTitle">No video selected</h3>
+                  <button type="button" class="vid-share-btn" id="npShareBtn" onclick="shareCurrentPlayingVideo()">📤 Share Video</button>
+                </div>
                 <div class="vid-meta-badges" id="npMeta"></div>
               </div>
             </div>
 
+            <!-- Video Content Panel (Subject GUI / Day-wise List) -->
             <div class="vid-content-panel">
-
-              <div id="regularFilters" class="vid-filter-bar">
-                <div class="vid-filter-group">
-                  <label>Class</label>
-                  <select id="regClass" onchange="populateVideoSubjectFilter(); renderVideoContent();"></select>
-                </div>
-                <div class="vid-filter-group">
-                  <label>Subject</label>
-                  <select id="regSubject" onchange="populateVideoSectionFilter(); renderVideoContent();"></select>
-                </div>
-                <div class="vid-filter-group">
-                  <label>Section</label>
-                  <select id="regSection" onchange="renderVideoContent();"></select>
-                </div>
-                <div class="vid-filter-group">
-                  <label>Search Unit / Chapter</label>
-                  <input type="text" id="regSearch" placeholder="Type unit or chapter..." oninput="renderVideoContent()">
-                </div>
-              </div>
-
-              <div id="recordedFilters" style="display:none;">
-                <div class="vid-filter-bar">
-                  <div class="vid-filter-group">
-                    <label>Class</label>
-                    <select id="recClass" onchange="renderVideoContent();"></select>
-                  </div>
-                  <div class="vid-filter-group">
-                    <label>Subject (Optional)</label>
-                    <select id="recSubject" onchange="renderVideoContent();"></select>
-                  </div>
-                  <div class="vid-filter-group">
-                    <label>Filter by Date</label>
-                    <input type="date" id="recDatePicker" onchange="onCustomVideoDateChange()" oninput="onCustomVideoDateChange()">
-                  </div>
-                </div>
-
-                <div class="vid-day-pills" id="dayPills">
-                  <button class="vid-day-pill active" type="button" data-day="all" onclick="setVideoDayFilter('all')">All Days</button>
-                  <button class="vid-day-pill" type="button" data-day="0" onclick="setVideoDayFilter('0')">Today's</button>
-                  <button class="vid-day-pill" type="button" data-day="1" onclick="setVideoDayFilter('1')">Yesterday's</button>
-                  <button class="vid-day-pill" type="button" data-day="2" onclick="setVideoDayFilter('2')">2 Days Ago</button>
-                  <button class="vid-day-pill" type="button" data-day="3" onclick="setVideoDayFilter('3')">3 Days Ago</button>
-                  <button class="vid-day-pill" type="button" data-day="older" onclick="setVideoDayFilter('older')">Older</button>
-                </div>
-              </div>
-
               <div id="videoListContainer">
                 <div class="vid-status-msg">Loading videos from Shikshya Sathi Server...</div>
               </div>
-
             </div>
+
           </div>
         </div>
       </div>
 
-      <!-- TAB 5 / DIV 5: REFER & EARN (No Inner Header) -->
+      <!-- TAB 5 / DIV 5: REFER & EARN -->
       <div id="div5-refer" class="portal-div card hidden">
         <div class="card-body">
           <div class="offer-banner">
@@ -1722,6 +1780,77 @@
     </section>
   </main>
 
+  <!-- Video Filter / Search Popup Modal -->
+  <div class="popup-backdrop" id="videoFilterModal" onclick="if(event.target===this) closeVideoFilterModal()">
+    <div class="popup-box">
+      <div class="popup-head">
+        <span>🔍 Filter / Search Videos</span>
+        <button type="button" class="v-btn" onclick="closeVideoFilterModal()">✖</button>
+      </div>
+      <div class="popup-body">
+        <div class="form-group">
+          <label for="vidSearchInput">Search Unit / Chapter / Video Name</label>
+          <input type="text" id="vidSearchInput" class="form-control" placeholder="Type topic, unit, or video name..." />
+        </div>
+
+        <div class="form-group">
+          <label for="vidFilterSubject">Subject</label>
+          <select id="vidFilterSubject" class="form-control" onchange="populateVideoFilterSections()"></select>
+        </div>
+
+        <div class="form-group" id="vidSectionFilterGroup">
+          <label for="vidFilterSection">Section</label>
+          <select id="vidFilterSection" class="form-control"></select>
+        </div>
+
+        <div id="vidRecordedPopupFilters" class="hidden">
+          <div class="form-group">
+            <label for="recDatePicker">Filter by Specific Date</label>
+            <input type="date" id="recDatePicker" class="form-control" onchange="onPopupDatePicked()" />
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Quick Day Filter</label>
+            <div class="vid-day-pills" id="dayPills">
+              <button class="vid-day-pill active" type="button" data-day="all" onclick="selectPopupDayPill('all')">All Days</button>
+              <button class="vid-day-pill" type="button" data-day="0" onclick="selectPopupDayPill('0')">Today's</button>
+              <button class="vid-day-pill" type="button" data-day="1" onclick="selectPopupDayPill('1')">Yesterday's</button>
+              <button class="vid-day-pill" type="button" data-day="2" onclick="selectPopupDayPill('2')">2 Days Ago</button>
+              <button class="vid-day-pill" type="button" data-day="3" onclick="selectPopupDayPill('3')">3 Days Ago</button>
+              <button class="vid-day-pill" type="button" data-day="older" onclick="selectPopupDayPill('older')">Older</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="popup-foot">
+        <button type="button" class="btn btn-light btn-sm" onclick="resetVideoFilters()">Reset</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="applyVideoFilters()">Apply Filter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Share Modal -->
+  <div class="popup-backdrop" id="shareModal" onclick="if(event.target===this) closeShareModal()">
+    <div class="popup-box">
+      <div class="popup-head">
+        <span>📤 Share Class Video</span>
+        <button type="button" class="v-btn" onclick="closeShareModal()">✖</button>
+      </div>
+      <div class="popup-body">
+        <p id="shareModalVideoTitle" style="font-weight:800; color:var(--red-900); margin-bottom:10px;"></p>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Shareable Link</label>
+          <input type="text" id="shareLinkInput" class="form-control" readonly onclick="this.select()" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="copyShareModalLink()">📋 Copy Link</button>
+          <a id="shareWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn-yellow btn-sm" style="flex:1;">📲 Share on WhatsApp</a>
+          <button type="button" class="btn btn-outline btn-sm hidden" id="nativeShareBtn" onclick="triggerNativeShare()">📤 More</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Enhanced View-Only Preview Modal (For Notes) -->
   <div class="modal-backdrop" id="previewModal" oncontextmenu="return false;" onclick="if(event.target===this && !viewerState.locked) closePreview()">
     <div class="modal" id="previewModalBox">
@@ -1732,6 +1861,7 @@
           <span class="viewonly-badge">🔒 View Only</span>
         </div>
         <div class="modal-head-actions">
+          <button class="v-btn" type="button" onclick="copyCurrentNoteShareLink()" title="Copy Share Link for this Note">🔗 Copy Link</button>
           <button class="v-btn" type="button" id="drawerToggleBtn" onclick="toggleFileDrawer()" title="All Notes in Folder">📑 Files</button>
           <button class="v-btn" type="button" id="hideControlsBtn" onclick="toggleHideControls()" title="Hide All Controls (Shortcut: H)">🙈 Hide</button>
           <button class="v-btn v-btn-accent" type="button" id="fullscreenBtn" onclick="toggleViewerFullscreen()" title="Fullscreen (Shortcut: F)">⛶ Full</button>
@@ -1796,6 +1926,9 @@
     </div>
   </div>
 
+  <!-- Global Toast -->
+  <div class="global-toast" id="globalToast"></div>
+
   <script>
     // =========================================================================
     // APPS SCRIPT URLS & WHATSAPP NUMBER
@@ -1808,11 +1941,62 @@
     const ADMIN_WHATSAPP_WA = "9779768006667";
 
     // =========================================================================
-    // STATE & HELPERS
+    // GLOBAL STATE & HELPERS
     // =========================================================================
     let allStudents = [];
     let currentStudent = null;
     let customPhotoDataUrl = null;
+    let globalToastTimer = null;
+
+    // Deep-link params for shared notes / shared videos
+    const urlParams = new URLSearchParams(window.location.search);
+    let pendingSharedNote = urlParams.get("shareNote") === "1" ? {
+      c: urlParams.get("c") || "",
+      s: urlParams.get("s") || "",
+      u: urlParams.get("u") || "",
+      ch: urlParams.get("ch") || "",
+      file: urlParams.get("file") || ""
+    } : null;
+
+    let pendingSharedVideo = urlParams.get("shareVideo") === "1" ? {
+      vkey: urlParams.get("vkey") || "",
+      vname: urlParams.get("vname") || ""
+    } : null;
+
+    if (pendingSharedNote || pendingSharedVideo) {
+      const notice = document.getElementById("sharedLinkNotice");
+      notice.textContent = pendingSharedNote
+        ? "🔗 Shared Note link detected! Please login to view this note."
+        : "🔗 Shared Class Video link detected! Please login to watch this video.";
+      notice.classList.remove("hidden");
+    }
+
+    function showGlobalToast(msg) {
+      const el = document.getElementById("globalToast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(globalToastTimer);
+      globalToastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    async function copyTextToClipboard(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
 
     const notesState = {
       lockedClassFolder: "",
@@ -1830,15 +2014,29 @@
     const SUBJECT_ICONS = {
       "maths":     { icon: "📐", bg: "#fef9c3" },
       "math":      { icon: "📐", bg: "#fef9c3" },
+      "mathematics": { icon: "📐", bg: "#fef9c3" },
       "science":   { icon: "🔬", bg: "#fee2e2" },
       "english":   { icon: "📖", bg: "#fef08a" },
       "social":    { icon: "🌍", bg: "#ffedd5" },
+      "social studies": { icon: "🌍", bg: "#ffedd5" },
       "nepali":    { icon: "🇳🇵", bg: "#fecaca" },
       "computer":  { icon: "💻", bg: "#fef9c3" },
       "opt. math": { icon: "📊", bg: "#fee2e2" },
       "opt math":  { icon: "📊", bg: "#fee2e2" },
-      "account":   { icon: "🧾", bg: "#fef08a" }
+      "optional math": { icon: "📊", bg: "#fee2e2" },
+      "account":   { icon: "🧾", bg: "#fef08a" },
+      "accountancy": { icon: "🧾", bg: "#fef08a" },
+      "health":    { icon: "🩺", bg: "#fee2e2" }
     };
+
+    function getSubjectVisual(name) {
+      const key = String(name || "").trim().toLowerCase();
+      if (SUBJECT_ICONS[key]) return SUBJECT_ICONS[key];
+      for (const k of Object.keys(SUBJECT_ICONS)) {
+        if (key.includes(k)) return SUBJECT_ICONS[k];
+      }
+      return { icon: "📘", bg: "#fef9c3" };
+    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -1879,6 +2077,16 @@
       if (m) return m[0];
       const map = { vi: "6", vii: "7", viii: "8", ix: "9", x: "10", six: "6", seven: "7", eight: "8", nine: "9", ten: "10" };
       return map[String(classStr || "").trim().toLowerCase()] || "";
+    }
+
+    function classMatchesStudent(folderOrRowClass, studentClass) {
+      const a = String(folderOrRowClass || "").trim();
+      const b = String(studentClass || "").trim();
+      if (!a || !b) return false;
+      if (a.toLowerCase() === b.toLowerCase()) return true;
+      const numA = extractClassNumber(a);
+      const numB = extractClassNumber(b);
+      return Boolean(numA && numB && numA === numB);
     }
 
     function getInitials(name) {
@@ -1955,14 +2163,9 @@
       notesState.unitName = "";
       notesState.chapterName = "";
 
-      const yt = document.getElementById("ytPlayer");
-      yt.src = "";
-      yt.style.display = "none";
-      document.getElementById("vidPlaceholder").style.display = "flex";
-      document.getElementById("externalLinkBtn").style.display = "none";
-      document.getElementById("npTitle").textContent = "No video selected";
-      document.getElementById("npMeta").innerHTML = "";
-      currentlyPlayingVideoKey = "";
+      closeVideoPlayer();
+      selectedVideoSubject = "";
+      resetVideoFilterStateOnly();
 
       document.body.classList.remove("portal-active");
       document.getElementById("portalSection").classList.add("hidden");
@@ -1988,7 +2191,14 @@
       renderDiv3IdCard();
       initDiv4Videos();
       renderDiv5Refer();
-      activateTab("div1-profile");
+
+      if (pendingSharedNote) {
+        activateTab("div2-notes");
+      } else if (pendingSharedVideo) {
+        activateTab("div4-videos");
+      } else {
+        activateTab("div1-profile");
+      }
     }
 
     document.querySelectorAll(".nav-tab").forEach((tab) => {
@@ -2008,7 +2218,7 @@
     }
 
     // =========================================================================
-    // TAB 1: REDESIGNED ATTRACTIVE PROFILE (CLEAN GROUPED ROWS)
+    // TAB 1: PROFILE
     // =========================================================================
     function buildProfileRowsHtml(rows) {
       return rows.map(([label, val]) => {
@@ -2095,7 +2305,7 @@
     }
 
     // =========================================================================
-    // TAB 2: ALL NOTES FOR STUDENT'S CLASS
+    // TAB 2: NOTES (WITH PARTICULAR NOTE LINK COPY + DEEP LINK OPEN)
     // =========================================================================
     async function initDiv2Notes() {
       const sClass = String(currentStudent.studentClass || "").trim();
@@ -2113,6 +2323,7 @@
       if (!sClass) {
         renderNotesBreadcrumbs();
         area.innerHTML = `<div class="status-box">⚠️ तपाईंको कक्षा (Class) उल्लेख गरिएको छैन। कृपया फारम अपडेट गर्नुहोस्।</div>`;
+        pendingSharedNote = null;
         return;
       }
 
@@ -2124,26 +2335,34 @@
         if (!data.success) throw new Error(data.error || "Unable to fetch notes.");
 
         const classFolders = data.folders || [];
-        const targetNum = extractClassNumber(sClass);
-
-        const matchedClass = classFolders.find((f) => {
-          const fname = String(f.name || "").trim();
-          if (fname.toLowerCase() === sClass.toLowerCase()) return true;
-          if (targetNum && extractClassNumber(fname) === targetNum) return true;
-          return false;
-        });
+        const matchedClass = classFolders.find((f) => classMatchesStudent(f.name, sClass));
 
         if (!matchedClass) {
           renderNotesBreadcrumbs();
           area.innerHTML = `<div class="status-box">📭 तपाईंको कक्षा (${escapeHtml(sClass)}) का लागि नोट फोल्डर भेटिएन।</div>`;
+          pendingSharedNote = null;
           return;
         }
 
         notesState.lockedClassFolder = matchedClass.name;
         notesState.className = matchedClass.name;
+
+        // If opened from a shared note link, navigate straight into that folder
+        if (pendingSharedNote) {
+          if (pendingSharedNote.c && !classMatchesStudent(pendingSharedNote.c, sClass)) {
+            showGlobalToast("⚠️ यो नोट अर्को कक्षाको हो (तपाईंको कक्षाको मात्र खुल्छ)।");
+            pendingSharedNote = null;
+          } else {
+            notesState.subjectName = pendingSharedNote.s || "";
+            notesState.unitName = pendingSharedNote.u || "";
+            notesState.chapterName = pendingSharedNote.ch || "";
+          }
+        }
+
         await loadNotesCurrent();
       } catch (err) {
         area.innerHTML = `<div class="status-box">❌ Notes सर्भरसँग जडान हुन सकेन।</div>`;
+        pendingSharedNote = null;
       }
     }
 
@@ -2174,6 +2393,7 @@
 
         if (!data.success) {
           area.innerHTML = `<div class="status-box">❌ ${escapeHtml(data.error || "Something went wrong.")}</div>`;
+          pendingSharedNote = null;
           return;
         }
 
@@ -2182,9 +2402,51 @@
         notesState.files = data.files || [];
         document.getElementById("searchInput").value = "";
         renderNoteItems();
+
+        // Auto-open shared note file if pending
+        if (pendingSharedNote && pendingSharedNote.file) {
+          const targetName = pendingSharedNote.file.toLowerCase();
+          pendingSharedNote = null;
+          const idx = notesState.visibleFiles.findIndex((f) => String(f.name || "").toLowerCase() === targetName);
+          if (idx >= 0) {
+            const targetFile = notesState.visibleFiles[idx];
+            openPreview(targetFile.name, targetFile.previewUrl, idx);
+          } else {
+            showGlobalToast("⚠️ Shared note file not found in this folder.");
+          }
+        }
       } catch (err) {
         area.innerHTML = `<div class="status-box">❌ Unable to connect to the notes server. Please try again later.</div>`;
+        pendingSharedNote = null;
       }
+    }
+
+    function buildNoteShareUrl(fileName) {
+      const base = window.location.origin + window.location.pathname;
+      const p = new URLSearchParams();
+      p.set("shareNote", "1");
+      if (notesState.className) p.set("c", notesState.className);
+      if (notesState.subjectName) p.set("s", notesState.subjectName);
+      if (notesState.unitName) p.set("u", notesState.unitName);
+      if (notesState.chapterName) p.set("ch", notesState.chapterName);
+      if (fileName) p.set("file", fileName);
+      return `${base}?${p.toString()}`;
+    }
+
+    async function copyNoteShareLinkByIndex(idx) {
+      const file = notesState.visibleFiles[idx];
+      if (!file) return;
+      const link = buildNoteShareUrl(file.name);
+      const ok = await copyTextToClipboard(link);
+      showGlobalToast(ok ? `🔗 Note link copied: ${file.name}` : "Could not copy link.");
+    }
+
+    async function copyCurrentNoteShareLink() {
+      const file = notesState.visibleFiles[viewerState.fileIndex];
+      if (!file) return;
+      const link = buildNoteShareUrl(file.name);
+      const ok = await copyTextToClipboard(link);
+      showViewerToast(ok ? "🔗 Note link copied!" : "Could not copy link");
     }
 
     function renderNotesBreadcrumbs() {
@@ -2253,7 +2515,7 @@
         html += `<div class="notes-grid">` + notesState.visibleFolders.map((item, i) => {
           let icon = "📁", bg = "#fef9c3", subText = "Open folder";
           if (notesState.level === "subjects") {
-            const meta = SUBJECT_ICONS[item.name.trim().toLowerCase()] || { icon: "📘", bg: "#fef9c3" };
+            const meta = getSubjectVisual(item.name);
             icon = meta.icon;
             bg = meta.bg;
             subText = "Browse units";
@@ -2292,7 +2554,8 @@
                 </div>
               </div>
               <div class="file-actions">
-                <button class="btn btn-primary btn-sm" type="button" data-file-idx="${i}">👁️ View Note (Read Only)</button>
+                <button class="btn btn-primary btn-sm btn-view-note" type="button" data-file-idx="${i}">👁️ View</button>
+                <button class="btn btn-yellow btn-sm" type="button" data-copy-note-idx="${i}" title="Copy Note Share Link">🔗 Copy Link</button>
               </div>
             </div>
           `;
@@ -2318,6 +2581,12 @@
           if (file) openPreview(file.name, file.previewUrl, idx);
         });
       });
+
+      area.querySelectorAll("[data-copy-note-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          copyNoteShareLinkByIndex(Number(btn.dataset.copyNoteIdx));
+        });
+      });
     }
 
     function getFileIcon(mime, name) {
@@ -2339,7 +2608,7 @@
     }
 
     // =========================================================================
-    // ENHANCED VIEW-ONLY READER (FOR NOTES)
+    // VIEW-ONLY READER (FOR NOTES)
     // =========================================================================
     const viewerState = {
       isOpen: false,
@@ -2654,7 +2923,11 @@
 
     document.addEventListener("keydown", (e) => {
       if (!viewerState.isOpen) {
-        if (e.key === "Escape") closePreview();
+        if (e.key === "Escape") {
+          closePreview();
+          closeVideoFilterModal();
+          closeShareModal();
+        }
         return;
       }
 
@@ -2703,7 +2976,7 @@
     // =========================================================================
     function renderDiv3IdCard() {
       const s = currentStudent;
-      document.getElementById("idCardSchoolTop").textContent = s.schoolName || "Shiksha Sathi Portal";
+      document.getElementById("idCardSchoolTop").textContent = s.schoolName || "Shikshya Sathi Tuition Service • Pokhara";
       document.getElementById("idCardBadgeId").textContent = `ID: ${s.studentId || "N/A"}`;
       document.getElementById("idName").textContent = s.fullName || "-";
       document.getElementById("idClassSec").textContent = `${s.studentClass || "-"}${s.section ? " / " + s.section : ""}`;
@@ -2759,7 +3032,7 @@
       ctx.fillText("STUDENT IDENTITY CARD", 36, 58);
       ctx.fillStyle = "#ffffff";
       ctx.font = "20px Segoe UI, Arial";
-      ctx.fillText(s.schoolName || "Shiksha Sathi Portal", 36, 92);
+      ctx.fillText(s.schoolName || "Shikshya Sathi Tuition Service • Pokhara", 36, 92);
 
       ctx.fillStyle = "#facc15";
       ctx.fillRect(660, 36, 200, 44);
@@ -2819,7 +3092,7 @@
     });
 
     // =========================================================================
-    // TAB 4: CLASS VIDEOS (REGULAR MODE & RECORDED DAY-WISE MODE)
+    // TAB 4: CLASS VIDEOS (OWN CLASS ONLY, SUBJECT GUI, POPUP FILTER, SHARE)
     // =========================================================================
     function getLocalTodayYYYYMMDD() {
       const now = new Date();
@@ -2829,6 +3102,7 @@
       return `${y}-${m}-${d}`;
     }
 
+    // Silent default today's date (never displayed in UI)
     const DEFAULT_TODAY_DATE = getLocalTodayYYYYMMDD();
 
     function normalizeVideoDate(raw) {
@@ -2858,10 +3132,32 @@
       return str;
     }
 
-    let allVideos = [];
+    let studentClassVideos = [];
     let currentVideoMode = "regular";
-    let selectedDayFilter = "all";
+    let selectedVideoSubject = ""; // For Regular Mode Subject GUI drill-down
+    let currentlyPlayingVideo = null;
     let currentlyPlayingVideoKey = "";
+    let currentShareVideo = null;
+
+    // Filter state (managed via popup)
+    const videoFilterState = {
+      search: "",
+      subject: "",
+      section: "",
+      dayFilter: "all",
+      customDate: ""
+    };
+
+    let tempPopupDayFilter = "all";
+
+    function resetVideoFilterStateOnly() {
+      videoFilterState.search = "";
+      videoFilterState.subject = "";
+      videoFilterState.section = "";
+      videoFilterState.dayFilter = "all";
+      videoFilterState.customDate = "";
+      tempPopupDayFilter = "all";
+    }
 
     function parseVideoUrls(input) {
       if (!input) return { embedUrl: "", watchUrl: "" };
@@ -2911,28 +3207,64 @@
     }
 
     async function initDiv4Videos() {
+      selectedVideoSubject = "";
+      resetVideoFilterStateOnly();
+      closeVideoPlayer();
       await loadVideos();
     }
 
     async function loadVideos() {
       const container = document.getElementById("videoListContainer");
-      container.innerHTML = `<div class="vid-status-msg">Loading videos from Shikshya Sathi Server...</div>`;
+      const sClass = String(currentStudent?.studentClass || "").trim();
+
+      if (!sClass) {
+        studentClassVideos = [];
+        container.innerHTML = `<div class="vid-status-msg">⚠️ तपाईंको कक्षा (Class) उल्लेख गरिएको छैन। कृपया फारम अपडेट गर्नुहोस्।</div>`;
+        pendingSharedVideo = null;
+        return;
+      }
+
+      container.innerHTML = `<div class="vid-status-msg"><div class="spinner"></div><p>Loading ${escapeHtml(sClass)} videos...</p></div>`;
 
       try {
         const res = await fetch(VIDEO_SCRIPT_URL);
         const json = await res.json();
         if (json.status === "success") {
-          allVideos = (json.data || []).map((v) => ({
-            ...v,
-            cleanDate: normalizeVideoDate(v.date)
-          }));
-          initVideoFilters();
+          // Strictly filter to ONLY the logged-in student's class
+          studentClassVideos = (json.data || [])
+            .filter((v) => classMatchesStudent(v.className, sClass))
+            .map((v) => ({
+              ...v,
+              cleanDate: normalizeVideoDate(v.date)
+            }));
+
+          updateActiveFilterBadge();
           renderVideoContent();
+
+          // Auto-play shared video if opened from a share link
+          if (pendingSharedVideo) {
+            const targetKey = pendingSharedVideo.vkey;
+            const targetName = pendingSharedVideo.vname.toLowerCase();
+            pendingSharedVideo = null;
+            const matched = studentClassVideos.find((v) => {
+              const key = String(v.rowNumber || "");
+              if (targetKey && key === targetKey) return true;
+              if (targetName && String(v.videoName || "").toLowerCase() === targetName) return true;
+              return false;
+            });
+            if (matched) {
+              playVideo(matched);
+            } else {
+              showGlobalToast("⚠️ Shared video is not in your class or not found.");
+            }
+          }
         } else {
           container.innerHTML = `<div class="vid-status-msg">Error: ${escapeHtml(json.message)}</div>`;
+          pendingSharedVideo = null;
         }
       } catch (err) {
         container.innerHTML = `<div class="vid-status-msg">Could not load videos. Check Apps Script connection.</div>`;
+        pendingSharedVideo = null;
       }
     }
 
@@ -2940,92 +3272,122 @@
       return [...new Set(arr.map((item) => item[key]).filter(Boolean))];
     }
 
-    function fillVideoSelect(selectId, values, defaultLabel) {
-      const sel = document.getElementById(selectId);
-      const prev = sel.value;
-      sel.innerHTML = `<option value="">${defaultLabel}</option>`;
-      values.forEach((v) => {
-        const opt = document.createElement("option");
-        opt.value = v;
-        opt.textContent = v;
-        sel.appendChild(opt);
-      });
-      if (values.includes(prev)) sel.value = prev;
-    }
-
-    function findMatchingStudentClass(classes) {
-      if (!currentStudent || !currentStudent.studentClass) return "";
-      const sClass = String(currentStudent.studentClass).trim();
-      const sNum = extractClassNumber(sClass);
-      const exact = classes.find((c) => c.toLowerCase() === sClass.toLowerCase());
-      if (exact) return exact;
-      if (sNum) {
-        const numMatch = classes.find((c) => extractClassNumber(c) === sNum);
-        if (numMatch) return numMatch;
-      }
-      return "";
-    }
-
-    function initVideoFilters() {
-      const classes = uniqueVideoValues(allVideos, "className");
-      fillVideoSelect("regClass", classes, "All Classes");
-      fillVideoSelect("recClass", classes, "All Classes");
-      fillVideoSelect("recSubject", uniqueVideoValues(allVideos, "subject"), "All Subjects");
-
-      const matchedCls = findMatchingStudentClass(classes);
-      if (matchedCls) {
-        if (!document.getElementById("regClass").value) document.getElementById("regClass").value = matchedCls;
-        if (!document.getElementById("recClass").value) document.getElementById("recClass").value = matchedCls;
-      }
-
-      populateVideoSubjectFilter();
-    }
-
-    function populateVideoSubjectFilter() {
-      const cls = document.getElementById("regClass").value;
-      const filtered = cls ? allVideos.filter((v) => v.className === cls) : allVideos;
-      fillVideoSelect("regSubject", uniqueVideoValues(filtered, "subject"), "All Subjects");
-      populateVideoSectionFilter();
-    }
-
-    function populateVideoSectionFilter() {
-      const cls = document.getElementById("regClass").value;
-      const subj = document.getElementById("regSubject").value;
-      let filtered = allVideos;
-      if (cls) filtered = filtered.filter((v) => v.className === cls);
-      if (subj) filtered = filtered.filter((v) => v.subject === subj);
-      fillVideoSelect("regSection", uniqueVideoValues(filtered, "section"), "All Sections");
-    }
-
     function switchVideoMode(mode) {
       currentVideoMode = mode;
       document.getElementById("btnRegularMode").classList.toggle("active", mode === "regular");
       document.getElementById("btnRecordedMode").classList.toggle("active", mode === "recorded");
-      document.getElementById("regularFilters").style.display = mode === "regular" ? "grid" : "none";
-      document.getElementById("recordedFilters").style.display = mode === "recorded" ? "block" : "none";
+      updateActiveFilterBadge();
       renderVideoContent();
     }
 
-    function setVideoDayFilter(val) {
-      selectedDayFilter = val;
+    function backToVideoSubjects() {
+      selectedVideoSubject = "";
+      videoFilterState.subject = "";
+      updateActiveFilterBadge();
+      renderVideoContent();
+    }
+
+    // Filter / Search Popup Controls
+    function openVideoFilterModal() {
+      const subjSel = document.getElementById("vidFilterSubject");
+      const subjects = uniqueVideoValues(studentClassVideos, "subject");
+      subjSel.innerHTML = `<option value="">All Subjects</option>`;
+      subjects.forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        subjSel.appendChild(opt);
+      });
+
+      document.getElementById("vidSearchInput").value = videoFilterState.search;
+      subjSel.value = videoFilterState.subject || selectedVideoSubject || "";
+      populateVideoFilterSections();
+      document.getElementById("vidFilterSection").value = videoFilterState.section;
+
+      document.getElementById("vidSectionFilterGroup").style.display = currentVideoMode === "regular" ? "block" : "none";
+      document.getElementById("vidRecordedPopupFilters").classList.toggle("hidden", currentVideoMode !== "recorded");
+
+      document.getElementById("recDatePicker").value = videoFilterState.customDate;
+      tempPopupDayFilter = videoFilterState.dayFilter;
+      refreshPopupDayPills();
+
+      document.getElementById("videoFilterModal").classList.add("open");
+    }
+
+    function closeVideoFilterModal() {
+      document.getElementById("videoFilterModal").classList.remove("open");
+    }
+
+    function populateVideoFilterSections() {
+      const subj = document.getElementById("vidFilterSubject").value;
+      const filtered = subj ? studentClassVideos.filter((v) => v.subject === subj) : studentClassVideos;
+      const sections = uniqueVideoValues(filtered, "section");
+      const secSel = document.getElementById("vidFilterSection");
+      const prev = secSel.value;
+      secSel.innerHTML = `<option value="">All Sections</option>`;
+      sections.forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        secSel.appendChild(opt);
+      });
+      if (sections.includes(prev)) secSel.value = prev;
+    }
+
+    function selectPopupDayPill(val) {
+      tempPopupDayFilter = val;
       document.getElementById("recDatePicker").value = "";
-      updateVideoDayPills();
-      renderVideoContent();
+      refreshPopupDayPills();
     }
 
-    function onCustomVideoDateChange() {
+    function onPopupDatePicked() {
       const val = document.getElementById("recDatePicker").value;
-      selectedDayFilter = val ? "custom" : "all";
-      updateVideoDayPills();
-      renderVideoContent();
+      tempPopupDayFilter = val ? "custom" : "all";
+      refreshPopupDayPills();
     }
 
-    function updateVideoDayPills() {
+    function refreshPopupDayPills() {
       document.querySelectorAll("#dayPills .vid-day-pill").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.day === selectedDayFilter);
+        btn.classList.toggle("active", btn.dataset.day === tempPopupDayFilter);
       });
     }
 
+    function applyVideoFilters() {
+      videoFilterState.search = document.getElementById("vidSearchInput").value.trim();
+      videoFilterState.subject = document.getElementById("vidFilterSubject").value;
+      videoFilterState.section = document.getElementById("vidFilterSection").value;
+      videoFilterState.customDate = document.getElementById("recDatePicker").value;
+      videoFilterState.dayFilter = videoFilterState.customDate ? "custom" : tempPopupDayFilter;
+
+      if (currentVideoMode === "regular" && videoFilterState.subject) {
+        selectedVideoSubject = videoFilterState.subject;
+      }
+
+      closeVideoFilterModal();
+      updateActiveFilterBadge();
+      renderVideoContent();
+    }
+
+    function resetVideoFilters() {
+      resetVideoFilterStateOnly();
+      selectedVideoSubject = "";
+      closeVideoFilterModal();
+      updateActiveFilterBadge();
+      renderVideoContent();
+    }
+
+    function updateActiveFilterBadge() {
+      let count = 0;
+      if (videoFilterState.search) count++;
+      if (videoFilterState.subject) count++;
+      if (currentVideoMode === "regular" && videoFilterState.section) count++;
+      if (currentVideoMode === "recorded" && videoFilterState.dayFilter !== "all") count++;
+
+      const badge = document.getElementById("activeFilterBadge");
+      badge.textContent = count > 0 ? `${count} Active` : "All";
+    }
+
+    // Player Size (Only 50% and Full) & Show/Close
     function setVideoPlayerSize(size) {
       const ws = document.getElementById("vidWorkspace");
       ws.classList.remove("half-view", "full-view");
@@ -3034,31 +3396,31 @@
       document.getElementById("btnFull").classList.toggle("active", size === "full");
     }
 
-    function openVideoFullscreen() {
-      const box = document.getElementById("videoBox");
-      if (box.requestFullscreen) box.requestFullscreen();
-      else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
+    function closeVideoPlayer() {
+      document.getElementById("vidPlayerPanel").classList.add("hidden");
+      document.getElementById("vidWorkspace").classList.remove("has-player");
+      document.getElementById("ytPlayer").src = "";
+      currentlyPlayingVideo = null;
+      currentlyPlayingVideoKey = "";
+      renderVideoContent();
     }
 
     function playVideo(video) {
-      const { embedUrl, watchUrl } = parseVideoUrls(video.videoLink);
-      const iframe = document.getElementById("ytPlayer");
-      const placeholder = document.getElementById("vidPlaceholder");
-      const extBtn = document.getElementById("externalLinkBtn");
-
+      const { embedUrl } = parseVideoUrls(video.videoLink);
       if (!embedUrl) {
         alert("Invalid video link!");
         return;
       }
 
+      currentlyPlayingVideo = video;
       currentlyPlayingVideoKey = video.rowNumber || (video.videoLink + video.videoName);
-      placeholder.style.display = "none";
-      iframe.style.display = "block";
+
+      document.getElementById("vidPlayerPanel").classList.remove("hidden");
+      document.getElementById("vidWorkspace").classList.add("has-player");
+
+      const iframe = document.getElementById("ytPlayer");
       iframe.src = "";
       setTimeout(() => { iframe.src = embedUrl; }, 30);
-
-      extBtn.href = watchUrl;
-      extBtn.style.display = "inline-block";
 
       document.getElementById("npTitle").textContent = video.videoName || "Untitled Video";
       document.getElementById("npMeta").innerHTML = `
@@ -3071,34 +3433,125 @@
       `;
 
       renderVideoContent();
+      document.getElementById("vidPlayerPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    // Video Share Modal
+    function buildVideoShareUrl(video) {
+      const base = window.location.origin + window.location.pathname;
+      const p = new URLSearchParams();
+      p.set("shareVideo", "1");
+      if (video.rowNumber) p.set("vkey", String(video.rowNumber));
+      if (video.videoName) p.set("vname", video.videoName);
+      return `${base}?${p.toString()}`;
+    }
+
+    function openVideoShareModal(video) {
+      if (!video) return;
+      currentShareVideo = video;
+      const link = buildVideoShareUrl(video);
+      document.getElementById("shareModalVideoTitle").textContent =
+        `🎬 ${video.videoName || "Class Video"} (${video.className || ""} • ${video.subject || ""})`;
+      document.getElementById("shareLinkInput").value = link;
+
+      const waText = `🎬 *Shikshya Sathi Class Video*\n📚 ${video.videoName || "Class Video"} (${video.subject || ""})\n👉 Watch here: ${link}`;
+      document.getElementById("shareWhatsappBtn").href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+      document.getElementById("nativeShareBtn").classList.toggle("hidden", !navigator.share);
+      document.getElementById("shareModal").classList.add("open");
+    }
+
+    function closeShareModal() {
+      document.getElementById("shareModal").classList.remove("open");
+    }
+
+    async function copyShareModalLink() {
+      const link = document.getElementById("shareLinkInput").value;
+      const ok = await copyTextToClipboard(link);
+      showGlobalToast(ok ? "🔗 Video share link copied!" : "Could not copy link.");
+    }
+
+    async function triggerNativeShare() {
+      if (!navigator.share || !currentShareVideo) return;
+      try {
+        await navigator.share({
+          title: currentShareVideo.videoName || "Shikshya Sathi Class Video",
+          text: `Watch ${currentShareVideo.videoName || "this class video"} on Shikshya Sathi:`,
+          url: buildVideoShareUrl(currentShareVideo)
+        });
+      } catch (_) {}
+    }
+
+    function shareCurrentPlayingVideo() {
+      if (currentlyPlayingVideo) openVideoShareModal(currentlyPlayingVideo);
     }
 
     function renderVideoContent() {
       const container = document.getElementById("videoListContainer");
+      const backBtn = document.getElementById("vidBackSubjectsBtn");
       container.innerHTML = "";
 
-      if (allVideos.length === 0) {
-        container.innerHTML = `<div class="vid-status-msg">No videos uploaded yet.</div>`;
+      if (studentClassVideos.length === 0) {
+        backBtn.classList.add("hidden");
+        container.innerHTML = `<div class="vid-status-msg">📭 तपाईंको कक्षा (${escapeHtml(currentStudent?.studentClass || "")}) का लागि भिडियो उपलब्ध छैन।</div>`;
         return;
       }
 
       if (currentVideoMode === "regular") {
-        renderRegularTextbookVideos(container);
+        renderRegularTextbookVideos(container, backBtn);
       } else {
+        backBtn.classList.add("hidden");
         renderRecordedDayVideos(container);
       }
     }
 
-    function renderRegularTextbookVideos(container) {
-      const cls = document.getElementById("regClass").value;
-      const subj = document.getElementById("regSubject").value;
-      const sec = document.getElementById("regSection").value;
-      const search = document.getElementById("regSearch").value.toLowerCase().trim();
+    // REGULAR MODE: Subject GUI first, then Units -> Chapters -> Videos
+    function renderRegularTextbookVideos(container, backBtn) {
+      const search = videoFilterState.search.toLowerCase();
+      const filterSubj = videoFilterState.subject;
+      const filterSec = videoFilterState.section;
+      const activeSubj = selectedVideoSubject || filterSubj;
 
-      const filtered = allVideos.filter((v) => {
-        if (cls && v.className !== cls) return false;
-        if (subj && v.subject !== subj) return false;
-        if (sec && v.section !== sec) return false;
+      // Show Subject GUI Cards if no subject drilled into AND no active search/section filter
+      if (!activeSubj && !search && !filterSec) {
+        backBtn.classList.add("hidden");
+
+        const subjMap = {};
+        studentClassVideos.forEach((v) => {
+          const sName = v.subject || "General";
+          if (!subjMap[sName]) subjMap[sName] = { videos: 0, units: new Set() };
+          subjMap[sName].videos++;
+          if (v.unit) subjMap[sName].units.add(v.unit);
+        });
+
+        const grid = document.createElement("div");
+        grid.className = "notes-grid";
+
+        Object.keys(subjMap).forEach((sName) => {
+          const meta = getSubjectVisual(sName);
+          const info = subjMap[sName];
+          const card = document.createElement("div");
+          card.className = "note-folder-card";
+          card.onclick = () => {
+            selectedVideoSubject = sName;
+            renderVideoContent();
+          };
+          card.innerHTML = `
+            <div class="icon-badge" style="background:${meta.bg}">${meta.icon}</div>
+            <div class="folder-title">${escapeHtml(sName)}</div>
+            <div class="folder-sub">${info.units.size > 0 ? `${info.units.size} Units • ` : ""}${info.videos} Videos</div>
+          `;
+          grid.appendChild(card);
+        });
+
+        container.appendChild(grid);
+        return;
+      }
+
+      backBtn.classList.toggle("hidden", !selectedVideoSubject);
+
+      const filtered = studentClassVideos.filter((v) => {
+        if (activeSubj && v.subject !== activeSubj) return false;
+        if (filterSec && v.section !== filterSec) return false;
         if (search) {
           const text = `${v.unit} ${v.chapter} ${v.videoName} ${v.subject}`.toLowerCase();
           if (!text.includes(search)) return false;
@@ -3113,7 +3566,7 @@
 
       const unitsMap = {};
       filtered.forEach((v) => {
-        const unitKey = `${v.className || "General"} • ${v.subject || "Subject"}${v.unit ? ` — ${v.unit}` : ""}`;
+        const unitKey = `${v.subject || "Subject"}${v.unit ? ` — ${v.unit}` : ""}`;
         const chapKey = v.chapter || "";
         if (!unitsMap[unitKey]) unitsMap[unitKey] = {};
         if (!unitsMap[unitKey][chapKey]) unitsMap[unitKey][chapKey] = [];
@@ -3147,22 +3600,27 @@
       });
     }
 
+    // RECORDED MODE: Day-Wise Online Class List
     function renderRecordedDayVideos(container) {
-      const cls = document.getElementById("recClass").value;
-      const subj = document.getElementById("recSubject").value;
-      const customDate = document.getElementById("recDatePicker").value;
+      const subj = videoFilterState.subject;
+      const search = videoFilterState.search.toLowerCase();
+      const customDate = videoFilterState.customDate;
+      const dayFilter = videoFilterState.dayFilter;
 
-      let filtered = allVideos.filter((v) => {
-        if (cls && v.className !== cls) return false;
+      let filtered = studentClassVideos.filter((v) => {
         if (subj && v.subject !== subj) return false;
+        if (search) {
+          const text = `${v.unit} ${v.chapter} ${v.videoName} ${v.subject}`.toLowerCase();
+          if (!text.includes(search)) return false;
+        }
 
         const daysAgo = getVideoDaysAgo(v.cleanDate);
 
-        if (selectedDayFilter === "custom" && customDate) {
+        if (dayFilter === "custom" && customDate) {
           return v.cleanDate === customDate;
-        } else if (["0", "1", "2", "3"].includes(selectedDayFilter)) {
-          return daysAgo === Number(selectedDayFilter);
-        } else if (selectedDayFilter === "older") {
+        } else if (["0", "1", "2", "3"].includes(dayFilter)) {
+          return daysAgo === Number(dayFilter);
+        } else if (dayFilter === "older") {
           return daysAgo > 3;
         }
         return true;
@@ -3205,26 +3663,52 @@
       const key = v.rowNumber || (v.videoLink + v.videoName);
       const isPlaying = currentlyPlayingVideoKey === key;
       item.className = "vid-item" + (isPlaying ? " playing" : "");
-      item.onclick = () => playVideo(v);
 
-      item.innerHTML = `
-        <div>
-          <div class="vid-item-title">${escapeHtml(v.videoName || "Class Video")}</div>
-          <div class="vid-item-sub">
-            Class: <b>${escapeHtml(v.className)}</b> | Subject: <b>${escapeHtml(v.subject)}</b>
-            ${v.section ? `| Sec: ${escapeHtml(v.section)}` : ""}
-            ${v.unit ? `| ${escapeHtml(v.unit)}` : ""}
-            ${v.chapter ? `| ${escapeHtml(v.chapter)}` : ""}
-            ${v.cleanDate ? `| ${escapeHtml(v.cleanDate)}` : ""}
-          </div>
+      const info = document.createElement("div");
+      info.className = "vid-item-info";
+      info.onclick = () => playVideo(v);
+      info.innerHTML = `
+        <div class="vid-item-title">${escapeHtml(v.videoName || "Class Video")}</div>
+        <div class="vid-item-sub">
+          Subject: <b>${escapeHtml(v.subject)}</b>
+          ${v.section ? `| Sec: ${escapeHtml(v.section)}` : ""}
+          ${v.unit ? `| ${escapeHtml(v.unit)}` : ""}
+          ${v.chapter ? `| ${escapeHtml(v.chapter)}` : ""}
+          ${v.cleanDate ? `| ${escapeHtml(v.cleanDate)}` : ""}
         </div>
-        <button type="button" class="vid-play-btn">${isPlaying ? "Playing" : "Watch"}</button>
       `;
+
+      const actions = document.createElement("div");
+      actions.className = "vid-item-actions";
+
+      const shareBtn = document.createElement("button");
+      shareBtn.type = "button";
+      shareBtn.className = "vid-share-btn";
+      shareBtn.textContent = "📤 Share";
+      shareBtn.onclick = (e) => {
+        e.stopPropagation();
+        openVideoShareModal(v);
+      };
+
+      const playBtn = document.createElement("button");
+      playBtn.type = "button";
+      playBtn.className = "vid-play-btn";
+      playBtn.textContent = isPlaying ? "Playing" : "▶ Watch";
+      playBtn.onclick = (e) => {
+        e.stopPropagation();
+        playVideo(v);
+      };
+
+      actions.appendChild(shareBtn);
+      actions.appendChild(playBtn);
+
+      item.appendChild(info);
+      item.appendChild(actions);
       return item;
     }
 
     // =========================================================================
-    // TAB 5: REFER & EARN (FORMATTED WHATSAPP REQUEST -> 9768006667)
+    // TAB 5: REFER & EARN
     // =========================================================================
     function renderDiv5Refer() {
       document.getElementById("refYourName").value = currentStudent.fullName || "";
@@ -3322,7 +3806,7 @@
       successBox.classList.remove("hidden");
 
       document.getElementById("copyRefBtn").addEventListener("click", () => {
-        navigator.clipboard?.writeText(formattedMsg);
+        copyTextToClipboard(formattedMsg);
         document.getElementById("copyRefBtn").textContent = "✅ Copied!";
       });
 

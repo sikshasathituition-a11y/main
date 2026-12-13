@@ -1,4 +1,4 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -143,7 +143,7 @@
 
     .container {
       max-width: 1180px;
-      margin: 24px auto;
+      margin: 20px auto;
       padding: 0 16px 48px;
     }
 
@@ -169,7 +169,7 @@
 
     .card-header h2 { font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .card-header p { font-size: 0.86rem; color: var(--yellow-100); margin-top: 4px; }
-    .card-body { padding: 22px; }
+    .card-body { padding: 20px; }
 
     .form-group { margin-bottom: 15px; }
     .form-group label {
@@ -206,28 +206,33 @@
     .alert-warning { background: var(--yellow-100); color: #854d0e; border: 1px solid var(--yellow-500); }
     .alert-success { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
 
-    /* 5-Tab Navigation */
+    /* 5-Tab Navigation (Compact & Clean) */
     .portal-nav {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
     .nav-tab {
       background: var(--white);
       border: 2px solid var(--border-warm);
-      border-radius: 12px;
-      padding: 12px 8px;
+      border-radius: 11px;
+      padding: 9px 6px;
       cursor: pointer;
       text-align: center;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       color: var(--red-900);
       box-shadow: var(--shadow-sm);
       transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
     }
-    .nav-tab span.tab-icon { display: block; font-size: 1.4rem; margin-bottom: 4px; }
+    .nav-tab span.tab-icon { display: block; font-size: 1.2rem; line-height: 1.1; }
     .nav-tab:hover { border-color: var(--red-500); background: var(--yellow-50); }
     .nav-tab.active {
       background: linear-gradient(135deg, var(--red-700), var(--red-600));
@@ -247,49 +252,146 @@
     .badge-yellow { background: var(--yellow-200); color: var(--red-900); border: 1px solid var(--yellow-500); }
     .badge-green { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
 
-    /* Div 1: Profile */
-    .profile-banner {
-      background: linear-gradient(135deg, var(--yellow-100), var(--red-50));
+    /* =====================================================================
+       DIV 1: REDESIGNED ATTRACTIVE PROFILE (RED & YELLOW, NO BOX-BOX SPAM)
+       ===================================================================== */
+    .profile-hero {
+      background: linear-gradient(135deg, var(--red-800) 0%, var(--red-600) 100%);
       border: 2px solid var(--yellow-400);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(153, 27, 27, 0.18);
+    }
+
+    .profile-hero-left {
       display: flex;
       align-items: center;
       gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
+      min-width: 0;
+      flex: 1;
     }
 
     .profile-avatar {
-      width: 64px;
-      height: 64px;
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--red-700), var(--red-500));
-      color: var(--yellow-300);
-      font-size: 1.5rem;
+      background: linear-gradient(135deg, var(--yellow-300), var(--yellow-500));
+      color: var(--red-900);
+      font-size: 1.55rem;
       font-weight: 900;
       display: grid;
       place-items: center;
-      border: 3px solid var(--yellow-400);
+      border: 3px solid var(--white);
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .profile-hero-text h3 {
+      color: var(--yellow-300);
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .profile-hero-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 7px;
+    }
+
+    .hero-chip {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: var(--yellow-100);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .hero-chip.gold {
+      background: var(--yellow-400);
+      color: var(--red-900);
+      border-color: var(--yellow-300);
+    }
+
+    .mobile-logout-btn {
+      display: none;
+    }
+
+    .profile-sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .profile-panel {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(153, 27, 27, 0.05);
+    }
+
+    .profile-panel-title {
+      background: linear-gradient(90deg, var(--yellow-200), var(--yellow-100));
+      color: var(--red-900);
+      padding: 10px 15px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      border-bottom: 2px solid var(--yellow-400);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .profile-rows {
+      padding: 4px 15px;
+    }
+
+    .profile-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed #fde68a;
+      font-size: 0.9rem;
+    }
+    .profile-row:last-child { border-bottom: none; }
+
+    .p-label {
+      color: var(--red-800);
+      font-weight: 700;
+      font-size: 0.84rem;
+      white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+    .p-value {
+      color: var(--text-dark);
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word;
     }
 
-    .info-item {
-      background: var(--bg-cream);
-      border: 1px solid var(--border-warm);
-      border-left: 4px solid var(--red-600);
-      border-radius: 10px;
-      padding: 11px 14px;
+    .missing-val { color: var(--red-600); font-style: italic; font-size: 0.82rem; font-weight: 600; }
+
+    .profile-remarks-panel {
+      margin-top: 16px;
+      background: linear-gradient(135deg, var(--yellow-50), var(--red-50));
+      border: 1.5px solid var(--yellow-400);
+      border-radius: 14px;
+      overflow: hidden;
     }
-    .info-item .label { font-size: 0.76rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
-    .info-item .value { font-size: 0.96rem; font-weight: 700; color: var(--text-dark); margin-top: 3px; word-break: break-word; }
-    .missing-val { color: var(--red-600); font-style: italic; font-size: 0.86rem; }
 
     /* Div 2: Shiksha Sathi Notes Library */
     .toolbar {
@@ -302,10 +404,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 0.92rem; }
+    .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 0.9rem; }
     .crumb {
       color: var(--red-700);
       cursor: pointer;
@@ -805,14 +907,6 @@
     }
     .viewer-toast.show { opacity: 1; }
 
-    @media (max-width: 640px) {
-      .modal { height: 95vh; height: 95dvh; border-radius: 12px; }
-      .modal-head { padding: 7px 9px; }
-      .modal-head h3 { font-size: 0.85rem; }
-      .v-btn { padding: 6px 8px; font-size: 0.76rem; }
-      .viewonly-badge { display: none; }
-    }
-
     /* Div 3: Student ID Card */
     .id-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; }
     .id-card-preview {
@@ -881,30 +975,30 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .vid-mode-switcher {
       display: inline-flex;
       background: var(--red-800);
-      padding: 5px;
-      border-radius: 12px;
+      padding: 4px;
+      border-radius: 11px;
       border: 2px solid var(--yellow-400);
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
     .vid-mode-btn {
-      padding: 9px 16px;
+      padding: 8px 14px;
       border: none;
-      border-radius: 8px;
+      border-radius: 7px;
       font-weight: 700;
       cursor: pointer;
       background: transparent;
       color: var(--yellow-100);
       transition: all 0.2s;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
     .vid-mode-btn.active {
       background: var(--yellow-400);
@@ -915,7 +1009,7 @@
     .vid-workspace {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 16px;
       align-items: flex-start;
     }
 
@@ -932,11 +1026,11 @@
       background: var(--bg-cream);
       border: 2px solid var(--yellow-500);
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px;
     }
 
-    .vid-workspace.half-view .vid-player-panel { width: calc(50% - 9px); }
-    .vid-workspace.half-view .vid-content-panel { width: calc(50% - 9px); }
+    .vid-workspace.half-view .vid-player-panel { width: calc(50% - 8px); }
+    .vid-workspace.half-view .vid-content-panel { width: calc(50% - 8px); }
     .vid-workspace.full-view .vid-player-panel { width: 100%; }
     .vid-workspace.full-view .vid-content-panel { width: 100%; }
 
@@ -948,7 +1042,7 @@
     .vid-player-header {
       background: linear-gradient(135deg, var(--red-800), var(--red-600));
       color: var(--white);
-      padding: 10px 14px;
+      padding: 9px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -961,10 +1055,10 @@
       background: var(--yellow-400);
       color: var(--red-900);
       border: none;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 6px;
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       cursor: pointer;
       text-decoration: none;
     }
@@ -995,12 +1089,12 @@
     }
 
     .vid-now-playing {
-      padding: 12px 15px;
+      padding: 12px 14px;
       background: var(--yellow-100);
       border-top: 2px solid var(--yellow-400);
     }
-    .vid-now-playing h3 { color: var(--red-900); font-size: 1rem; margin-bottom: 6px; }
-    .vid-meta-badges { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.78rem; }
+    .vid-now-playing h3 { color: var(--red-900); font-size: 0.96rem; margin-bottom: 6px; }
+    .vid-meta-badges { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.76rem; }
     .vid-badge {
       background: var(--red-600);
       color: var(--white);
@@ -1012,17 +1106,17 @@
 
     .vid-filter-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 9px;
       background: var(--red-100);
-      padding: 12px;
+      padding: 10px;
       border-radius: 10px;
       border: 1px solid var(--red-500);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .vid-filter-group label {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--red-900);
       margin-bottom: 4px;
@@ -1034,19 +1128,19 @@
       border: 1.5px solid var(--red-600);
       border-radius: 6px;
       background: var(--white);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
-    .vid-day-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .vid-day-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .vid-day-pill {
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 20px;
       border: 1.5px solid var(--red-600);
       background: var(--white);
       color: var(--red-900);
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
     .vid-day-pill.active { background: var(--red-600); color: var(--yellow-300); }
 
@@ -1060,17 +1154,17 @@
     .vid-group-title {
       background: linear-gradient(90deg, var(--yellow-400), var(--yellow-300));
       color: var(--red-900);
-      padding: 9px 13px;
+      padding: 8px 12px;
       font-weight: 800;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       border-bottom: 2px solid var(--red-600);
     }
     .vid-chapter-subheader {
       background: var(--red-50);
       color: var(--red-900);
-      padding: 6px 13px;
+      padding: 6px 12px;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       border-bottom: 1px solid #fecaca;
     }
 
@@ -1078,7 +1172,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 13px;
+      padding: 10px 12px;
       border-bottom: 1px solid #f3f4f6;
       cursor: pointer;
       transition: background 0.18s;
@@ -1086,20 +1180,20 @@
     }
     .vid-item:hover { background: var(--yellow-50); }
     .vid-item.playing { background: var(--red-100); border-left: 5px solid var(--red-600); }
-    .vid-item-title { font-weight: 700; color: #111827; font-size: 0.9rem; }
-    .vid-item-sub { font-size: 0.77rem; color: #4b5563; margin-top: 2px; }
+    .vid-item-title { font-weight: 700; color: #111827; font-size: 0.88rem; }
+    .vid-item-sub { font-size: 0.75rem; color: #4b5563; margin-top: 2px; }
     .vid-play-btn {
       background: var(--red-600);
       color: var(--yellow-300);
       border: none;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 6px;
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       white-space: nowrap;
       cursor: pointer;
     }
-    .vid-status-msg { text-align: center; padding: 26px; color: var(--red-800); font-weight: 600; font-size: 0.92rem; }
+    .vid-status-msg { text-align: center; padding: 26px; color: var(--red-800); font-weight: 600; font-size: 0.9rem; }
 
     /* Div 5: Refer & Earn */
     .offer-banner {
@@ -1107,11 +1201,11 @@
       color: var(--white);
       border: 3px solid var(--yellow-400);
       border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 20px;
+      padding: 16px;
+      margin-bottom: 18px;
     }
-    .offer-banner h3 { color: var(--yellow-300); font-size: 1.1rem; margin-bottom: 6px; }
-    .reward-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
+    .offer-banner h3 { color: var(--yellow-300); font-size: 1.05rem; margin-bottom: 6px; }
+    .reward-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 8px; }
     .reward-option { position: relative; }
     .reward-option input { position: absolute; opacity: 0; pointer-events: none; }
     .reward-label {
@@ -1120,23 +1214,23 @@
       align-items: center;
       text-align: center;
       gap: 5px;
-      padding: 12px 10px;
+      padding: 11px 8px;
       border-radius: 12px;
       border: 2px solid var(--border-warm);
       background: var(--bg-cream);
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--red-900);
       transition: all 0.15s ease;
     }
-    .reward-label .emoji { font-size: 1.45rem; }
+    .reward-label .emoji { font-size: 1.35rem; }
     .reward-option input:checked + .reward-label {
       background: linear-gradient(135deg, var(--yellow-300), var(--yellow-400));
       border-color: var(--red-700);
       transform: translateY(-2px);
     }
-    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .format-preview {
       background: #ffffff;
       border: 1.5px dashed var(--red-600);
@@ -1144,7 +1238,7 @@
       padding: 12px;
       margin-top: 10px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       white-space: pre-wrap;
       color: var(--text-dark);
     }
@@ -1153,22 +1247,99 @@
       border: 1px solid var(--yellow-500);
       border-left: 4px solid var(--red-600);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       margin-top: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
+    /* =====================================================================
+       MOBILE VIEW OPTIMIZATION (Hide Header, Compact Top 5-Tab Bar)
+       ===================================================================== */
     @media (max-width: 760px) {
-      .portal-nav { grid-template-columns: repeat(2, 1fr); }
-      .portal-nav .nav-tab:last-child { grid-column: 1 / -1; }
+      /* Hide main top header on mobile once logged into the portal */
+      body.portal-active .topbar {
+        display: none !important;
+      }
+
+      body.portal-active .container {
+        margin: 0 auto;
+        padding: 0 8px 28px;
+      }
+
+      /* Compact single-row 5 options pinned at the very top */
+      .portal-nav {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        background: linear-gradient(135deg, var(--red-800), var(--red-600));
+        margin: 0 -8px 12px -8px;
+        padding: 6px 6px;
+        border-bottom: 3px solid var(--yellow-400);
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px;
+        box-shadow: 0 4px 12px rgba(127, 29, 29, 0.25);
+      }
+
+      .nav-tab {
+        padding: 6px 2px;
+        border-radius: 8px;
+        border-width: 1.5px;
+        font-size: 0.65rem;
+        line-height: 1.15;
+        background: rgba(255, 255, 255, 0.94);
+        gap: 2px;
+      }
+
+      .nav-tab span.tab-icon {
+        font-size: 1rem;
+        margin-bottom: 1px;
+      }
+
+      .nav-tab.active {
+        background: var(--yellow-400);
+        color: var(--red-900);
+        border-color: var(--white);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      }
+
+      .card-body { padding: 12px; }
+
+      .mobile-logout-btn {
+        display: inline-flex;
+      }
+
+      .profile-hero { padding: 14px; gap: 10px; }
+      .profile-avatar { width: 54px; height: 54px; font-size: 1.25rem; }
+      .profile-hero-text h3 { font-size: 1.06rem; }
+      .profile-sections { grid-template-columns: 1fr; gap: 12px; }
+      .profile-row { font-size: 0.84rem; padding: 8px 0; }
+
+      .toolbar { padding: 10px; }
+      .controls { width: 100%; }
+      .search-box { flex: 1; width: 100%; min-width: 120px; }
+      .notes-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .note-folder-card { padding: 14px 10px; }
+      .icon-badge { width: 48px; height: 48px; font-size: 24px; }
+
       .id-body { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+
+      .vid-mode-switcher { width: 100%; }
+      .vid-mode-btn { flex: 1; text-align: center; padding: 8px 6px; font-size: 0.78rem; }
+      .vid-filter-bar { grid-template-columns: 1fr; gap: 8px; }
+
+      .reward-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+      .modal { height: 95vh; height: 95dvh; border-radius: 12px; }
+      .modal-head { padding: 7px 9px; }
+      .modal-head h3 { font-size: 0.85rem; }
+      .v-btn { padding: 6px 8px; font-size: 0.76rem; }
+      .viewonly-badge { display: none; }
     }
 
     @media print {
       body { background: #fff !important; }
       .topbar, .portal-nav, #div1-profile, #div2-notes, #div4-videos, #div5-refer, .id-actions, .no-print, #previewModal { display: none !important; }
       #div3-idcard { display: block !important; border: none !important; box-shadow: none !important; }
-      #div3-idcard .card-header { display: none !important; }
       .id-card-preview { box-shadow: none !important; margin: 20px auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
@@ -1227,66 +1398,63 @@
     <!-- 5-TAB PORTAL SECTION -->
     <section id="portalSection" class="hidden">
 
-      <!-- 5 Tabs -->
+      <!-- 5 Compact Tabs -->
       <div class="portal-nav" role="tablist">
         <button class="nav-tab active" data-target="div1-profile" type="button">
           <span class="tab-icon">👤</span>
-          1. Profile
+          <span>Profile</span>
         </button>
         <button class="nav-tab" data-target="div2-notes" type="button">
           <span class="tab-icon">📚</span>
-          2. Notes
+          <span>Notes</span>
         </button>
         <button class="nav-tab" data-target="div3-idcard" type="button">
           <span class="tab-icon">🪪</span>
-          3. ID Card
+          <span>ID Card</span>
         </button>
         <button class="nav-tab" data-target="div4-videos" type="button">
           <span class="tab-icon">🎬</span>
-          4. Class Videos
+          <span>Videos</span>
         </button>
         <button class="nav-tab" data-target="div5-refer" type="button">
           <span class="tab-icon">🎁</span>
-          5. Refer &amp; Earn
+          <span>Refer</span>
         </button>
       </div>
 
-      <!-- TAB 1 / DIV 1: PROFILE -->
+      <!-- TAB 1 / DIV 1: PROFILE (No Inner Header + Attractive Clean Design) -->
       <div id="div1-profile" class="portal-div card">
-        <div class="card-header">
-          <h2>👤 1. Student Profile (विद्यार्थी विवरण)</h2>
-          <p> </p>
-        </div>
         <div class="card-body">
-          <div class="profile-banner">
-            <div class="profile-avatar" id="profileInitials">ST</div>
-            <div>
-              <h3 id="profileHeroName" style="color:var(--red-900); font-size:1.25rem;">-</h3>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
-                <span class="badge badge-red" id="profileHeroId">ID: -</span>
-                <span class="badge badge-yellow" id="profileHeroClass">Class: -</span>
-                <span class="badge badge-green" id="profileHeroSubject">Subject: -</span>
+          <div class="profile-hero">
+            <div class="profile-hero-left">
+              <div class="profile-avatar" id="profileInitials">ST</div>
+              <div class="profile-hero-text">
+                <h3 id="profileHeroName">-</h3>
+                <div class="profile-hero-badges">
+                  <span class="hero-chip gold" id="profileHeroId">ID: -</span>
+                  <span class="hero-chip" id="profileHeroClass">Class: -</span>
+                  <span class="hero-chip" id="profileHeroSubject">Subject: -</span>
+                </div>
               </div>
             </div>
+            <button id="mobileLogoutBtn" class="btn btn-yellow btn-sm mobile-logout-btn" type="button" onclick="performLogout()">
+              🚪 Logout
+            </button>
           </div>
 
           <div id="profileMissingNotice" class="alert alert-warning hidden"></div>
-          <div id="profileGrid" class="info-grid"></div>
+          <div id="profileDetailsWrap"></div>
         </div>
       </div>
 
-      <!-- TAB 2 / DIV 2: ALL NOTES FOR STUDENT'S CLASS (VIEW ONLY) -->
+      <!-- TAB 2 / DIV 2: ALL NOTES FOR STUDENT'S CLASS (No Inner Header) -->
       <div id="div2-notes" class="portal-div card hidden">
-        <div class="card-header">
-          <h2>📚 2. Class Digital Notes Library (View Only)</h2>
-          <p id="notesHeaderSubtitle">तपाईंको कक्षाको सम्पूर्ण विषय र नोटहरू यहाँ हेर्न सकिन्छ</p>
-        </div>
         <div class="card-body">
           <div class="toolbar">
             <div class="breadcrumbs" id="breadcrumbs"></div>
             <div class="controls">
               <button class="btn btn-light btn-sm" id="backBtn" type="button" onclick="goBackNotes()" style="display:none;">⬅️ Back</button>
-              <input type="text" id="searchInput" class="search-box" placeholder="Search..." oninput="renderNoteItems()" />
+              <input type="text" id="searchInput" class="search-box" placeholder="Search notes..." oninput="renderNoteItems()" />
               <button class="btn btn-yellow btn-sm" type="button" onclick="loadNotesCurrent()">🔄 Refresh</button>
             </div>
           </div>
@@ -1295,12 +1463,8 @@
         </div>
       </div>
 
-      <!-- TAB 3 / DIV 3: STUDENT ID CARD -->
+      <!-- TAB 3 / DIV 3: STUDENT ID CARD (No Inner Header) -->
       <div id="div3-idcard" class="portal-div card hidden">
-        <div class="card-header">
-          <h2>🪪 3. Student Identity Card (विद्यार्थी परिचयपत्र)</h2>
-          <p></p>
-        </div>
         <div class="card-body">
           <div class="id-stage">
             <div class="id-card-preview">
@@ -1341,31 +1505,25 @@
         </div>
       </div>
 
-      <!-- TAB 4 / DIV 4: CLASS VIDEOS (REGULAR MODE & RECORDED VIDEO MODE) -->
+      <!-- TAB 4 / DIV 4: CLASS VIDEOS (No Inner Header) -->
       <div id="div4-videos" class="portal-div card hidden">
-        <div class="card-header">
-          <h2>🎬 4. Online Class Videos (Shikshya Sathi Home Tuition)</h2>
-          <p>Regular Textbook Mode र Recorded Day-Wise Online Video Mode मा हेर्नुहोस्</p>
-        </div>
         <div class="card-body">
 
-          <!-- Top Mode Switcher & Refresh -->
           <div class="vid-top-bar">
             <div class="vid-mode-switcher">
               <button class="vid-mode-btn active" id="btnRegularMode" type="button" onclick="switchVideoMode('regular')">
-                📖 Regular Mode (Textbook)
+                📖 Regular Mode
               </button>
               <button class="vid-mode-btn" id="btnRecordedMode" type="button" onclick="switchVideoMode('recorded')">
-                📅 Recorded Video Mode (Day-Wise)
+                📅 Recorded Video Mode
               </button>
             </div>
 
-            <button class="btn btn-yellow btn-sm" type="button" onclick="loadVideos()">🔄 Refresh Videos</button>
+            <button class="btn btn-yellow btn-sm" type="button" onclick="loadVideos()">🔄 Refresh</button>
           </div>
 
           <div class="vid-workspace half-view" id="vidWorkspace">
 
-            <!-- Video Player Panel -->
             <div class="vid-player-panel">
               <div class="vid-player-header">
                 <strong>Video Player</strong>
@@ -1380,7 +1538,7 @@
               <div class="vid-box" id="videoBox">
                 <div class="vid-placeholder" id="vidPlaceholder">
                   <h3>Welcome to Shikshya Sathi</h3>
-                  <p style="margin-top:6px; color:#fff; font-size:0.88rem;">Select any class video from the list to start watching.</p>
+                  <p style="margin-top:6px; color:#fff; font-size:0.86rem;">Select any class video from the list to start watching.</p>
                 </div>
                 <iframe
                   id="ytPlayer"
@@ -1397,10 +1555,8 @@
               </div>
             </div>
 
-            <!-- Video Browser Panel -->
             <div class="vid-content-panel">
 
-              <!-- Mode 1: Regular Textbook Filters -->
               <div id="regularFilters" class="vid-filter-bar">
                 <div class="vid-filter-group">
                   <label>Class</label>
@@ -1420,7 +1576,6 @@
                 </div>
               </div>
 
-              <!-- Mode 2: Recorded Day-Wise Filters -->
               <div id="recordedFilters" style="display:none;">
                 <div class="vid-filter-bar">
                   <div class="vid-filter-group">
@@ -1456,16 +1611,12 @@
         </div>
       </div>
 
-      <!-- TAB 5 / DIV 5: REFER & EARN (WHATSAPP TO 9768006667) -->
+      <!-- TAB 5 / DIV 5: REFER & EARN (No Inner Header) -->
       <div id="div5-refer" class="portal-div card hidden">
-        <div class="card-header">
-          <h2>🎁 5. Refer a Friend &amp; Earn Rewards</h2>
-          <p>साथीलाई जोड्नुहोस् र WhatsApp (9768006667) मा Request पठाउनुहोस्</p>
-        </div>
         <div class="card-body">
           <div class="offer-banner">
             <h3>📢 विशेष अफर (Special Referral Offer)</h3>
-            <p style="font-size:0.93rem;">
+            <p style="font-size:0.9rem;">
               <strong>नोट:</strong> आफ्नै कक्षाको नभए पनि <strong>कक्षा ६ देखि १० (Grade 6–10)</strong> सम्मका जो कोही साथीलाई पनि यो अफरमा रेफर गर्न सक्नुहुन्छ!
               साथी Join भएपछि तपाईंले तलका मध्ये कुनै एक उपहार पाउनुहुनेछ।
             </p>
@@ -1502,7 +1653,7 @@
               </div>
             </div>
 
-            <div class="two-col" style="margin-top:16px;">
+            <div class="two-col" style="margin-top:14px;">
               <div class="form-group">
                 <label for="refYourName">Your Name (तपाईंको नाम) *</label>
                 <input type="text" id="refYourName" class="form-control" required />
@@ -1513,7 +1664,7 @@
               </div>
             </div>
 
-            <hr style="border:none; border-top:2px dashed var(--border-warm); margin:8px 0 16px;" />
+            <hr style="border:none; border-top:2px dashed var(--border-warm); margin:8px 0 14px;" />
 
             <div class="two-col">
               <div class="form-group">
@@ -1559,7 +1710,7 @@
 
           <div id="referSuccessBox" class="hidden" style="margin-top:16px;"></div>
 
-          <div style="margin-top:22px;">
+          <div style="margin-top:20px;">
             <h4 style="color:var(--red-900);">📋 Your Referral Requests</h4>
             <div id="referralHistoryList" style="font-size:0.88rem; color:var(--text-muted); margin-top:6px;">
               No referrals submitted yet.
@@ -1653,7 +1804,6 @@
     const NOTES_SCRIPT_URL   = "https://script.google.com/macros/s/AKfycbz-04FSW6uJgAz3vfdg4x6YAchv5Zan8-yOkvlpaKxCmnnA79WigxfBmsMQXTkRRTgk-A/exec";
     const VIDEO_SCRIPT_URL   = "https://script.google.com/macros/s/AKfycbyTASQVCz4_j841HPk9SS1ApUHX0uVZ6-YbXluIEnYsiBvLf1TqJLp-n02ElqT8J3VpCg/exec";
 
-    // WhatsApp target: 9768006667 (Nepal country code 977)
     const ADMIN_WHATSAPP_DISPLAY = "9768006667";
     const ADMIN_WHATSAPP_WA = "9779768006667";
 
@@ -1737,7 +1887,7 @@
     }
 
     // =========================================================================
-    // LOGIN FLOW
+    // LOGIN & LOGOUT FLOW
     // =========================================================================
     const loginForm = document.getElementById("loginForm");
     const loginStatus = document.getElementById("loginStatus");
@@ -1796,7 +1946,7 @@
       }
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", () => {
+    function performLogout() {
       currentStudent = null;
       customPhotoDataUrl = null;
       notesState.lockedClassFolder = "";
@@ -1805,7 +1955,6 @@
       notesState.unitName = "";
       notesState.chapterName = "";
 
-      // Stop playing video on logout
       const yt = document.getElementById("ytPlayer");
       yt.src = "";
       yt.style.display = "none";
@@ -1815,16 +1964,20 @@
       document.getElementById("npMeta").innerHTML = "";
       currentlyPlayingVideoKey = "";
 
+      document.body.classList.remove("portal-active");
       document.getElementById("portalSection").classList.add("hidden");
       document.getElementById("topbarUser").classList.add("hidden");
       document.getElementById("loginSection").classList.remove("hidden");
       loginForm.reset();
-    });
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", performLogout);
 
     // =========================================================================
     // 5-TAB PORTAL CONTROLLER
     // =========================================================================
     function openPortal() {
+      document.body.classList.add("portal-active");
       document.getElementById("loginSection").classList.add("hidden");
       document.getElementById("portalSection").classList.remove("hidden");
       document.getElementById("topbarUser").classList.remove("hidden");
@@ -1839,7 +1992,10 @@
     }
 
     document.querySelectorAll(".nav-tab").forEach((tab) => {
-      tab.addEventListener("click", () => activateTab(tab.dataset.target));
+      tab.addEventListener("click", () => {
+        activateTab(tab.dataset.target);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     });
 
     function activateTab(targetId) {
@@ -1852,8 +2008,22 @@
     }
 
     // =========================================================================
-    // TAB 1: PROFILE
+    // TAB 1: REDESIGNED ATTRACTIVE PROFILE (CLEAN GROUPED ROWS)
     // =========================================================================
+    function buildProfileRowsHtml(rows) {
+      return rows.map(([label, val]) => {
+        const clean = String(val || "").trim();
+        return `
+          <div class="profile-row">
+            <span class="p-label">${escapeHtml(label)}</span>
+            <span class="p-value">
+              ${clean ? escapeHtml(clean) : '<span class="missing-val">अपडेट नभएको</span>'}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderDiv1Profile() {
       const s = currentStudent;
       document.getElementById("profileInitials").textContent = getInitials(s.fullName);
@@ -1861,26 +2031,6 @@
       document.getElementById("profileHeroId").textContent = `ID: ${s.studentId || "N/A"}`;
       document.getElementById("profileHeroClass").textContent = `Class: ${s.studentClass || "N/A"}`;
       document.getElementById("profileHeroSubject").textContent = `Subject: ${s.subject || "Not Updated"}`;
-
-      const fields = [
-        ["Student ID", s.studentId],
-        ["Full Name", s.fullName],
-        ["Date of Birth", s.dob],
-        ["Gender", s.gender],
-        ["Class", s.studentClass],
-        ["Section", s.section],
-        ["School Name", s.schoolName],
-        ["Phone No", s.phoneNo],
-        ["Email", s.studentEmail],
-        ["Parents / Guardian", s.parentsName],
-        ["Address", s.address],
-        ["Enrolled Subjects", s.subject],
-        ["Starting Date", s.startingDate],
-        ["Note 1", s.note1],
-        ["Note 2", s.note2],
-        ["Note 3", s.note3],
-        ["General Note", s.note]
-      ];
 
       const missing = [];
       if (!s.studentClass) missing.push("Class");
@@ -1894,29 +2044,61 @@
         missingNotice.classList.add("hidden");
       }
 
-      document.getElementById("profileGrid").innerHTML = fields
-        .map(([label, val]) => {
-          const clean = String(val || "").trim();
-          return `
-            <div class="info-item">
-              <div class="label">${escapeHtml(label)}</div>
-              <div class="value">
-                ${clean ? escapeHtml(clean) : '<span class="missing-val">फारममा छैन — अपडेट गर्नुहोस्</span>'}
-              </div>
-            </div>
-          `;
-        })
-        .join("");
+      const academicRows = [
+        ["🆔 Student ID", s.studentId],
+        ["🎓 Class / Sec", `${s.studentClass || ""}${s.section ? " (" + s.section + ")" : ""}`.trim()],
+        ["🏫 School Name", s.schoolName],
+        ["📘 Enrolled Subjects", s.subject],
+        ["📅 Joining Date", s.startingDate]
+      ];
+
+      const personalRows = [
+        ["👤 Full Name", s.fullName],
+        ["🎂 Date of Birth", s.dob],
+        ["⚧ Gender", s.gender],
+        ["📞 Phone No", s.phoneNo],
+        ["✉️ Email", s.studentEmail],
+        ["👪 Guardian", s.parentsName],
+        ["📍 Address", s.address]
+      ];
+
+      const notesList = [
+        ["Note 1", s.note1],
+        ["Note 2", s.note2],
+        ["Note 3", s.note3],
+        ["General Note", s.note]
+      ].filter(([, val]) => String(val || "").trim() !== "");
+
+      let html = `
+        <div class="profile-sections">
+          <div class="profile-panel">
+            <div class="profile-panel-title">🎓 Academic Details (शैक्षिक विवरण)</div>
+            <div class="profile-rows">${buildProfileRowsHtml(academicRows)}</div>
+          </div>
+          <div class="profile-panel">
+            <div class="profile-panel-title">👤 Personal &amp; Contact (व्यक्तिगत विवरण)</div>
+            <div class="profile-rows">${buildProfileRowsHtml(personalRows)}</div>
+          </div>
+        </div>
+      `;
+
+      if (notesList.length > 0) {
+        html += `
+          <div class="profile-remarks-panel">
+            <div class="profile-panel-title">📝 Remarks &amp; Notes (थप जानकारी)</div>
+            <div class="profile-rows">${buildProfileRowsHtml(notesList)}</div>
+          </div>
+        `;
+      }
+
+      document.getElementById("profileDetailsWrap").innerHTML = html;
     }
 
     // =========================================================================
-    // TAB 2: ALL NOTES FOR STUDENT'S CLASS (OTHER CLASSES COMPLETELY HIDDEN)
+    // TAB 2: ALL NOTES FOR STUDENT'S CLASS
     // =========================================================================
     async function initDiv2Notes() {
       const sClass = String(currentStudent.studentClass || "").trim();
-
-      document.getElementById("notesHeaderSubtitle").textContent =
-        `Class: ${sClass || "Not Set"} • All Class Notes & Subjects (View Only)`;
 
       notesState.lockedClassFolder = "";
       notesState.className = "";
@@ -2790,7 +2972,6 @@
       fillVideoSelect("recClass", classes, "All Classes");
       fillVideoSelect("recSubject", uniqueVideoValues(allVideos, "subject"), "All Subjects");
 
-      // Auto-select logged-in student's class if found in videos list
       const matchedCls = findMatchingStudentClass(classes);
       if (matchedCls) {
         if (!document.getElementById("regClass").value) document.getElementById("regClass").value = matchedCls;

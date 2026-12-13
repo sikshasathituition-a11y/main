@@ -419,53 +419,425 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* View-Only Preview Modal */
+    /* =====================================================================
+       ENHANCED VIEW-ONLY READER MODAL (Phone & Laptop Friendly)
+       ===================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(69, 10, 10, 0.84);
+      background: rgba(30, 8, 8, 0.9);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
       z-index: 1000;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
     .modal-backdrop.open { display: flex; }
+
+    .modal-backdrop.is-expanded {
+      padding: 0 !important;
+      background: #0f172a;
+    }
+
     .modal {
-      background: #fff;
+      background: #111827;
       width: 100%;
-      max-width: 960px;
-      height: 88vh;
-      border-radius: 14px;
+      max-width: 1080px;
+      height: 91vh;
+      border-radius: 16px;
       border: 2px solid var(--yellow-400);
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
+
+    .modal-backdrop.is-expanded .modal,
+    .modal:fullscreen {
+      max-width: 100vw !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      border-radius: 0 !important;
+      border: none !important;
+    }
+
+    /* Top Bar */
     .modal-head {
-      padding: 12px 16px;
-      background: var(--red-50);
-      border-bottom: 2px solid var(--border-warm);
+      padding: 8px 12px;
+      background: linear-gradient(135deg, var(--red-900), var(--red-700));
+      border-bottom: 2px solid var(--yellow-400);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+      z-index: 25;
+      flex-shrink: 0;
     }
-    .modal-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .modal-head h3 { font-size: 1rem; color: var(--red-800); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 200px;
+    }
+
+    .modal-head h3 {
+      font-size: 0.95rem;
+      color: #ffffff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .viewonly-badge {
       background: var(--yellow-400);
       color: var(--red-900);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
-    .frame-wrap { position: relative; flex: 1; width: 100%; background: #1f2937; }
-    .frame-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
-    .popout-blocker { position: absolute; top: 0; right: 0; width: 70px; height: 60px; z-index: 10; background: transparent; }
+
+    .file-counter-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--yellow-200);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .modal-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .v-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .v-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .v-btn:active { transform: scale(0.96); }
+    .v-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .v-btn.v-btn-accent {
+      background: var(--yellow-400);
+      color: var(--red-900);
+      border-color: var(--yellow-300);
+    }
+    .v-btn.v-btn-accent:hover { background: var(--yellow-300); }
+    .v-btn.v-btn-active {
+      background: #ef4444;
+      color: #fff;
+      border-color: var(--yellow-300);
+    }
+
+    /* Viewer Stage */
+    .viewer-stage-outer {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      background: #1e293b;
+      overflow: hidden;
+      transition: background 0.2s ease;
+    }
+
+    .viewer-stage-outer.mode-page { background: #cbd5e1; }
+    .viewer-stage-outer.mode-slide { background: #020617; }
+    .viewer-stage-outer.mode-night { background: #0b0f19; }
+
+    .viewer-viewport {
+      position: absolute;
+      inset: 0;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      padding: 0;
+    }
+
+    .viewer-stage-outer.mode-page .viewer-viewport {
+      padding: 12px;
+    }
+
+    .frame-scroll-box {
+      position: relative;
+      margin: auto;
+      flex-shrink: 0;
+    }
+
+    .frame-scaler {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      background: #111827;
+      overflow: hidden;
+    }
+
+    .viewer-stage-outer.mode-page .frame-scaler {
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.35);
+      border: 1px solid #94a3b8;
+    }
+
+    .viewer-stage-outer.mode-night .frame-scaler iframe {
+      filter: brightness(0.84) contrast(1.06) sepia(0.12);
+    }
+
+    .frame-scaler iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Block Drive pop-out / download button inside iframe */
+    .popout-blocker {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 86px;
+      height: 68px;
+      z-index: 15;
+      background: transparent;
+      cursor: default;
+    }
+
+    /* Subtle non-interactive student watermark */
+    .viewer-watermark {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      opacity: 0.11;
+    }
+    .viewer-watermark span {
+      transform: rotate(-28deg);
+      font-size: clamp(1rem, 2.5vw, 1.55rem);
+      font-weight: 900;
+      color: #dc2626;
+      letter-spacing: 2px;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
+    }
+
+    /* Lock Touch Shield */
+    .lock-touch-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: transparent;
+      display: none;
+      touch-action: none;
+    }
+    .modal.is-locked .lock-touch-shield { display: block; }
+
+    /* Bottom Control Bar */
+    .viewer-bottom-bar {
+      background: rgba(17, 24, 39, 0.96);
+      border-top: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      z-index: 25;
+      flex-shrink: 0;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .zoom-readout {
+      min-width: 52px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--yellow-300);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 5px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    /* Hidden Controls State */
+    .modal.controls-hidden .modal-head,
+    .modal.controls-hidden .viewer-bottom-bar {
+      display: none !important;
+    }
+
+    .floating-restore-controls {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(127, 29, 29, 0.85);
+      color: var(--yellow-300);
+      border: 1.5px solid var(--yellow-400);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      opacity: 0.42;
+      transition: opacity 0.2s, transform 0.15s;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+    .floating-restore-controls:hover,
+    .floating-restore-controls:active {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+    .modal.controls-hidden .floating-restore-controls,
+    .modal.is-locked .floating-restore-controls {
+      display: inline-flex;
+    }
+
+    /* Lock banner when locked & controls visible */
+    .lock-pill-banner {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 38;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(127, 29, 29, 0.92);
+      color: #fff;
+      border: 1.5px solid var(--yellow-400);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+    .modal.is-locked .lock-pill-banner { display: inline-flex; }
+
+    /* Quick File Switcher Drawer */
+    .file-drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      background: #fffdf5;
+      border-left: 3px solid var(--yellow-400);
+      z-index: 35;
+      display: none;
+      flex-direction: column;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.45);
+    }
+    .file-drawer.open { display: flex; }
+    .file-drawer-head {
+      background: var(--red-800);
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .file-drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drawer-file-item {
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .drawer-file-item:hover { background: var(--yellow-50); border-color: var(--red-600); }
+    .drawer-file-item.active {
+      background: var(--red-50);
+      border-color: var(--red-700);
+      color: var(--red-900);
+    }
+
+    /* Toast Notification */
+    .viewer-toast {
+      position: absolute;
+      bottom: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      background: rgba(17, 24, 39, 0.92);
+      color: var(--yellow-300);
+      border: 1px solid var(--yellow-400);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .viewer-toast.show { opacity: 1; }
+
+    @media (max-width: 640px) {
+      .modal { height: 95vh; height: 95dvh; border-radius: 12px; }
+      .modal-head { padding: 7px 9px; }
+      .modal-head h3 { font-size: 0.85rem; }
+      .v-btn { padding: 6px 8px; font-size: 0.76rem; }
+      .viewonly-badge { display: none; }
+    }
 
     /* Div 3: Student ID Card */
     .id-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; }
@@ -591,7 +963,7 @@
 
     @media print {
       body { background: #fff !important; }
-      .topbar, .portal-nav, #div1-profile, #div2-notes, #div4-refer, .id-actions, .no-print { display: none !important; }
+      .topbar, .portal-nav, #div1-profile, #div2-notes, #div4-refer, .id-actions, .no-print, #previewModal { display: none !important; }
       #div3-idcard { display: block !important; border: none !important; box-shadow: none !important; }
       #div3-idcard .card-header { display: none !important; }
       .id-card-preview { box-shadow: none !important; margin: 20px auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -877,19 +1249,88 @@
     </section>
   </main>
 
-  <!-- View-Only Preview Modal (Shiksha Sathi) -->
-  <div class="modal-backdrop" id="previewModal" oncontextmenu="return false;" onclick="if(event.target===this) closePreview()">
-    <div class="modal">
-      <div class="modal-head">
+  <!-- Enhanced View-Only Preview Modal (Phone & Laptop Friendly, No Download) -->
+  <div class="modal-backdrop" id="previewModal" oncontextmenu="return false;" onclick="if(event.target===this && !viewerState.locked) closePreview()">
+    <div class="modal" id="previewModalBox">
+      <!-- Top Bar -->
+      <div class="modal-head" id="viewerTopBar">
         <div class="modal-title-wrap">
           <h3 id="modalTitle">Preview</h3>
+          <span class="file-counter-badge" id="fileCounterBadge">1 / 1</span>
           <span class="viewonly-badge">🔒 View Only</span>
         </div>
-        <button class="btn btn-yellow btn-sm" type="button" onclick="closePreview()">✖️ Close</button>
+        <div class="modal-head-actions">
+          <button class="v-btn" type="button" id="drawerToggleBtn" onclick="toggleFileDrawer()" title="All Notes in Folder">📑 Files</button>
+          <button class="v-btn" type="button" id="hideControlsBtn" onclick="toggleHideControls()" title="Hide All Controls (Shortcut: H)">🙈 Hide</button>
+          <button class="v-btn v-btn-accent" type="button" id="fullscreenBtn" onclick="toggleViewerFullscreen()" title="Fullscreen (Shortcut: F)">⛶ Full</button>
+          <button class="v-btn" type="button" onclick="closePreview()" title="Close (Esc)">✖ Close</button>
+        </div>
       </div>
-      <div class="frame-wrap">
-        <div class="popout-blocker" title="View Only Mode"></div>
-        <iframe id="previewFrame" src=""></iframe>
+
+      <!-- Main Viewer Stage -->
+      <div class="viewer-stage-outer" id="viewerStageOuter">
+        <div class="viewer-viewport" id="viewerViewport">
+          <div class="frame-scroll-box" id="frameScrollBox">
+            <div class="frame-scaler" id="frameScaler">
+              <div class="popout-blocker" title="View Only Mode - Download Disabled"></div>
+              <iframe id="previewFrame" src="" referrerpolicy="no-referrer"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Anti-Leak Watermark -->
+        <div class="viewer-watermark" id="viewerWatermark">
+          <span id="watermarkText">SHIKSHA SATHI • VIEW ONLY</span>
+        </div>
+
+        <!-- Touch/Scroll Lock Overlay -->
+        <div class="lock-touch-shield" id="lockTouchShield" onclick="showViewerToast('🔒 Screen Locked — Tap Unlock to interact')"></div>
+
+        <!-- Lock Status Pill -->
+        <div class="lock-pill-banner" id="lockPillBanner">
+          <span>🔒 Screen Locked</span>
+          <button class="v-btn v-btn-accent" type="button" onclick="toggleViewerLock()" style="padding:3px 9px; font-size:0.75rem;">🔓 Unlock</button>
+        </div>
+
+        <!-- Floating Unhide / Unlock Button (Visible when controls are hidden or locked) -->
+        <button class="floating-restore-controls" id="floatingRestoreBtn" type="button" onclick="restoreFromFloating()">
+          👁️ Show Controls
+        </button>
+
+        <!-- Quick File List Drawer -->
+        <div class="file-drawer" id="fileDrawer">
+          <div class="file-drawer-head">
+            <span>📚 Skip / Jump to File</span>
+            <button class="v-btn" type="button" onclick="toggleFileDrawer(false)">✖</button>
+          </div>
+          <div class="file-drawer-list" id="fileDrawerList"></div>
+        </div>
+
+        <!-- Toast -->
+        <div class="viewer-toast" id="viewerToast"></div>
+      </div>
+
+      <!-- Bottom Control Bar -->
+      <div class="viewer-bottom-bar" id="viewerBottomBar">
+        <!-- Skip Prev / Next -->
+        <div class="ctrl-group">
+          <button class="v-btn" type="button" id="prevFileBtn" onclick="skipFile(-1)" title="Previous Note (Left Arrow)">⏮ Prev</button>
+          <button class="v-btn" type="button" id="nextFileBtn" onclick="skipFile(1)" title="Next Note (Right Arrow)">Next ⏭</button>
+        </div>
+
+        <!-- Zoom Controls -->
+        <div class="ctrl-group">
+          <button class="v-btn" type="button" onclick="adjustZoom(-0.2)" title="Zoom Out (-)">➖</button>
+          <span class="zoom-readout" id="zoomReadout" onclick="resetZoom()" title="Reset Zoom (0)">100%</span>
+          <button class="v-btn" type="button" onclick="adjustZoom(0.2)" title="Zoom In (+)">➕</button>
+        </div>
+
+        <!-- View Modes, Rotate, Lock, Hide -->
+        <div class="ctrl-group">
+          <button class="v-btn" type="button" id="viewModeBtn" onclick="cycleViewMode()" title="Switch View Mode (Page / Slide / Night)">📖 Standard</button>
+          <button class="v-btn" type="button" id="rotateBtn" onclick="rotateViewer()" title="Rotate 90° (Shortcut: R)">🔄 0°</button>
+          <button class="v-btn" type="button" id="lockViewBtn" onclick="toggleViewerLock()" title="Lock View (Shortcut: L)">🔒 Lock</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1148,10 +1589,6 @@
     // =========================================================================
     // TAB 2: ALL NOTES FOR STUDENT'S CLASS (OTHER CLASSES COMPLETELY HIDDEN)
     // =========================================================================
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closePreview();
-    });
-
     async function initDiv2Notes() {
       const sClass = String(currentStudent.studentClass || "").trim();
 
@@ -1374,8 +1811,9 @@
 
       area.querySelectorAll("[data-file-idx]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const file = notesState.visibleFiles[Number(btn.dataset.fileIdx)];
-          if (file) openPreview(file.name, file.previewUrl);
+          const idx = Number(btn.dataset.fileIdx);
+          const file = notesState.visibleFiles[idx];
+          if (file) openPreview(file.name, file.previewUrl, idx);
         });
       });
     }
@@ -1398,16 +1836,370 @@
       return (bytes / Math.pow(k, i)).toFixed(1) + " " + sizes[i];
     }
 
-    function openPreview(name, previewUrl) {
+    // =========================================================================
+    // ENHANCED VIEW-ONLY READER (FULLSCREEN, ZOOM, LOCK, HIDE, SKIP, MODES)
+    // =========================================================================
+    const viewerState = {
+      isOpen: false,
+      fileIndex: -1,
+      zoom: 1,
+      rotation: 0,
+      viewMode: "standard", // standard | page | slide | night
+      locked: false,
+      controlsHidden: false,
+      expandedFallback: false,
+      toastTimer: null
+    };
+
+    const VIEW_MODES = [
+      { id: "standard", label: "📖 Standard" },
+      { id: "page",     label: "📄 Page View" },
+      { id: "slide",    label: "📽️ Slide View" },
+      { id: "night",    label: "🌙 Night View" }
+    ];
+
+    const previewModalEl = document.getElementById("previewModal");
+    const previewModalBox = document.getElementById("previewModalBox");
+    const viewerStageOuter = document.getElementById("viewerStageOuter");
+    const viewerViewport = document.getElementById("viewerViewport");
+    const frameScrollBox = document.getElementById("frameScrollBox");
+    const frameScaler = document.getElementById("frameScaler");
+
+    function showViewerToast(msg) {
+      const t = document.getElementById("viewerToast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(viewerState.toastTimer);
+      viewerState.toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function updateViewerLayout() {
+      if (!viewerState.isOpen) return;
+      const vw = viewerStageOuter.clientWidth;
+      const vh = viewerStageOuter.clientHeight;
+      if (!vw || !vh) return;
+
+      let baseW = vw;
+      let baseH = vh;
+
+      if (viewerState.viewMode === "page") {
+        const pad = 24;
+        const availW = Math.max(240, vw - pad);
+        const availH = Math.max(240, vh - pad);
+        baseW = vw > 780 ? Math.min(availW, 880) : availW;
+        baseH = availH;
+      }
+
+      const rotatedOdd = viewerState.rotation % 180 !== 0;
+      const visW = Math.round((rotatedOdd ? baseH : baseW) * viewerState.zoom);
+      const visH = Math.round((rotatedOdd ? baseW : baseH) * viewerState.zoom);
+
+      frameScrollBox.style.width = `${visW}px`;
+      frameScrollBox.style.height = `${visH}px`;
+
+      frameScaler.style.width = `${baseW}px`;
+      frameScaler.style.height = `${baseH}px`;
+      frameScaler.style.transform = `translate(-50%, -50%) rotate(${viewerState.rotation}deg) scale(${viewerState.zoom})`;
+    }
+
+    if (typeof ResizeObserver !== "undefined") {
+      const viewerRo = new ResizeObserver(() => updateViewerLayout());
+      viewerRo.observe(viewerStageOuter);
+    }
+    window.addEventListener("resize", updateViewerLayout);
+
+    function openPreview(name, previewUrl, index = -1) {
+      viewerState.isOpen = true;
+      viewerState.fileIndex = index >= 0
+        ? index
+        : notesState.visibleFiles.findIndex((f) => f.previewUrl === previewUrl && f.name === name);
+
+      viewerState.zoom = 1;
+      viewerState.rotation = 0;
+      viewerState.locked = false;
+      viewerState.controlsHidden = false;
+
       document.getElementById("modalTitle").textContent = name;
       document.getElementById("previewFrame").src = previewUrl;
-      document.getElementById("previewModal").classList.add("open");
+
+      // Student watermark stamp
+      const wmText = currentStudent
+        ? `${currentStudent.fullName || "STUDENT"} • ${currentStudent.studentId || ""} • VIEW ONLY`
+        : "SHIKSHA SATHI • VIEW ONLY";
+      document.getElementById("watermarkText").textContent = wmText;
+
+      previewModalBox.classList.remove("is-locked", "controls-hidden");
+      previewModalEl.classList.add("open");
+
+      syncViewerUI();
+      renderFileDrawer();
+      requestAnimationFrame(updateViewerLayout);
     }
 
     function closePreview() {
-      document.getElementById("previewModal").classList.remove("open");
+      if (viewerState.locked) {
+        showViewerToast("🔒 View is locked. Unlock first to close.");
+        return;
+      }
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      previewModalEl.classList.remove("open", "is-expanded");
+      viewerState.expandedFallback = false;
+      viewerState.isOpen = false;
+      toggleFileDrawer(false);
       document.getElementById("previewFrame").src = "";
     }
+
+    function syncViewerUI() {
+      const files = notesState.visibleFiles || [];
+      const total = files.length;
+      const idx = viewerState.fileIndex;
+
+      document.getElementById("fileCounterBadge").textContent =
+        total > 0 && idx >= 0 ? `${idx + 1} / ${total}` : "View";
+
+      document.getElementById("prevFileBtn").disabled = !(idx > 0);
+      document.getElementById("nextFileBtn").disabled = !(idx >= 0 && idx < total - 1);
+
+      document.getElementById("zoomReadout").textContent = `${Math.round(viewerState.zoom * 100)}%`;
+      document.getElementById("rotateBtn").textContent = `🔄 ${viewerState.rotation}°`;
+
+      const modeMeta = VIEW_MODES.find((m) => m.id === viewerState.viewMode) || VIEW_MODES[0];
+      document.getElementById("viewModeBtn").textContent = modeMeta.label;
+      viewerStageOuter.className = `viewer-stage-outer mode-${viewerState.viewMode}`;
+
+      const isFs = Boolean(document.fullscreenElement) || viewerState.expandedFallback;
+      document.getElementById("fullscreenBtn").textContent = isFs ? "🗗 Exit Full" : "⛶ Full";
+
+      const lockBtn = document.getElementById("lockViewBtn");
+      lockBtn.textContent = viewerState.locked ? "🔓 Unlock" : "🔒 Lock";
+      lockBtn.classList.toggle("v-btn-active", viewerState.locked);
+      previewModalBox.classList.toggle("is-locked", viewerState.locked);
+
+      previewModalBox.classList.toggle("controls-hidden", viewerState.controlsHidden);
+      const restoreBtn = document.getElementById("floatingRestoreBtn");
+      if (viewerState.locked && viewerState.controlsHidden) {
+        restoreBtn.textContent = "🔓 Unlock & Controls";
+      } else if (viewerState.locked) {
+        restoreBtn.textContent = "🔓 Unlock";
+      } else {
+        restoreBtn.textContent = "👁️ Show Controls";
+      }
+    }
+
+    function skipFile(delta) {
+      if (viewerState.locked) {
+        showViewerToast("🔒 Unlock view to switch files");
+        return;
+      }
+      const files = notesState.visibleFiles || [];
+      const nextIdx = viewerState.fileIndex + delta;
+      if (nextIdx < 0 || nextIdx >= files.length) {
+        showViewerToast(delta < 0 ? "First file in this folder" : "Last file in this folder");
+        return;
+      }
+      loadFileByIndex(nextIdx);
+    }
+
+    function loadFileByIndex(idx) {
+      const file = notesState.visibleFiles[idx];
+      if (!file) return;
+      viewerState.fileIndex = idx;
+      viewerState.zoom = 1;
+      viewerState.rotation = 0;
+      document.getElementById("modalTitle").textContent = file.name;
+      document.getElementById("previewFrame").src = file.previewUrl;
+      syncViewerUI();
+      renderFileDrawer();
+      updateViewerLayout();
+      showViewerToast(`📄 ${file.name}`);
+    }
+
+    function adjustZoom(delta) {
+      if (viewerState.locked) {
+        showViewerToast("🔒 Unlock view to zoom");
+        return;
+      }
+      const next = Math.min(3.0, Math.max(0.5, Math.round((viewerState.zoom + delta) * 10) / 10));
+      if (next === viewerState.zoom) return;
+      viewerState.zoom = next;
+      syncViewerUI();
+      updateViewerLayout();
+      showViewerToast(`🔍 Zoom: ${Math.round(viewerState.zoom * 100)}%`);
+    }
+
+    function resetZoom() {
+      if (viewerState.locked) return;
+      viewerState.zoom = 1;
+      syncViewerUI();
+      updateViewerLayout();
+      showViewerToast("🔍 Zoom Reset: 100%");
+    }
+
+    function rotateViewer() {
+      if (viewerState.locked) {
+        showViewerToast("🔒 Unlock view to rotate");
+        return;
+      }
+      viewerState.rotation = (viewerState.rotation + 90) % 360;
+      syncViewerUI();
+      updateViewerLayout();
+      showViewerToast(`🔄 Rotated: ${viewerState.rotation}°`);
+    }
+
+    function cycleViewMode() {
+      if (viewerState.locked) {
+        showViewerToast("🔒 Unlock view to change mode");
+        return;
+      }
+      const idx = VIEW_MODES.findIndex((m) => m.id === viewerState.viewMode);
+      const next = VIEW_MODES[(idx + 1) % VIEW_MODES.length];
+      viewerState.viewMode = next.id;
+      syncViewerUI();
+      updateViewerLayout();
+      showViewerToast(`Mode: ${next.label}`);
+    }
+
+    async function toggleViewerFullscreen() {
+      if (viewerState.locked) {
+        showViewerToast("🔒 Unlock view first");
+        return;
+      }
+      try {
+        if (!document.fullscreenElement && !viewerState.expandedFallback) {
+          if (previewModalBox.requestFullscreen) {
+            await previewModalBox.requestFullscreen();
+          } else {
+            viewerState.expandedFallback = true;
+            previewModalEl.classList.add("is-expanded");
+          }
+        } else {
+          if (document.fullscreenElement) {
+            await document.exitFullscreen();
+          }
+          viewerState.expandedFallback = false;
+          previewModalEl.classList.remove("is-expanded");
+        }
+      } catch (err) {
+        // Fallback for iOS / restricted mobile browsers
+        viewerState.expandedFallback = !viewerState.expandedFallback;
+        previewModalEl.classList.toggle("is-expanded", viewerState.expandedFallback);
+      }
+      syncViewerUI();
+      setTimeout(updateViewerLayout, 80);
+    }
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!viewerState.isOpen) return;
+      syncViewerUI();
+      setTimeout(updateViewerLayout, 80);
+    });
+
+    function toggleViewerLock() {
+      viewerState.locked = !viewerState.locked;
+      if (viewerState.locked) toggleFileDrawer(false);
+      syncViewerUI();
+      showViewerToast(viewerState.locked ? "🔒 View & Controls Locked" : "🔓 View Unlocked");
+    }
+
+    function toggleHideControls() {
+      viewerState.controlsHidden = !viewerState.controlsHidden;
+      if (viewerState.controlsHidden) toggleFileDrawer(false);
+      syncViewerUI();
+      setTimeout(updateViewerLayout, 40);
+      if (viewerState.controlsHidden) {
+        showViewerToast("🙈 Controls Hidden — Tap corner button or press H to show");
+      }
+    }
+
+    function restoreFromFloating() {
+      viewerState.locked = false;
+      viewerState.controlsHidden = false;
+      syncViewerUI();
+      setTimeout(updateViewerLayout, 40);
+      showViewerToast("👁️ Controls Restored");
+    }
+
+    function toggleFileDrawer(force) {
+      if (viewerState.locked && force !== false) {
+        showViewerToast("🔒 Unlock view to open file list");
+        return;
+      }
+      const drawer = document.getElementById("fileDrawer");
+      const open = typeof force === "boolean" ? force : !drawer.classList.contains("open");
+      drawer.classList.toggle("open", open);
+    }
+
+    function renderFileDrawer() {
+      const list = document.getElementById("fileDrawerList");
+      const files = notesState.visibleFiles || [];
+      if (files.length === 0) {
+        list.innerHTML = `<div style="padding:12px; color:#6b7280; font-size:0.85rem;">No files in folder.</div>`;
+        return;
+      }
+      list.innerHTML = files.map((f, i) => `
+        <button type="button" class="drawer-file-item ${i === viewerState.fileIndex ? "active" : ""}" onclick="loadFileByIndex(${i}); toggleFileDrawer(false);">
+          <span>${getFileIcon(f.mimeType || "", f.name || "")}</span>
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(f.name)}</span>
+        </button>
+      `).join("");
+    }
+
+    // Laptop Ctrl + Mouse Wheel Zoom inside viewer
+    viewerViewport.addEventListener("wheel", (e) => {
+      if (!viewerState.isOpen || !e.ctrlKey) return;
+      e.preventDefault();
+      adjustZoom(e.deltaY < 0 ? 0.15 : -0.15);
+    }, { passive: false });
+
+    // Keyboard shortcuts + Anti-download / Anti-copy protection
+    document.addEventListener("keydown", (e) => {
+      if (!viewerState.isOpen) {
+        if (e.key === "Escape") closePreview();
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+
+      // Block Save, Print, View Source, Copy
+      if ((e.ctrlKey || e.metaKey) && ["s", "p", "u", "c"].includes(key)) {
+        e.preventDefault();
+        showViewerToast("🔒 View Only: Download & copy are disabled");
+        return;
+      }
+      if (e.key === "F12") {
+        e.preventDefault();
+        return;
+      }
+
+      if (e.key === "Escape") {
+        const drawer = document.getElementById("fileDrawer");
+        if (drawer.classList.contains("open")) {
+          toggleFileDrawer(false);
+        } else if (viewerState.locked) {
+          showViewerToast("🔒 Locked — Tap Unlock first");
+        } else if (viewerState.controlsHidden) {
+          toggleHideControls();
+        } else {
+          closePreview();
+        }
+        return;
+      }
+
+      if (key === "h") { e.preventDefault(); toggleHideControls(); return; }
+      if (key === "l") { e.preventDefault(); toggleViewerLock(); return; }
+
+      if (viewerState.locked) return;
+
+      if (e.key === "+" || e.key === "=") { e.preventDefault(); adjustZoom(0.2); }
+      else if (e.key === "-") { e.preventDefault(); adjustZoom(-0.2); }
+      else if (e.key === "0") { e.preventDefault(); resetZoom(); }
+      else if (key === "f") { e.preventDefault(); toggleViewerFullscreen(); }
+      else if (key === "r") { e.preventDefault(); rotateViewer(); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); skipFile(-1); }
+      else if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); skipFile(1); }
+    });
 
     // =========================================================================
     // TAB 3: STUDENT ID CARD

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -54,7 +55,7 @@
     }
 
     .topbar-inner {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -141,7 +142,7 @@
     .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 8px; }
 
     .container {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 24px auto;
       padding: 0 16px 48px;
     }
@@ -205,10 +206,10 @@
     .alert-warning { background: var(--yellow-100); color: #854d0e; border: 1px solid var(--yellow-500); }
     .alert-success { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
 
-    /* 4-Tab Navigation */
+    /* 5-Tab Navigation */
     .portal-nav {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 10px;
       margin-bottom: 20px;
     }
@@ -217,15 +218,16 @@
       background: var(--white);
       border: 2px solid var(--border-warm);
       border-radius: 12px;
-      padding: 12px 10px;
+      padding: 12px 8px;
       cursor: pointer;
       text-align: center;
       font-weight: 700;
+      font-size: 0.9rem;
       color: var(--red-900);
       box-shadow: var(--shadow-sm);
       transition: all 0.2s ease;
     }
-    .nav-tab span.tab-icon { display: block; font-size: 1.45rem; margin-bottom: 4px; }
+    .nav-tab span.tab-icon { display: block; font-size: 1.4rem; margin-bottom: 4px; }
     .nav-tab:hover { border-color: var(--red-500); background: var(--yellow-50); }
     .nav-tab.active {
       background: linear-gradient(135deg, var(--red-700), var(--red-600));
@@ -466,7 +468,6 @@
       border: none !important;
     }
 
-    /* Top Bar */
     .modal-head {
       padding: 8px 12px;
       background: linear-gradient(135deg, var(--red-900), var(--red-700));
@@ -555,7 +556,6 @@
       border-color: var(--yellow-300);
     }
 
-    /* Viewer Stage */
     .viewer-stage-outer {
       position: relative;
       flex: 1;
@@ -579,9 +579,7 @@
       padding: 0;
     }
 
-    .viewer-stage-outer.mode-page .viewer-viewport {
-      padding: 12px;
-    }
+    .viewer-stage-outer.mode-page .viewer-viewport { padding: 12px; }
 
     .frame-scroll-box {
       position: relative;
@@ -616,7 +614,6 @@
       display: block;
     }
 
-    /* Block Drive pop-out / download button inside iframe */
     .popout-blocker {
       position: absolute;
       top: 0;
@@ -628,7 +625,6 @@
       cursor: default;
     }
 
-    /* Subtle non-interactive student watermark */
     .viewer-watermark {
       position: absolute;
       inset: 0;
@@ -650,7 +646,6 @@
       text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
     }
 
-    /* Lock Touch Shield */
     .lock-touch-shield {
       position: absolute;
       inset: 0;
@@ -661,7 +656,6 @@
     }
     .modal.is-locked .lock-touch-shield { display: block; }
 
-    /* Bottom Control Bar */
     .viewer-bottom-bar {
       background: rgba(17, 24, 39, 0.96);
       border-top: 1px solid rgba(250, 204, 21, 0.35);
@@ -676,12 +670,7 @@
       flex-shrink: 0;
     }
 
-    .ctrl-group {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
+    .ctrl-group { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     .zoom-readout {
       min-width: 52px;
@@ -695,11 +684,8 @@
       cursor: pointer;
     }
 
-    /* Hidden Controls State */
     .modal.controls-hidden .modal-head,
-    .modal.controls-hidden .viewer-bottom-bar {
-      display: none !important;
-    }
+    .modal.controls-hidden .viewer-bottom-bar { display: none !important; }
 
     .floating-restore-controls {
       position: absolute;
@@ -723,16 +709,10 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
     }
     .floating-restore-controls:hover,
-    .floating-restore-controls:active {
-      opacity: 1;
-      transform: scale(1.04);
-    }
+    .floating-restore-controls:active { opacity: 1; transform: scale(1.04); }
     .modal.controls-hidden .floating-restore-controls,
-    .modal.is-locked .floating-restore-controls {
-      display: inline-flex;
-    }
+    .modal.is-locked .floating-restore-controls { display: inline-flex; }
 
-    /* Lock banner when locked & controls visible */
     .lock-pill-banner {
       position: absolute;
       top: 12px;
@@ -753,7 +733,6 @@
     }
     .modal.is-locked .lock-pill-banner { display: inline-flex; }
 
-    /* Quick File Switcher Drawer */
     .file-drawer {
       position: absolute;
       top: 0;
@@ -801,13 +780,8 @@
       gap: 8px;
     }
     .drawer-file-item:hover { background: var(--yellow-50); border-color: var(--red-600); }
-    .drawer-file-item.active {
-      background: var(--red-50);
-      border-color: var(--red-700);
-      color: var(--red-900);
-    }
+    .drawer-file-item.active { background: var(--red-50); border-color: var(--red-700); color: var(--red-900); }
 
-    /* Toast Notification */
     .viewer-toast {
       position: absolute;
       bottom: 58px;
@@ -899,7 +873,235 @@
     }
     .id-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
-    /* Div 4: Refer & Earn */
+    /* =====================================================================
+       DIV 4: CLASS VIDEOS (REGULAR TEXTBOOK MODE & RECORDED DAY-WISE MODE)
+       ===================================================================== */
+    .vid-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .vid-mode-switcher {
+      display: inline-flex;
+      background: var(--red-800);
+      padding: 5px;
+      border-radius: 12px;
+      border: 2px solid var(--yellow-400);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .vid-mode-btn {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--yellow-100);
+      transition: all 0.2s;
+      font-size: 0.9rem;
+    }
+    .vid-mode-btn.active {
+      background: var(--yellow-400);
+      color: var(--red-900);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .vid-workspace {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .vid-player-panel {
+      background: var(--white);
+      border: 2.5px solid var(--red-600);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: width 0.25s ease;
+    }
+
+    .vid-content-panel {
+      background: var(--bg-cream);
+      border: 2px solid var(--yellow-500);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .vid-workspace.half-view .vid-player-panel { width: calc(50% - 9px); }
+    .vid-workspace.half-view .vid-content-panel { width: calc(50% - 9px); }
+    .vid-workspace.full-view .vid-player-panel { width: 100%; }
+    .vid-workspace.full-view .vid-content-panel { width: 100%; }
+
+    @media (max-width: 920px) {
+      .vid-workspace.half-view .vid-player-panel,
+      .vid-workspace.half-view .vid-content-panel { width: 100%; }
+    }
+
+    .vid-player-header {
+      background: linear-gradient(135deg, var(--red-800), var(--red-600));
+      color: var(--white);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .vid-player-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    .vid-size-btn {
+      background: var(--yellow-400);
+      color: var(--red-900);
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .vid-size-btn.active { background: var(--white); color: var(--red-900); outline: 2px solid var(--yellow-300); }
+
+    .vid-box {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #111827;
+    }
+    .vid-box iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+    .vid-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--yellow-300);
+      text-align: center;
+      padding: 18px;
+    }
+
+    .vid-now-playing {
+      padding: 12px 15px;
+      background: var(--yellow-100);
+      border-top: 2px solid var(--yellow-400);
+    }
+    .vid-now-playing h3 { color: var(--red-900); font-size: 1rem; margin-bottom: 6px; }
+    .vid-meta-badges { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.78rem; }
+    .vid-badge {
+      background: var(--red-600);
+      color: var(--white);
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+    .vid-badge.yellow { background: var(--yellow-400); color: var(--red-900); }
+
+    .vid-filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      background: var(--red-100);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--red-500);
+      margin-bottom: 14px;
+    }
+    .vid-filter-group label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--red-900);
+      margin-bottom: 4px;
+    }
+    .vid-filter-group select,
+    .vid-filter-group input {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1.5px solid var(--red-600);
+      border-radius: 6px;
+      background: var(--white);
+      font-size: 0.86rem;
+    }
+
+    .vid-day-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .vid-day-pill {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1.5px solid var(--red-600);
+      background: var(--white);
+      color: var(--red-900);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .vid-day-pill.active { background: var(--red-600); color: var(--yellow-300); }
+
+    .vid-group-block {
+      margin-bottom: 14px;
+      border: 1.5px solid var(--yellow-500);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--white);
+    }
+    .vid-group-title {
+      background: linear-gradient(90deg, var(--yellow-400), var(--yellow-300));
+      color: var(--red-900);
+      padding: 9px 13px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      border-bottom: 2px solid var(--red-600);
+    }
+    .vid-chapter-subheader {
+      background: var(--red-50);
+      color: var(--red-900);
+      padding: 6px 13px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      border-bottom: 1px solid #fecaca;
+    }
+
+    .vid-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 13px;
+      border-bottom: 1px solid #f3f4f6;
+      cursor: pointer;
+      transition: background 0.18s;
+      gap: 10px;
+    }
+    .vid-item:hover { background: var(--yellow-50); }
+    .vid-item.playing { background: var(--red-100); border-left: 5px solid var(--red-600); }
+    .vid-item-title { font-weight: 700; color: #111827; font-size: 0.9rem; }
+    .vid-item-sub { font-size: 0.77rem; color: #4b5563; margin-top: 2px; }
+    .vid-play-btn {
+      background: var(--red-600);
+      color: var(--yellow-300);
+      border: none;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .vid-status-msg { text-align: center; padding: 26px; color: var(--red-800); font-weight: 600; font-size: 0.92rem; }
+
+    /* Div 5: Refer & Earn */
     .offer-banner {
       background: linear-gradient(135deg, var(--red-700), var(--red-600));
       color: var(--white);
@@ -956,14 +1158,15 @@
       font-size: 0.88rem;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .portal-nav { grid-template-columns: repeat(2, 1fr); }
+      .portal-nav .nav-tab:last-child { grid-column: 1 / -1; }
       .id-body { grid-template-columns: 1fr; justify-items: center; text-align: center; }
     }
 
     @media print {
       body { background: #fff !important; }
-      .topbar, .portal-nav, #div1-profile, #div2-notes, #div4-refer, .id-actions, .no-print, #previewModal { display: none !important; }
+      .topbar, .portal-nav, #div1-profile, #div2-notes, #div4-videos, #div5-refer, .id-actions, .no-print, #previewModal { display: none !important; }
       #div3-idcard { display: block !important; border: none !important; box-shadow: none !important; }
       #div3-idcard .card-header { display: none !important; }
       .id-card-preview { box-shadow: none !important; margin: 20px auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -979,7 +1182,7 @@
         <div class="brand-badge">📚</div>
         <div>
           <h1>Shiksha Sathi Portal</h1>
-          <p>Profile &bull; Class Notes &bull; ID Card &bull; Refer &amp; Earn</p>
+          <p>Profile &bull; Class Notes &bull; ID Card &bull; Class Videos &bull; Refer &amp; Earn</p>
         </div>
       </div>
       <div id="topbarUser" class="user-pill hidden">
@@ -996,7 +1199,7 @@
       <div class="card">
         <div class="card-header">
           <h2>🔐 Student Login</h2>
-          <p>Enter Your FUll Name and others info</p>
+          <p>Enter Your Full Name and others info</p>
         </div>
         <div class="card-body">
           <div id="loginStatus" class="alert alert-warning hidden"></div>
@@ -1021,10 +1224,10 @@
       </div>
     </section>
 
-    <!-- 4-TAB PORTAL SECTION -->
+    <!-- 5-TAB PORTAL SECTION -->
     <section id="portalSection" class="hidden">
 
-      <!-- 4 Tabs -->
+      <!-- 5 Tabs -->
       <div class="portal-nav" role="tablist">
         <button class="nav-tab active" data-target="div1-profile" type="button">
           <span class="tab-icon">👤</span>
@@ -1038,9 +1241,13 @@
           <span class="tab-icon">🪪</span>
           3. ID Card
         </button>
-        <button class="nav-tab" data-target="div4-refer" type="button">
+        <button class="nav-tab" data-target="div4-videos" type="button">
+          <span class="tab-icon">🎬</span>
+          4. Class Videos
+        </button>
+        <button class="nav-tab" data-target="div5-refer" type="button">
           <span class="tab-icon">🎁</span>
-          4. Refer &amp; Earn
+          5. Refer &amp; Earn
         </button>
       </div>
 
@@ -1134,10 +1341,125 @@
         </div>
       </div>
 
-      <!-- TAB 4 / DIV 4: REFER & EARN (WHATSAPP TO 9768006667) -->
-      <div id="div4-refer" class="portal-div card hidden">
+      <!-- TAB 4 / DIV 4: CLASS VIDEOS (REGULAR MODE & RECORDED VIDEO MODE) -->
+      <div id="div4-videos" class="portal-div card hidden">
         <div class="card-header">
-          <h2>🎁 4. Refer a Friend &amp; Earn Rewards</h2>
+          <h2>🎬 4. Online Class Videos (Shikshya Sathi Home Tuition)</h2>
+          <p>Regular Textbook Mode र Recorded Day-Wise Online Video Mode मा हेर्नुहोस्</p>
+        </div>
+        <div class="card-body">
+
+          <!-- Top Mode Switcher & Refresh -->
+          <div class="vid-top-bar">
+            <div class="vid-mode-switcher">
+              <button class="vid-mode-btn active" id="btnRegularMode" type="button" onclick="switchVideoMode('regular')">
+                📖 Regular Mode (Textbook)
+              </button>
+              <button class="vid-mode-btn" id="btnRecordedMode" type="button" onclick="switchVideoMode('recorded')">
+                📅 Recorded Video Mode (Day-Wise)
+              </button>
+            </div>
+
+            <button class="btn btn-yellow btn-sm" type="button" onclick="loadVideos()">🔄 Refresh Videos</button>
+          </div>
+
+          <div class="vid-workspace half-view" id="vidWorkspace">
+
+            <!-- Video Player Panel -->
+            <div class="vid-player-panel">
+              <div class="vid-player-header">
+                <strong>Video Player</strong>
+                <div class="vid-player-controls">
+                  <button class="vid-size-btn active" id="btnHalf" type="button" onclick="setVideoPlayerSize('half')">Half (50%)</button>
+                  <button class="vid-size-btn" id="btnFull" type="button" onclick="setVideoPlayerSize('full')">Full (100%)</button>
+                  <button class="vid-size-btn" type="button" onclick="openVideoFullscreen()">Fullscreen</button>
+                  <a class="vid-size-btn" id="externalLinkBtn" href="#" target="_blank" rel="noopener" style="display:none;">Open on YouTube</a>
+                </div>
+              </div>
+
+              <div class="vid-box" id="videoBox">
+                <div class="vid-placeholder" id="vidPlaceholder">
+                  <h3>Welcome to Shikshya Sathi</h3>
+                  <p style="margin-top:6px; color:#fff; font-size:0.88rem;">Select any class video from the list to start watching.</p>
+                </div>
+                <iframe
+                  id="ytPlayer"
+                  style="display:none;"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen>
+                </iframe>
+              </div>
+
+              <div class="vid-now-playing" id="nowPlayingInfo">
+                <h3 id="npTitle">No video selected</h3>
+                <div class="vid-meta-badges" id="npMeta"></div>
+              </div>
+            </div>
+
+            <!-- Video Browser Panel -->
+            <div class="vid-content-panel">
+
+              <!-- Mode 1: Regular Textbook Filters -->
+              <div id="regularFilters" class="vid-filter-bar">
+                <div class="vid-filter-group">
+                  <label>Class</label>
+                  <select id="regClass" onchange="populateVideoSubjectFilter(); renderVideoContent();"></select>
+                </div>
+                <div class="vid-filter-group">
+                  <label>Subject</label>
+                  <select id="regSubject" onchange="populateVideoSectionFilter(); renderVideoContent();"></select>
+                </div>
+                <div class="vid-filter-group">
+                  <label>Section</label>
+                  <select id="regSection" onchange="renderVideoContent();"></select>
+                </div>
+                <div class="vid-filter-group">
+                  <label>Search Unit / Chapter</label>
+                  <input type="text" id="regSearch" placeholder="Type unit or chapter..." oninput="renderVideoContent()">
+                </div>
+              </div>
+
+              <!-- Mode 2: Recorded Day-Wise Filters -->
+              <div id="recordedFilters" style="display:none;">
+                <div class="vid-filter-bar">
+                  <div class="vid-filter-group">
+                    <label>Class</label>
+                    <select id="recClass" onchange="renderVideoContent();"></select>
+                  </div>
+                  <div class="vid-filter-group">
+                    <label>Subject (Optional)</label>
+                    <select id="recSubject" onchange="renderVideoContent();"></select>
+                  </div>
+                  <div class="vid-filter-group">
+                    <label>Filter by Date</label>
+                    <input type="date" id="recDatePicker" onchange="onCustomVideoDateChange()" oninput="onCustomVideoDateChange()">
+                  </div>
+                </div>
+
+                <div class="vid-day-pills" id="dayPills">
+                  <button class="vid-day-pill active" type="button" data-day="all" onclick="setVideoDayFilter('all')">All Days</button>
+                  <button class="vid-day-pill" type="button" data-day="0" onclick="setVideoDayFilter('0')">Today's</button>
+                  <button class="vid-day-pill" type="button" data-day="1" onclick="setVideoDayFilter('1')">Yesterday's</button>
+                  <button class="vid-day-pill" type="button" data-day="2" onclick="setVideoDayFilter('2')">2 Days Ago</button>
+                  <button class="vid-day-pill" type="button" data-day="3" onclick="setVideoDayFilter('3')">3 Days Ago</button>
+                  <button class="vid-day-pill" type="button" data-day="older" onclick="setVideoDayFilter('older')">Older</button>
+                </div>
+              </div>
+
+              <div id="videoListContainer">
+                <div class="vid-status-msg">Loading videos from Shikshya Sathi Server...</div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5 / DIV 5: REFER & EARN (WHATSAPP TO 9768006667) -->
+      <div id="div5-refer" class="portal-div card hidden">
+        <div class="card-header">
+          <h2>🎁 5. Refer a Friend &amp; Earn Rewards</h2>
           <p>साथीलाई जोड्नुहोस् र WhatsApp (9768006667) मा Request पठाउनुहोस्</p>
         </div>
         <div class="card-body">
@@ -1249,10 +1571,9 @@
     </section>
   </main>
 
-  <!-- Enhanced View-Only Preview Modal (Phone & Laptop Friendly, No Download) -->
+  <!-- Enhanced View-Only Preview Modal (For Notes) -->
   <div class="modal-backdrop" id="previewModal" oncontextmenu="return false;" onclick="if(event.target===this && !viewerState.locked) closePreview()">
     <div class="modal" id="previewModalBox">
-      <!-- Top Bar -->
       <div class="modal-head" id="viewerTopBar">
         <div class="modal-title-wrap">
           <h3 id="modalTitle">Preview</h3>
@@ -1267,7 +1588,6 @@
         </div>
       </div>
 
-      <!-- Main Viewer Stage -->
       <div class="viewer-stage-outer" id="viewerStageOuter">
         <div class="viewer-viewport" id="viewerViewport">
           <div class="frame-scroll-box" id="frameScrollBox">
@@ -1278,26 +1598,21 @@
           </div>
         </div>
 
-        <!-- Subtle Anti-Leak Watermark -->
         <div class="viewer-watermark" id="viewerWatermark">
           <span id="watermarkText">SHIKSHA SATHI • VIEW ONLY</span>
         </div>
 
-        <!-- Touch/Scroll Lock Overlay -->
         <div class="lock-touch-shield" id="lockTouchShield" onclick="showViewerToast('🔒 Screen Locked — Tap Unlock to interact')"></div>
 
-        <!-- Lock Status Pill -->
         <div class="lock-pill-banner" id="lockPillBanner">
           <span>🔒 Screen Locked</span>
           <button class="v-btn v-btn-accent" type="button" onclick="toggleViewerLock()" style="padding:3px 9px; font-size:0.75rem;">🔓 Unlock</button>
         </div>
 
-        <!-- Floating Unhide / Unlock Button (Visible when controls are hidden or locked) -->
         <button class="floating-restore-controls" id="floatingRestoreBtn" type="button" onclick="restoreFromFloating()">
           👁️ Show Controls
         </button>
 
-        <!-- Quick File List Drawer -->
         <div class="file-drawer" id="fileDrawer">
           <div class="file-drawer-head">
             <span>📚 Skip / Jump to File</span>
@@ -1306,26 +1621,21 @@
           <div class="file-drawer-list" id="fileDrawerList"></div>
         </div>
 
-        <!-- Toast -->
         <div class="viewer-toast" id="viewerToast"></div>
       </div>
 
-      <!-- Bottom Control Bar -->
       <div class="viewer-bottom-bar" id="viewerBottomBar">
-        <!-- Skip Prev / Next -->
         <div class="ctrl-group">
           <button class="v-btn" type="button" id="prevFileBtn" onclick="skipFile(-1)" title="Previous Note (Left Arrow)">⏮ Prev</button>
           <button class="v-btn" type="button" id="nextFileBtn" onclick="skipFile(1)" title="Next Note (Right Arrow)">Next ⏭</button>
         </div>
 
-        <!-- Zoom Controls -->
         <div class="ctrl-group">
           <button class="v-btn" type="button" onclick="adjustZoom(-0.2)" title="Zoom Out (-)">➖</button>
           <span class="zoom-readout" id="zoomReadout" onclick="resetZoom()" title="Reset Zoom (0)">100%</span>
           <button class="v-btn" type="button" onclick="adjustZoom(0.2)" title="Zoom In (+)">➕</button>
         </div>
 
-        <!-- View Modes, Rotate, Lock, Hide -->
         <div class="ctrl-group">
           <button class="v-btn" type="button" id="viewModeBtn" onclick="cycleViewMode()" title="Switch View Mode (Page / Slide / Night)">📖 Standard</button>
           <button class="v-btn" type="button" id="rotateBtn" onclick="rotateViewer()" title="Rotate 90° (Shortcut: R)">🔄 0°</button>
@@ -1341,6 +1651,7 @@
     // =========================================================================
     const STUDENT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxhF3_4rdDKaZ1zPO3K9ptvsoqI_6wZTub103kjH6hxUZaCVS2iLIXWLlb4Yk9kU4woiQ/exec";
     const NOTES_SCRIPT_URL   = "https://script.google.com/macros/s/AKfycbz-04FSW6uJgAz3vfdg4x6YAchv5Zan8-yOkvlpaKxCmnnA79WigxfBmsMQXTkRRTgk-A/exec";
+    const VIDEO_SCRIPT_URL   = "https://script.google.com/macros/s/AKfycbyTASQVCz4_j841HPk9SS1ApUHX0uVZ6-YbXluIEnYsiBvLf1TqJLp-n02ElqT8J3VpCg/exec";
 
     // WhatsApp target: 9768006667 (Nepal country code 977)
     const ADMIN_WHATSAPP_DISPLAY = "9768006667";
@@ -1493,6 +1804,17 @@
       notesState.subjectName = "";
       notesState.unitName = "";
       notesState.chapterName = "";
+
+      // Stop playing video on logout
+      const yt = document.getElementById("ytPlayer");
+      yt.src = "";
+      yt.style.display = "none";
+      document.getElementById("vidPlaceholder").style.display = "flex";
+      document.getElementById("externalLinkBtn").style.display = "none";
+      document.getElementById("npTitle").textContent = "No video selected";
+      document.getElementById("npMeta").innerHTML = "";
+      currentlyPlayingVideoKey = "";
+
       document.getElementById("portalSection").classList.add("hidden");
       document.getElementById("topbarUser").classList.add("hidden");
       document.getElementById("loginSection").classList.remove("hidden");
@@ -1500,7 +1822,7 @@
     });
 
     // =========================================================================
-    // 4-TAB PORTAL CONTROLLER
+    // 5-TAB PORTAL CONTROLLER
     // =========================================================================
     function openPortal() {
       document.getElementById("loginSection").classList.add("hidden");
@@ -1511,7 +1833,8 @@
       renderDiv1Profile();
       initDiv2Notes();
       renderDiv3IdCard();
-      renderDiv4Refer();
+      initDiv4Videos();
+      renderDiv5Refer();
       activateTab("div1-profile");
     }
 
@@ -1607,14 +1930,13 @@
 
       if (!sClass) {
         renderNotesBreadcrumbs();
-        area.innerHTML = `<div class="status-box">⚠️ तपाईंको  कक्षा (Class) उल्लेख गरिएको छैन। कृपया फारम अपडेट गर्नुहोस्।</div>`;
+        area.innerHTML = `<div class="status-box">⚠️ तपाईंको कक्षा (Class) उल्लेख गरिएको छैन। कृपया फारम अपडेट गर्नुहोस्।</div>`;
         return;
       }
 
       area.innerHTML = `<div class="status-box"><div class="spinner"></div><p>Loading your class notes...</p></div>`;
 
       try {
-        // Resolve the student's exact class folder silently (other classes are never displayed)
         const res = await fetch(NOTES_SCRIPT_URL);
         const data = await res.json();
         if (!data.success) throw new Error(data.error || "Unable to fetch notes.");
@@ -1649,7 +1971,6 @@
         return;
       }
 
-      // Strictly lock to the student's class only
       notesState.className = notesState.lockedClassFolder;
 
       renderNotesBreadcrumbs();
@@ -1691,7 +2012,6 @@
         return;
       }
 
-      // Root breadcrumb starts at the student's own class only
       const parts = [{ label: `🎓 ${notesState.lockedClassFolder}`, sub: "", unit: "", ch: "" }];
       if (notesState.subjectName) parts.push({ label: notesState.subjectName, sub: notesState.subjectName, unit: "", ch: "" });
       if (notesState.unitName) parts.push({ label: notesState.unitName, sub: notesState.subjectName, unit: notesState.unitName, ch: "" });
@@ -1837,14 +2157,14 @@
     }
 
     // =========================================================================
-    // ENHANCED VIEW-ONLY READER (FULLSCREEN, ZOOM, LOCK, HIDE, SKIP, MODES)
+    // ENHANCED VIEW-ONLY READER (FOR NOTES)
     // =========================================================================
     const viewerState = {
       isOpen: false,
       fileIndex: -1,
       zoom: 1,
       rotation: 0,
-      viewMode: "standard", // standard | page | slide | night
+      viewMode: "standard",
       locked: false,
       controlsHidden: false,
       expandedFallback: false,
@@ -1922,7 +2242,6 @@
       document.getElementById("modalTitle").textContent = name;
       document.getElementById("previewFrame").src = previewUrl;
 
-      // Student watermark stamp
       const wmText = currentStudent
         ? `${currentStudent.fullName || "STUDENT"} • ${currentStudent.studentId || ""} • VIEW ONLY`
         : "SHIKSHA SATHI • VIEW ONLY";
@@ -2082,7 +2401,6 @@
           previewModalEl.classList.remove("is-expanded");
         }
       } catch (err) {
-        // Fallback for iOS / restricted mobile browsers
         viewerState.expandedFallback = !viewerState.expandedFallback;
         previewModalEl.classList.toggle("is-expanded", viewerState.expandedFallback);
       }
@@ -2146,14 +2464,12 @@
       `).join("");
     }
 
-    // Laptop Ctrl + Mouse Wheel Zoom inside viewer
     viewerViewport.addEventListener("wheel", (e) => {
       if (!viewerState.isOpen || !e.ctrlKey) return;
       e.preventDefault();
       adjustZoom(e.deltaY < 0 ? 0.15 : -0.15);
     }, { passive: false });
 
-    // Keyboard shortcuts + Anti-download / Anti-copy protection
     document.addEventListener("keydown", (e) => {
       if (!viewerState.isOpen) {
         if (e.key === "Escape") closePreview();
@@ -2162,7 +2478,6 @@
 
       const key = e.key.toLowerCase();
 
-      // Block Save, Print, View Source, Copy
       if ((e.ctrlKey || e.metaKey) && ["s", "p", "u", "c"].includes(key)) {
         e.preventDefault();
         showViewerToast("🔒 View Only: Download & copy are disabled");
@@ -2322,9 +2637,415 @@
     });
 
     // =========================================================================
-    // TAB 4: REFER & EARN (FORMATTED WHATSAPP REQUEST -> 9768006667)
+    // TAB 4: CLASS VIDEOS (REGULAR MODE & RECORDED DAY-WISE MODE)
     // =========================================================================
-    function renderDiv4Refer() {
+    function getLocalTodayYYYYMMDD() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    const DEFAULT_TODAY_DATE = getLocalTodayYYYYMMDD();
+
+    function normalizeVideoDate(raw) {
+      if (!raw) return "";
+      const str = String(raw).trim();
+
+      let match = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (match) {
+        return `${match[1]}-${match[2].padStart(2, "0")}-${match[3].padStart(2, "0")}`;
+      }
+
+      match = str.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+      if (match) {
+        const p1 = Number(match[1]);
+        const p2 = Number(match[2]);
+        const year = match[3];
+        let month, day;
+        if (p1 > 12) { day = p1; month = p2; }
+        else { month = p1; day = p2; }
+        return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+      }
+
+      const parsed = new Date(str);
+      if (!isNaN(parsed.getTime())) {
+        return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, "0")}-${String(parsed.getDate()).padStart(2, "0")}`;
+      }
+      return str;
+    }
+
+    let allVideos = [];
+    let currentVideoMode = "regular";
+    let selectedDayFilter = "all";
+    let currentlyPlayingVideoKey = "";
+
+    function parseVideoUrls(input) {
+      if (!input) return { embedUrl: "", watchUrl: "" };
+      let str = input.trim();
+
+      const srcMatch = str.match(/src=["']([^"']+)["']/i);
+      if (srcMatch && srcMatch[1]) str = srcMatch[1];
+
+      const ytMatch = str.match(/(?:(?:youtube\.com|youtube-nocookie\.com)\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
+      if (ytMatch && ytMatch[1]) {
+        return {
+          embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0&playsinline=1`,
+          watchUrl: `https://www.youtube.com/watch?v=${ytMatch[1]}`
+        };
+      }
+
+      const driveMatch = str.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+      if (driveMatch && driveMatch[1]) {
+        return {
+          embedUrl: `https://drive.google.com/file/d/${driveMatch[1]}/preview`,
+          watchUrl: `https://drive.google.com/file/d/${driveMatch[1]}/view`
+        };
+      }
+
+      return { embedUrl: str, watchUrl: str };
+    }
+
+    function getVideoDaysAgo(cleanDate) {
+      if (!cleanDate) return null;
+      const vParts = cleanDate.split("-");
+      const tParts = DEFAULT_TODAY_DATE.split("-");
+      if (vParts.length !== 3) return null;
+
+      const videoDate = new Date(Number(vParts[0]), Number(vParts[1]) - 1, Number(vParts[2]));
+      const todayDate = new Date(Number(tParts[0]), Number(tParts[1]) - 1, Number(tParts[2]));
+      return Math.round((todayDate - videoDate) / (1000 * 60 * 60 * 24));
+    }
+
+    function getVideoDayLabel(daysAgo, cleanDate) {
+      if (daysAgo === 0) return `Today's Classes (${cleanDate})`;
+      if (daysAgo === 1) return `Yesterday's Classes (${cleanDate})`;
+      if (daysAgo === 2) return `2 Days Ago (${cleanDate})`;
+      if (daysAgo === 3) return `3 Days Ago (${cleanDate})`;
+      if (daysAgo > 3) return `${daysAgo} Days Ago (${cleanDate})`;
+      if (daysAgo < 0) return `Upcoming / Scheduled (${cleanDate})`;
+      return `Date: ${cleanDate || "Unspecified"}`;
+    }
+
+    async function initDiv4Videos() {
+      await loadVideos();
+    }
+
+    async function loadVideos() {
+      const container = document.getElementById("videoListContainer");
+      container.innerHTML = `<div class="vid-status-msg">Loading videos from Shikshya Sathi Server...</div>`;
+
+      try {
+        const res = await fetch(VIDEO_SCRIPT_URL);
+        const json = await res.json();
+        if (json.status === "success") {
+          allVideos = (json.data || []).map((v) => ({
+            ...v,
+            cleanDate: normalizeVideoDate(v.date)
+          }));
+          initVideoFilters();
+          renderVideoContent();
+        } else {
+          container.innerHTML = `<div class="vid-status-msg">Error: ${escapeHtml(json.message)}</div>`;
+        }
+      } catch (err) {
+        container.innerHTML = `<div class="vid-status-msg">Could not load videos. Check Apps Script connection.</div>`;
+      }
+    }
+
+    function uniqueVideoValues(arr, key) {
+      return [...new Set(arr.map((item) => item[key]).filter(Boolean))];
+    }
+
+    function fillVideoSelect(selectId, values, defaultLabel) {
+      const sel = document.getElementById(selectId);
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">${defaultLabel}</option>`;
+      values.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v;
+        opt.textContent = v;
+        sel.appendChild(opt);
+      });
+      if (values.includes(prev)) sel.value = prev;
+    }
+
+    function findMatchingStudentClass(classes) {
+      if (!currentStudent || !currentStudent.studentClass) return "";
+      const sClass = String(currentStudent.studentClass).trim();
+      const sNum = extractClassNumber(sClass);
+      const exact = classes.find((c) => c.toLowerCase() === sClass.toLowerCase());
+      if (exact) return exact;
+      if (sNum) {
+        const numMatch = classes.find((c) => extractClassNumber(c) === sNum);
+        if (numMatch) return numMatch;
+      }
+      return "";
+    }
+
+    function initVideoFilters() {
+      const classes = uniqueVideoValues(allVideos, "className");
+      fillVideoSelect("regClass", classes, "All Classes");
+      fillVideoSelect("recClass", classes, "All Classes");
+      fillVideoSelect("recSubject", uniqueVideoValues(allVideos, "subject"), "All Subjects");
+
+      // Auto-select logged-in student's class if found in videos list
+      const matchedCls = findMatchingStudentClass(classes);
+      if (matchedCls) {
+        if (!document.getElementById("regClass").value) document.getElementById("regClass").value = matchedCls;
+        if (!document.getElementById("recClass").value) document.getElementById("recClass").value = matchedCls;
+      }
+
+      populateVideoSubjectFilter();
+    }
+
+    function populateVideoSubjectFilter() {
+      const cls = document.getElementById("regClass").value;
+      const filtered = cls ? allVideos.filter((v) => v.className === cls) : allVideos;
+      fillVideoSelect("regSubject", uniqueVideoValues(filtered, "subject"), "All Subjects");
+      populateVideoSectionFilter();
+    }
+
+    function populateVideoSectionFilter() {
+      const cls = document.getElementById("regClass").value;
+      const subj = document.getElementById("regSubject").value;
+      let filtered = allVideos;
+      if (cls) filtered = filtered.filter((v) => v.className === cls);
+      if (subj) filtered = filtered.filter((v) => v.subject === subj);
+      fillVideoSelect("regSection", uniqueVideoValues(filtered, "section"), "All Sections");
+    }
+
+    function switchVideoMode(mode) {
+      currentVideoMode = mode;
+      document.getElementById("btnRegularMode").classList.toggle("active", mode === "regular");
+      document.getElementById("btnRecordedMode").classList.toggle("active", mode === "recorded");
+      document.getElementById("regularFilters").style.display = mode === "regular" ? "grid" : "none";
+      document.getElementById("recordedFilters").style.display = mode === "recorded" ? "block" : "none";
+      renderVideoContent();
+    }
+
+    function setVideoDayFilter(val) {
+      selectedDayFilter = val;
+      document.getElementById("recDatePicker").value = "";
+      updateVideoDayPills();
+      renderVideoContent();
+    }
+
+    function onCustomVideoDateChange() {
+      const val = document.getElementById("recDatePicker").value;
+      selectedDayFilter = val ? "custom" : "all";
+      updateVideoDayPills();
+      renderVideoContent();
+    }
+
+    function updateVideoDayPills() {
+      document.querySelectorAll("#dayPills .vid-day-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.day === selectedDayFilter);
+      });
+    }
+
+    function setVideoPlayerSize(size) {
+      const ws = document.getElementById("vidWorkspace");
+      ws.classList.remove("half-view", "full-view");
+      ws.classList.add(size === "full" ? "full-view" : "half-view");
+      document.getElementById("btnHalf").classList.toggle("active", size === "half");
+      document.getElementById("btnFull").classList.toggle("active", size === "full");
+    }
+
+    function openVideoFullscreen() {
+      const box = document.getElementById("videoBox");
+      if (box.requestFullscreen) box.requestFullscreen();
+      else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
+    }
+
+    function playVideo(video) {
+      const { embedUrl, watchUrl } = parseVideoUrls(video.videoLink);
+      const iframe = document.getElementById("ytPlayer");
+      const placeholder = document.getElementById("vidPlaceholder");
+      const extBtn = document.getElementById("externalLinkBtn");
+
+      if (!embedUrl) {
+        alert("Invalid video link!");
+        return;
+      }
+
+      currentlyPlayingVideoKey = video.rowNumber || (video.videoLink + video.videoName);
+      placeholder.style.display = "none";
+      iframe.style.display = "block";
+      iframe.src = "";
+      setTimeout(() => { iframe.src = embedUrl; }, 30);
+
+      extBtn.href = watchUrl;
+      extBtn.style.display = "inline-block";
+
+      document.getElementById("npTitle").textContent = video.videoName || "Untitled Video";
+      document.getElementById("npMeta").innerHTML = `
+        ${video.className ? `<span class="vid-badge">Class: ${escapeHtml(video.className)}</span>` : ""}
+        ${video.subject ? `<span class="vid-badge yellow">${escapeHtml(video.subject)}</span>` : ""}
+        ${video.section ? `<span class="vid-badge">Sec: ${escapeHtml(video.section)}</span>` : ""}
+        ${video.unit ? `<span class="vid-badge yellow">${escapeHtml(video.unit)}</span>` : ""}
+        ${video.chapter ? `<span class="vid-badge">${escapeHtml(video.chapter)}</span>` : ""}
+        ${video.cleanDate ? `<span class="vid-badge yellow">Date: ${escapeHtml(video.cleanDate)}</span>` : ""}
+      `;
+
+      renderVideoContent();
+    }
+
+    function renderVideoContent() {
+      const container = document.getElementById("videoListContainer");
+      container.innerHTML = "";
+
+      if (allVideos.length === 0) {
+        container.innerHTML = `<div class="vid-status-msg">No videos uploaded yet.</div>`;
+        return;
+      }
+
+      if (currentVideoMode === "regular") {
+        renderRegularTextbookVideos(container);
+      } else {
+        renderRecordedDayVideos(container);
+      }
+    }
+
+    function renderRegularTextbookVideos(container) {
+      const cls = document.getElementById("regClass").value;
+      const subj = document.getElementById("regSubject").value;
+      const sec = document.getElementById("regSection").value;
+      const search = document.getElementById("regSearch").value.toLowerCase().trim();
+
+      const filtered = allVideos.filter((v) => {
+        if (cls && v.className !== cls) return false;
+        if (subj && v.subject !== subj) return false;
+        if (sec && v.section !== sec) return false;
+        if (search) {
+          const text = `${v.unit} ${v.chapter} ${v.videoName} ${v.subject}`.toLowerCase();
+          if (!text.includes(search)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="vid-status-msg">No textbook videos found for this selection.</div>`;
+        return;
+      }
+
+      const unitsMap = {};
+      filtered.forEach((v) => {
+        const unitKey = `${v.className || "General"} • ${v.subject || "Subject"}${v.unit ? ` — ${v.unit}` : ""}`;
+        const chapKey = v.chapter || "";
+        if (!unitsMap[unitKey]) unitsMap[unitKey] = {};
+        if (!unitsMap[unitKey][chapKey]) unitsMap[unitKey][chapKey] = [];
+        unitsMap[unitKey][chapKey].push(v);
+      });
+
+      Object.keys(unitsMap).forEach((unitKey) => {
+        const block = document.createElement("div");
+        block.className = "vid-group-block";
+
+        const title = document.createElement("div");
+        title.className = "vid-group-title";
+        title.textContent = unitKey;
+        block.appendChild(title);
+
+        const chapters = unitsMap[unitKey];
+        Object.keys(chapters).forEach((chapKey) => {
+          if (chapKey) {
+            const chapDiv = document.createElement("div");
+            chapDiv.className = "vid-chapter-subheader";
+            chapDiv.textContent = `Chapter: ${chapKey}`;
+            block.appendChild(chapDiv);
+          }
+
+          chapters[chapKey].forEach((v) => {
+            block.appendChild(createVideoItemElement(v));
+          });
+        });
+
+        container.appendChild(block);
+      });
+    }
+
+    function renderRecordedDayVideos(container) {
+      const cls = document.getElementById("recClass").value;
+      const subj = document.getElementById("recSubject").value;
+      const customDate = document.getElementById("recDatePicker").value;
+
+      let filtered = allVideos.filter((v) => {
+        if (cls && v.className !== cls) return false;
+        if (subj && v.subject !== subj) return false;
+
+        const daysAgo = getVideoDaysAgo(v.cleanDate);
+
+        if (selectedDayFilter === "custom" && customDate) {
+          return v.cleanDate === customDate;
+        } else if (["0", "1", "2", "3"].includes(selectedDayFilter)) {
+          return daysAgo === Number(selectedDayFilter);
+        } else if (selectedDayFilter === "older") {
+          return daysAgo > 3;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => (b.cleanDate || "").localeCompare(a.cleanDate || ""));
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="vid-status-msg">No recorded online classes found for this date/filter.</div>`;
+        return;
+      }
+
+      const dayGroups = {};
+      filtered.forEach((v) => {
+        const daysAgo = getVideoDaysAgo(v.cleanDate);
+        const label = getVideoDayLabel(daysAgo, v.cleanDate);
+        if (!dayGroups[label]) dayGroups[label] = [];
+        dayGroups[label].push(v);
+      });
+
+      Object.keys(dayGroups).forEach((label) => {
+        const block = document.createElement("div");
+        block.className = "vid-group-block";
+
+        const title = document.createElement("div");
+        title.className = "vid-group-title";
+        title.textContent = label;
+        block.appendChild(title);
+
+        dayGroups[label].forEach((v) => {
+          block.appendChild(createVideoItemElement(v));
+        });
+
+        container.appendChild(block);
+      });
+    }
+
+    function createVideoItemElement(v) {
+      const item = document.createElement("div");
+      const key = v.rowNumber || (v.videoLink + v.videoName);
+      const isPlaying = currentlyPlayingVideoKey === key;
+      item.className = "vid-item" + (isPlaying ? " playing" : "");
+      item.onclick = () => playVideo(v);
+
+      item.innerHTML = `
+        <div>
+          <div class="vid-item-title">${escapeHtml(v.videoName || "Class Video")}</div>
+          <div class="vid-item-sub">
+            Class: <b>${escapeHtml(v.className)}</b> | Subject: <b>${escapeHtml(v.subject)}</b>
+            ${v.section ? `| Sec: ${escapeHtml(v.section)}` : ""}
+            ${v.unit ? `| ${escapeHtml(v.unit)}` : ""}
+            ${v.chapter ? `| ${escapeHtml(v.chapter)}` : ""}
+            ${v.cleanDate ? `| ${escapeHtml(v.cleanDate)}` : ""}
+          </div>
+        </div>
+        <button type="button" class="vid-play-btn">${isPlaying ? "Playing" : "Watch"}</button>
+      `;
+      return item;
+    }
+
+    // =========================================================================
+    // TAB 5: REFER & EARN (FORMATTED WHATSAPP REQUEST -> 9768006667)
+    // =========================================================================
+    function renderDiv5Refer() {
       document.getElementById("refYourName").value = currentStudent.fullName || "";
       document.getElementById("refYourPhone").value = currentStudent.phoneNo || "";
       document.getElementById("referSuccessBox").classList.add("hidden");
@@ -2404,7 +3125,6 @@
       const formattedMsg = buildWhatsAppRequestMessage(record);
       const waUrl = `https://wa.me/${ADMIN_WHATSAPP_WA}?text=${encodeURIComponent(formattedMsg)}`;
 
-      // Open WhatsApp automatically with the formatted request
       window.open(waUrl, "_blank", "noopener");
 
       const successBox = document.getElementById("referSuccessBox");

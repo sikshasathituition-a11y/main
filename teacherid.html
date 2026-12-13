@@ -235,13 +235,13 @@
 
     .main-tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
       margin-bottom: 20px;
     }
     .main-tab-btn {
-      padding: 12px 14px;
-      font-size: 14px;
+      padding: 12px 10px;
+      font-size: 13.5px;
       font-weight: 800;
       border: 2px solid var(--red);
       border-radius: 8px;
@@ -765,7 +765,34 @@
 
     .idc-name-block { text-align: center; padding: 8px 14px 4px; }
     .idc-name { font-size: 17px; font-weight: 800; color: #991B1B; text-transform: uppercase; line-height: 1.2; }
-    .idc-role { display: inline-block; margin-top: 4px; background: #FEF08A; color: #7F1D1D; border: 1px solid #EAB308; font-size: 11.5px; font-weight: 700; padding: 2px 10px; border-radius: 4px; }
+    .idc-subjects-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .idc-subject-pill {
+      display: inline-block;
+      background: #FEF08A;
+      color: #7F1D1D;
+      border: 1px solid #EAB308;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+    .idc-role {
+      display: inline-block;
+      margin-top: 4px;
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 4px;
+    }
 
     .idc-details { padding: 8px 16px 10px; font-size: 12px; }
     .idc-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #FECACA; padding: 4px 0; gap: 8px; }
@@ -1015,6 +1042,187 @@
       gap: 10px;
     }
 
+    /* =======================================================
+       MODULE 6: GIVE HOMEWORK PORTAL (SCOPED .hw-wrap)
+       ======================================================= */
+    .hw-wrap {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .hw-wrap .hw-header {
+      background: linear-gradient(135deg, #991b1b, #dc2626);
+      color: #fff;
+      padding: 18px 22px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      border-bottom: 5px solid #facc15;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hw-wrap .hw-header h2 { color: #fef08a; font-size: 1.3rem; margin-bottom: 3px; }
+    .hw-wrap .hw-header p { font-size: 0.88rem; opacity: 0.95; }
+    .hw-wrap .hw-card {
+      background: #ffffff;
+      border: 1.5px solid #fde68a;
+      border-top: 4px solid #dc2626;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(234, 179, 8, 0.08);
+    }
+    .hw-wrap .hw-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid #fef3c7;
+    }
+    .hw-wrap .hw-card-head h3 { color: #991b1b; font-size: 1.05rem; font-weight: 800; }
+    .hw-wrap .hw-subnote { font-size: 0.8rem; color: #64748b; margin-top: 2px; }
+    .hw-wrap .hw-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .hw-wrap .hw-field { margin-bottom: 14px; }
+    .hw-wrap label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #991b1b;
+      margin-bottom: 5px;
+    }
+    .hw-wrap input[type="text"],
+    .hw-wrap input[type="date"],
+    .hw-wrap select,
+    .hw-wrap textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #fcd34d;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fffdf5;
+      color: #1e293b;
+      outline: none;
+    }
+    .hw-wrap input:focus,
+    .hw-wrap select:focus,
+    .hw-wrap textarea:focus {
+      border-color: #dc2626;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+    .hw-wrap input[type="file"] {
+      width: 100%;
+      padding: 8px;
+      border: 1.5px dashed #f59e0b;
+      border-radius: 8px;
+      background: #fffbeb;
+      font-size: 0.88rem;
+      color: #475569;
+      cursor: pointer;
+    }
+    .hw-wrap .hw-access-pill {
+      background: #fef9c3;
+      color: #7f1d1d;
+      border: 1.5px solid #eab308;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .hw-wrap .hw-file-preview-name {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #7f1d1d;
+      background: #fef9c3;
+      border: 1px solid #fde68a;
+      padding: 5px 10px;
+      border-radius: 6px;
+      display: none;
+      word-break: break-word;
+    }
+    .hw-wrap .hw-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .hw-wrap .hw-status { font-size: 0.88rem; font-weight: 700; }
+    .hw-wrap .hw-status.ok { color: #15803d; }
+    .hw-wrap .hw-status.err { color: #b91c1c; }
+    .hw-wrap .hw-status.info { color: #b45309; }
+    .hw-wrap .hw-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #fef3c7;
+    }
+    .hw-wrap .hw-list-item:last-child { border-bottom: none; }
+    .hw-wrap .hw-badge-cls {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+    .hw-wrap .hw-badge-sub {
+      display: inline-block;
+      background: #fef08a;
+      color: #7f1d1d;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 5px;
+      margin-left: 4px;
+    }
+    .hw-wrap .hw-badge-mine {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-left: 4px;
+    }
+    .hw-wrap .hw-badge-ro {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .hw-wrap .hw-no-subject-box {
+      background: #fee2e2;
+      border: 1.5px solid #fca5a5;
+      color: #991b1b;
+      padding: 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
     .footer { text-align: center; font-size: 12px; color: var(--muted); padding: 20px; border-top: 1px solid var(--border); background: #fff; }
 
     /* =======================================================
@@ -1039,7 +1247,7 @@
 
   <div class="top-strip">
     <span>Shikshya Shathi Tuition Service — Pokhara, Nepal | Phone: 9768006667</span>
-    <span>Unified Online Teacher Portal (Class Links • Attendance • Notifications • Agreement • ID Card • Upload Notes)</span>
+    <span>Unified Online Teacher Portal (Class Links • Attendance • Notifications • Agreement • ID Card • Upload Notes • Give Homework)</span>
   </div>
 
   <header class="gov-header">
@@ -1053,7 +1261,7 @@
 
   <nav class="nav-bar">
     <span class="nav-badge">ALL-IN-ONE TEACHER DASHBOARD</span>
-    <span class="nav-note">Login with your Name, Phone Number, Password &amp; PIN to access Classes, Attendance, Notifications, Agreement, ID Card &amp; Upload Notes</span>
+    <span class="nav-note">Login with your Name, Phone Number, Password &amp; PIN to access Classes, Attendance, Notifications, Agreement, ID Card, Notes &amp; Homework</span>
   </nav>
 
   <main class="portal-container">
@@ -1239,6 +1447,7 @@
         <button type="button" class="main-tab-btn" id="navAgreementBtn" onclick="switchDashboardTab('agreement')">3. Profile &amp; Agreement</button>
         <button type="button" class="main-tab-btn" id="navIdCardBtn" onclick="switchDashboardTab('idcard')">4. Teacher ID Card</button>
         <button type="button" class="main-tab-btn" id="navNotesBtn" onclick="switchDashboardTab('notes')">5. Upload Notes</button>
+        <button type="button" class="main-tab-btn" id="navHomeworkBtn" onclick="switchDashboardTab('homework')">6. Give Homework</button>
       </div>
 
       <!-- ===================================================
@@ -1597,6 +1806,95 @@
         </div>
       </div>
 
+      <!-- ===================================================
+           TAB 6: GIVE HOMEWORK (SUBJECT-RESTRICTED, 10MB MAX, PPT/DOC/IMG, SELF-DELETE ONLY)
+           =================================================== -->
+      <div class="module-panel" id="modHomework">
+        <div class="hw-wrap">
+          <div class="hw-header">
+            <div>
+              <h2>📝 Give Homework Portal</h2>
+              <p>Upload daily homework strictly for your assigned subject. Only PPT, Doc (PDF/Word), and Image files up to 10 MB are allowed.</p>
+            </div>
+            <span class="nav-badge" id="hwTeacherBadge">Subject Access: —</span>
+          </div>
+
+          <div id="hwNoSubjectNotice" class="hw-no-subject-box" style="display:none;">
+            ⚠️ No teaching subject is assigned in your teacher profile yet. You cannot upload homework until Admin assigns your subject.
+          </div>
+
+          <!-- Upload Form Card -->
+          <div class="hw-card" id="hwFormCard">
+            <div class="hw-card-head">
+              <div>
+                <h3>Upload New Homework</h3>
+                <p class="hw-subnote">Allowed: Image (JPG, PNG, WEBP), Document (PDF, DOC, DOCX), and PPT (PPT, PPTX) • Max 10 MB • Your profile name is saved automatically.</p>
+              </div>
+              <span class="hw-access-pill" id="hwAccessPill">Assigned Subject: —</span>
+            </div>
+
+            <form id="hwUploadForm" onsubmit="hwHandleUpload(event)">
+              <div class="hw-grid-3">
+                <div>
+                  <label for="hw_class">Class *</label>
+                  <select id="hw_class" required>
+                    <option value="">Select Class</option>
+                    <option value="6">Class 6</option>
+                    <option value="7">Class 7</option>
+                    <option value="8">Class 8</option>
+                    <option value="9">Class 9</option>
+                    <option value="10">Class 10</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="hw_subject">Subject * (Profile Restricted)</label>
+                  <select id="hw_subject" required></select>
+                </div>
+
+                <div>
+                  <label for="hw_date">Date *</label>
+                  <input type="date" id="hw_date" required />
+                </div>
+              </div>
+
+              <div class="hw-field">
+                <label for="hw_title">Homework Title / Topic *</label>
+                <input type="text" id="hw_title" required placeholder="Example: Chapter 4 - Algebra Exercise 4.2" />
+              </div>
+
+              <div class="hw-field">
+                <label for="hw_desc">Instructions / Description (Optional)</label>
+                <textarea id="hw_desc" rows="2" placeholder="Enter instructions or notes for students..."></textarea>
+              </div>
+
+              <div class="hw-field">
+                <label for="hw_file">Attach File (PPT, PDF/Word Document, or Image — Max 10 MB)</label>
+                <input type="file" id="hw_file" onchange="hwValidateFileInput(this)" accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.ppt,.pptx" />
+                <div class="hw-file-preview-name" id="hwFilePreviewName"></div>
+              </div>
+
+              <div class="hw-actions">
+                <button type="submit" id="hwUploadBtn" class="btn-red">Upload Homework</button>
+                <span id="hwUploadStatus" class="hw-status"></span>
+              </div>
+            </form>
+          </div>
+
+          <!-- Uploaded Homework List (Subject Filtered; Self-Delete Only; No Edit) -->
+          <div class="hw-card">
+            <div class="hw-card-head">
+              <div>
+                <h3>Uploaded Homeworks (<span id="hwListSubjectLabel">My Subject</span>)</h3>
+                <p class="hw-subnote">You can only delete homework uploaded by you. Other entries are read-only and no editing is allowed.</p>
+              </div>
+              <button type="button" class="btn-yellow" style="padding:7px 14px; font-size:0.82rem;" onclick="hwLoadList()">🔄 Refresh List</button>
+            </div>
+            <div id="hwListContainer" style="font-size:0.9rem; color:#64748b;">Loading...</div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </main>
 
@@ -1626,6 +1924,7 @@
     const PROFILE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz2M1_pNmyrtmwD0pmnF3YyAuPAA9k_6ktRNQYolt0WsTVZbxsfAm0penvCQ3hfXOeEBA/exec";
     const CLASS_LINKS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbylgg9Yf3q9lWBvzlRPzjTai33aqfQTMquVEWXTw7AmT7UYRRk5UXM1PmayrOIj1ykH/exec";
     const NOTES_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-04FSW6uJgAz3vfdg4x6YAchv5Zan8-yOkvlpaKxCmnnA79WigxfBmsMQXTkRRTgk-A/exec";
+    const HW_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwdJtbwFsWiu6fMPPe577xXokm69TD__hFnHQAucIs7iG8PnzU72bmNiM-csXb8iQ4xA/exec";
     const NOTES_ADMIN_PASSWORD = "admin123"; // Must match ADMIN_PASSWORD in your Notes Code.gs
     const LOGO_URL = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizpQoT6kqBzpylWZrjpl2Zys8H_DQcD-zCVk6j4_yQ8VuXc-OutUu9dz-WIc7A2Mhn_6GTnbAFbOl0gsQ2JXA-taVQVMHp9OcFRZm3E4zekxxa-5VClLalqplkq559A-Qh62DXM4rPWllIGKVLpO44knHVhn192iTZ10s8_HpyvSyrTDY2rBumTMx1zQly/s320/ss.jpeg";
 
@@ -1633,6 +1932,14 @@
     let parsedAttendanceLinks = [];
     let activeAttFilter = "ALL";
     let notifPanelVisible = true;
+
+    // Split semicolon-separated subjects cleanly (e.g., "maths ; social" -> ["maths", "social"])
+    function parseSubjectsBySemicolon(raw) {
+      return String(raw || "")
+        .split(/\s*;\s*/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
 
     // =========================================================================
     // ENTRY VIEW SWITCHING (LOGIN vs NEW REGISTRATION)
@@ -1665,7 +1972,8 @@
         attendance: { btn: "navAttendanceBtn", panel: "modAttendance" },
         agreement: { btn: "navAgreementBtn", panel: "modAgreement" },
         idcard: { btn: "navIdCardBtn", panel: "modIdCard" },
-        notes: { btn: "navNotesBtn", panel: "modNotes" }
+        notes: { btn: "navNotesBtn", panel: "modNotes" },
+        homework: { btn: "navHomeworkBtn", panel: "modHomework" }
       };
       Object.values(map).forEach(({ btn, panel }) => {
         document.getElementById(btn).classList.remove("active");
@@ -1727,12 +2035,15 @@
       document.getElementById("portalEntryView").style.display = "none";
       document.getElementById("portalDashboard").style.display = "block";
 
+      const subjectList = parseSubjectsBySemicolon(t.subject);
+      const formattedSubjects = subjectList.length > 0 ? subjectList.join(", ") : valOrDash(t.subject);
+
       // Top Summary Bar
       document.getElementById("topTeacherName").textContent = valOrDash(t.name);
       document.getElementById("topTeacherPhone").textContent = valOrDash(t.phone);
       document.getElementById("topTeacherNo").textContent = valOrDash(t.teacher_no);
       document.getElementById("topTeacherId").textContent = valOrDash(t.teacher_id);
-      document.getElementById("topTeacherSubject").textContent = valOrDash(t.subject);
+      document.getElementById("topTeacherSubject").textContent = formattedSubjects;
 
       // Render Notifications (Col AH: teacher_warning)
       renderNotifications(t.teacher_warning);
@@ -1752,6 +2063,9 @@
       document.getElementById("notesTeacherBadge").textContent = "Teacher: " + (t.name || "Teacher");
       notesInit();
 
+      // Initialize Give Homework Portal (restricted to teacher's profile subject)
+      hwInitForTeacher(t);
+
       await clsEnsureInitialized();
       clsFindClasses();
     }
@@ -1770,6 +2084,7 @@
       notesClearSelectedFiles();
       notesCloseNameModal();
       closeAttendanceFrame();
+      hwResetOnLogout();
     }
 
     // =========================================================================
@@ -2061,6 +2376,9 @@
     }
 
     function renderTeacherRecord(t) {
+      const subjectList = parseSubjectsBySemicolon(t.subject);
+      const formattedSubjects = subjectList.length > 0 ? subjectList.join(", ") : valOrDash(t.subject);
+
       const fields = [
         ["Submission Date", t.date],
         ["Teacher No (Admin)", t.teacher_no],
@@ -2074,7 +2392,7 @@
         ["Phone No", t.phone],
         ["Email Address", t.email],
         ["Address", t.address],
-        ["Subject", t.subject],
+        ["Subject", formattedSubjects],
         ["Primary Subject", t.primary_subject],
         ["Highest Qualification", t.qualification],
         ["University / Institution", t.university],
@@ -2102,7 +2420,7 @@
         </div>
       `).join("");
 
-      const subjectText = `${valOrDash(t.subject)} (${valOrDash(t.primary_subject)})`;
+      const subjectText = `${formattedSubjects} (${valOrDash(t.primary_subject)})`;
       const bankText = `${valOrDash(t.bank_name)} | Holder: ${valOrDash(t.account_holder)} | A/C: ${valOrDash(t.account_number)}`;
       const displayId = t.teacher_id || t.teacher_no || "Pending";
 
@@ -2135,9 +2453,10 @@
       const initials = getInitials(t.name);
       const durationStr = formatDurationText(t);
       const teacherAddress = valOrDash(t.address);
+      const idCardSubjects = subjectList.length > 0 ? subjectList : ["Subject"];
       const roleLabel = t.employment_type
-        ? `${t.subject || "Subject"} — Online Teacher (${t.employment_type})`
-        : `${t.subject || "Subject"} — Online Teacher`;
+        ? `Online Teacher (${t.employment_type})`
+        : `Online Teacher`;
 
       document.getElementById("idCardContainer").innerHTML = `
         <div class="id-cards-wrapper">
@@ -2160,6 +2479,9 @@
 
               <div class="idc-name-block">
                 <div class="idc-name">${escapeHtml(valOrDash(t.name))}</div>
+                <div class="idc-subjects-wrap">
+                  ${idCardSubjects.map(sub => `<span class="idc-subject-pill">${escapeHtml(sub)}</span>`).join("")}
+                </div>
                 <div class="idc-role">${escapeHtml(roleLabel)}</div>
               </div>
 
@@ -2953,6 +3275,404 @@
       const el = document.getElementById(elId);
       el.className = `notes-status-log ${type}`;
       el.textContent = msg;
+    }
+
+    // =========================================================================
+    // MODULE 6: GIVE HOMEWORK (SUBJECT-RESTRICTED, 10MB MAX, PPT/DOC/IMG, SELF-DELETE ONLY)
+    // =========================================================================
+    const HW_ALLOWED_EXTS = ["jpg", "jpeg", "png", "webp", "pdf", "doc", "docx", "ppt", "pptx"];
+    const HW_MAX_BYTES = 10 * 1024 * 1024; // 10 MB
+
+    let hwAllowedSubjects = [];
+    let hwLoadedItems = [];
+
+    function hwNormalizeSubjectName(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      const lower = s.toLowerCase().replace(/\s+/g, " ");
+      if (["nepali"].includes(lower)) return "Nepali";
+      if (["english", "eng"].includes(lower)) return "English";
+      if (["math", "maths", "mathematics", "compulsory math", "compulsory maths", "compulsory mathematics", "c. math", "c.math"].includes(lower)) return "Mathematics";
+      if (["opt math", "opt. math", "opt.math", "optional math", "optional maths", "optional mathematics"].includes(lower)) return "Opt. Math";
+      if (["science", "general science", "compulsory science"].includes(lower)) return "Science";
+      if (["social", "social studies", "samajik"].includes(lower)) return "Social Studies";
+      if (["computer", "computer science", "cs"].includes(lower)) return "Computer";
+      if (["hpe", "moral", "hpe / moral", "health"].includes(lower)) return "HPE";
+      return s;
+    }
+
+    function hwSubjectComparisonKey(raw) {
+      return hwNormalizeSubjectName(raw).toLowerCase().replace(/[^a-z0-9]/g, "");
+    }
+
+    function hwGetAllowedSubjectsForTeacher(t) {
+      const source = (t && t.subject && String(t.subject).trim())
+        ? String(t.subject)
+        : ((t && t.primary_subject) ? String(t.primary_subject) : "");
+
+      if (!source.trim()) return [];
+
+      // Separate subjects by semicolon (e.g. "maths ; social" -> Maths + Social) as well as , / & |
+      const tokens = source.split(/[;,/&|]+/).map(x => hwNormalizeSubjectName(x)).filter(Boolean);
+      const unique = [];
+      const seenKeys = new Set();
+      tokens.forEach(tok => {
+        const key = hwSubjectComparisonKey(tok);
+        if (key && !seenKeys.has(key)) {
+          seenKeys.add(key);
+          unique.push(tok);
+        }
+      });
+      return unique;
+    }
+
+    function hwIsSubjectAllowed(subjectValue) {
+      const targetKey = hwSubjectComparisonKey(subjectValue);
+      if (!targetKey) return false;
+      return hwAllowedSubjects.some(s => hwSubjectComparisonKey(s) === targetKey);
+    }
+
+    function hwBuildTeacherFileName(originalName, teacherName) {
+      const cleanTeacher = String(teacherName || "").trim().replace(/[\\/:*?"<>|]/g, "-");
+      const cleanOrig = String(originalName || "").trim();
+      if (!cleanOrig) return "";
+      const dotIdx = cleanOrig.lastIndexOf(".");
+      const base = dotIdx > 0 ? cleanOrig.slice(0, dotIdx) : cleanOrig;
+      const ext = dotIdx > 0 ? cleanOrig.slice(dotIdx) : "";
+      if (!cleanTeacher) return cleanOrig;
+      const suffix = `by ${cleanTeacher}`;
+      if (base.toLowerCase().endsWith(suffix.toLowerCase())) {
+        return `${base}${ext}`;
+      }
+      return `${base} ${suffix}${ext}`;
+    }
+
+    function hwIsOwnedByCurrentTeacher(item) {
+      if (!currentTeacher || !currentTeacher.name) return false;
+      const teacherName = currentTeacher.name.trim().toLowerCase();
+      if (!teacherName) return false;
+
+      // 1. Check uploaded document filename ("... by <Teacher Name>.ext")
+      const fName = String(item.fileName || "").trim();
+      if (fName) {
+        const dotIdx = fName.lastIndexOf(".");
+        const base = (dotIdx > 0 ? fName.slice(0, dotIdx) : fName).trim().toLowerCase();
+        if (base.endsWith("by " + teacherName)) return true;
+      }
+
+      // 2. Check description signature if returned by backend
+      const desc = String(item.description || "").toLowerCase();
+      if (desc.includes("uploaded by: " + teacherName)) return true;
+
+      // 3. Check title signature (used when uploaded without a file)
+      const title = String(item.title || "").trim().toLowerCase();
+      if (title.endsWith("(by " + teacherName + ")")) return true;
+
+      return false;
+    }
+
+    function hwInitForTeacher(t) {
+      hwAllowedSubjects = hwGetAllowedSubjectsForTeacher(t);
+
+      const today = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kathmandu",
+        year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date());
+      document.getElementById("hw_date").value = today;
+
+      const subSelect = document.getElementById("hw_subject");
+      const noSubBox = document.getElementById("hwNoSubjectNotice");
+      const formCard = document.getElementById("hwFormCard");
+      const badgeEl = document.getElementById("hwTeacherBadge");
+      const pillEl = document.getElementById("hwAccessPill");
+      const listSubLabel = document.getElementById("hwListSubjectLabel");
+
+      document.getElementById("hwUploadStatus").textContent = "";
+      document.getElementById("hwFilePreviewName").style.display = "none";
+      document.getElementById("hw_file").value = "";
+
+      if (hwAllowedSubjects.length === 0) {
+        subSelect.innerHTML = `<option value="">No Subject Assigned</option>`;
+        noSubBox.style.display = "block";
+        formCard.style.display = "none";
+        badgeEl.textContent = "Subject Access: None";
+        pillEl.textContent = "Assigned Subject: None";
+        listSubLabel.textContent = "No Subject Assigned";
+        document.getElementById("hwListContainer").innerHTML = `<p style="padding:12px 0; color:#b91c1c; font-weight:600;">No subject assigned in your profile.</p>`;
+        return;
+      }
+
+      noSubBox.style.display = "none";
+      formCard.style.display = "block";
+
+      subSelect.innerHTML = hwAllowedSubjects.map(sub =>
+        `<option value="${escapeAttr(sub)}">${escapeHtml(sub)}</option>`
+      ).join("");
+      subSelect.value = hwAllowedSubjects[0];
+
+      const subLabelText = hwAllowedSubjects.join(", ");
+      badgeEl.textContent = "Subject Access: " + subLabelText;
+      pillEl.textContent = "Assigned Subject: " + subLabelText;
+      listSubLabel.textContent = subLabelText;
+
+      hwLoadList();
+    }
+
+    function hwResetOnLogout() {
+      hwAllowedSubjects = [];
+      hwLoadedItems = [];
+      const form = document.getElementById("hwUploadForm");
+      if (form) form.reset();
+      document.getElementById("hwListContainer").innerHTML = "";
+      document.getElementById("hwUploadStatus").textContent = "";
+      document.getElementById("hwFilePreviewName").style.display = "none";
+    }
+
+    function hwValidateFileInput(input) {
+      const statusEl = document.getElementById("hwUploadStatus");
+      const previewEl = document.getElementById("hwFilePreviewName");
+      const file = input.files[0];
+
+      statusEl.textContent = "";
+      previewEl.style.display = "none";
+      previewEl.textContent = "";
+
+      if (!file) return true;
+
+      const ext = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
+      if (HW_ALLOWED_EXTS.indexOf(ext) === -1) {
+        statusEl.className = "hw-status err";
+        statusEl.textContent = "Invalid file! Only Image (JPG, PNG, WEBP), Document (PDF, DOC, DOCX), and PPT (PPT, PPTX) files are allowed.";
+        input.value = "";
+        return false;
+      }
+
+      if (file.size > HW_MAX_BYTES) {
+        statusEl.className = "hw-status err";
+        statusEl.textContent = "File size must be 10 MB or less.";
+        input.value = "";
+        return false;
+      }
+
+      const teacherName = (currentTeacher && currentTeacher.name) ? currentTeacher.name.trim() : "Teacher";
+      const taggedName = hwBuildTeacherFileName(file.name, teacherName);
+      previewEl.innerHTML = `📎 File will be saved as: <strong>${escapeHtml(taggedName)}</strong> (${notesFormatSize(file.size)})`;
+      previewEl.style.display = "block";
+      return true;
+    }
+
+    function hwHandleUpload(e) {
+      e.preventDefault();
+      if (!currentTeacher || hwAllowedSubjects.length === 0) {
+        alert("No subject assigned in your profile.");
+        return;
+      }
+
+      const chosenSubject = document.getElementById("hw_subject").value;
+      if (!hwIsSubjectAllowed(chosenSubject)) {
+        const statusEl = document.getElementById("hwUploadStatus");
+        statusEl.className = "hw-status err";
+        statusEl.textContent = "Access Denied: You can only upload homework for your assigned profile subject.";
+        return;
+      }
+
+      const fileInput = document.getElementById("hw_file");
+      if (!hwValidateFileInput(fileInput)) return;
+
+      const file = fileInput.files[0];
+      const statusEl = document.getElementById("hwUploadStatus");
+      const btn = document.getElementById("hwUploadBtn");
+      const teacherName = (currentTeacher.name || "Teacher").trim();
+
+      const rawTitle = document.getElementById("hw_title").value.trim();
+      const rawDesc = document.getElementById("hw_desc").value.trim();
+
+      const finalTitle = file ? rawTitle : `${rawTitle} (By ${teacherName})`;
+      const finalDesc = rawDesc
+        ? `${rawDesc}\nUploaded by: ${teacherName}`
+        : `Uploaded by: ${teacherName}`;
+
+      const payload = {
+        action: "upload",
+        className: document.getElementById("hw_class").value,
+        subject: chosenSubject,
+        date: document.getElementById("hw_date").value,
+        title: finalTitle,
+        description: finalDesc,
+        fileName: "",
+        mimeType: "",
+        fileData: ""
+      };
+
+      btn.disabled = true;
+      btn.textContent = "Uploading...";
+      statusEl.className = "hw-status info";
+      statusEl.textContent = "Uploading to Google Drive...";
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          payload.fileName = hwBuildTeacherFileName(file.name, teacherName);
+          payload.mimeType = file.type || "application/octet-stream";
+          payload.fileData = evt.target.result.split(",")[1];
+          hwSendUploadToServer(payload);
+        };
+        reader.onerror = function() {
+          btn.disabled = false;
+          btn.textContent = "Upload Homework";
+          statusEl.className = "hw-status err";
+          statusEl.textContent = "Could not read selected file.";
+        };
+        reader.readAsDataURL(file);
+      } else {
+        hwSendUploadToServer(payload);
+      }
+    }
+
+    async function hwSendUploadToServer(payload) {
+      const statusEl = document.getElementById("hwUploadStatus");
+      const btn = document.getElementById("hwUploadBtn");
+
+      try {
+        const response = await fetch(HW_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const res = await response.json();
+
+        btn.disabled = false;
+        btn.textContent = "Upload Homework";
+
+        if (res.success) {
+          statusEl.className = "hw-status ok";
+          statusEl.textContent = "✅ " + (res.message || "Homework uploaded successfully!");
+          document.getElementById("hw_title").value = "";
+          document.getElementById("hw_desc").value = "";
+          document.getElementById("hw_file").value = "";
+          document.getElementById("hwFilePreviewName").style.display = "none";
+          hwLoadList();
+        } else {
+          statusEl.className = "hw-status err";
+          statusEl.textContent = "❌ " + (res.message || "Upload failed.");
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "Upload Homework";
+        statusEl.className = "hw-status err";
+        statusEl.textContent = "Upload Failed: " + err.message;
+      }
+    }
+
+    async function hwLoadList() {
+      const container = document.getElementById("hwListContainer");
+      if (hwAllowedSubjects.length === 0) {
+        container.innerHTML = `<p style="padding:12px 0; color:#b91c1c;">No subject assigned in your profile.</p>`;
+        return;
+      }
+
+      container.innerHTML = `<p style="padding:12px 0; color:#b45309; font-weight:600;">Loading...</p>`;
+
+      try {
+        const response = await fetch(HW_SCRIPT_URL + "?action=list", {
+          method: "GET",
+          redirect: "follow"
+        });
+        const res = await response.json();
+
+        if (!res.success) {
+          container.innerHTML = `<p style="padding:12px 0; color:#b91c1c; font-weight:600;">${escapeHtml(res.message)}</p>`;
+          return;
+        }
+
+        const allItems = res.data || [];
+        // Strictly filter to only the teacher's assigned profile subject(s)
+        hwLoadedItems = allItems.filter(item => hwIsSubjectAllowed(item.subject));
+
+        if (hwLoadedItems.length === 0) {
+          container.innerHTML = `<p style="padding:12px 0; color:#64748b;">No homework uploaded for your subject (${escapeHtml(hwAllowedSubjects.join(", "))}) yet.</p>`;
+          return;
+        }
+
+        container.innerHTML = hwLoadedItems.map((item, idx) => {
+          const isMine = hwIsOwnedByCurrentTeacher(item);
+          return `
+            <div class="hw-list-item">
+              <div>
+                <div style="font-weight:800; color:#1e293b;">${escapeHtml(item.title)}</div>
+                <div style="font-size:0.8rem; color:#475569; margin-top:4px;">
+                  <span class="hw-badge-cls">Class ${escapeHtml(item.className)}</span>
+                  <span class="hw-badge-sub">${escapeHtml(item.subject)}</span>
+                  ${isMine ? `<span class="hw-badge-mine">Uploaded by You</span>` : ""}
+                  <span style="margin-left:6px;">• 📅 ${escapeHtml(item.date)}</span>
+                  ${item.fileName ? `<span style="margin-left:6px;">• 📎 ${escapeHtml(item.fileName)}</span>` : ""}
+                </div>
+              </div>
+              <div>
+                ${isMine
+                  ? `<button type="button" onclick="hwRemoveHomework(this, ${idx})" class="btn-red" style="padding:6px 14px; font-size:0.78rem;">Delete</button>`
+                  : `<span class="hw-badge-ro">Read-Only</span>`
+                }
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        container.innerHTML = `<p style="padding:12px 0; color:#b91c1c; font-weight:600;">Connection Error: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    async function hwRemoveHomework(btn, idx) {
+      const item = hwLoadedItems[idx];
+      if (!item || !hwIsSubjectAllowed(item.subject) || !hwIsOwnedByCurrentTeacher(item)) {
+        alert("Permission denied: You can only delete homework uploaded by you.");
+        return;
+      }
+
+      if (btn.dataset.confirm !== "yes") {
+        btn.dataset.confirm = "yes";
+        btn.textContent = "Confirm Delete?";
+        btn.className = "btn-yellow";
+        btn.style.padding = "6px 14px";
+        btn.style.fontSize = "0.78rem";
+        setTimeout(() => {
+          if (btn && btn.isConnected) {
+            btn.dataset.confirm = "";
+            btn.textContent = "Delete";
+            btn.className = "btn-red";
+            btn.style.padding = "6px 14px";
+            btn.style.fontSize = "0.78rem";
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Deleting...";
+
+      try {
+        const response = await fetch(HW_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "delete", id: item.id, fileId: item.fileId })
+        });
+        const res = await response.json();
+
+        if (res.success) {
+          hwLoadList();
+        } else {
+          const statusEl = document.getElementById("hwUploadStatus");
+          statusEl.className = "hw-status err";
+          statusEl.textContent = res.message || "Delete failed.";
+          btn.disabled = false;
+          btn.textContent = "Delete";
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "Delete";
+      }
     }
   </script>
 </body>

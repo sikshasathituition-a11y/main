@@ -207,10 +207,10 @@
     .alert-warning { background: var(--yellow-100); color: #854d0e; border: 1px solid var(--yellow-500); }
     .alert-success { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
 
-    /* 5-Tab Navigation */
+    /* 6-Tab Navigation */
     .portal-nav {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 8px;
       margin-bottom: 16px;
     }
@@ -388,7 +388,9 @@
       overflow: hidden;
     }
 
-    /* Div 2: Notes Library */
+    /* =====================================================================
+       DIV 2: NOTES LIBRARY
+       ===================================================================== */
     .toolbar {
       background: var(--bg-cream);
       border: 1.5px solid var(--border-warm);
@@ -523,6 +525,199 @@
       margin: 0 auto 12px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* =====================================================================
+       DIV 6: HOMEWORK PORTAL (AUTO CLASS + AAJA/HIJO/ASTI DETECTION)
+       ===================================================================== */
+    .hw-banner {
+      background: linear-gradient(135deg, var(--red-800), var(--red-600));
+      border: 2px solid var(--yellow-400);
+      border-radius: 14px;
+      padding: 15px 18px;
+      color: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hw-banner h3 {
+      color: var(--yellow-300);
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .hw-banner-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+    }
+
+    .hw-day-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .hw-day-btn {
+      background: var(--white);
+      border: 2px solid var(--border-warm);
+      color: var(--red-900);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .hw-day-btn:hover {
+      border-color: var(--red-500);
+      background: var(--yellow-50);
+    }
+    .hw-day-btn.active {
+      background: linear-gradient(135deg, var(--red-700), var(--red-600));
+      color: var(--yellow-300);
+      border-color: var(--yellow-400);
+      box-shadow: var(--shadow-sm);
+    }
+    .hw-count-pill {
+      background: var(--yellow-200);
+      color: var(--red-900);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .hw-day-btn.active .hw-count-pill {
+      background: var(--yellow-400);
+      color: var(--red-900);
+    }
+
+    .hw-filter-bar {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+    .hw-filter-bar label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--red-800);
+      margin-bottom: 4px;
+    }
+    .hw-filter-bar .form-control {
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+
+    .hw-day-group {
+      margin-bottom: 18px;
+    }
+    .hw-day-group-head {
+      background: linear-gradient(90deg, var(--yellow-300), var(--yellow-100));
+      border-left: 5px solid var(--red-700);
+      color: var(--red-900);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .hw-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-warm);
+      border-top: 5px solid var(--red-600);
+      border-radius: 14px;
+      padding: 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .hw-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .hw-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hw-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .hw-date-text {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--red-700);
+      white-space: nowrap;
+    }
+    .hw-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 4px;
+      word-break: break-word;
+    }
+    .hw-desc {
+      font-size: 0.87rem;
+      color: #4b5563;
+      white-space: pre-line;
+      word-break: break-word;
+      margin-top: 4px;
+    }
+    .hw-card-foot {
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-warm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hw-filename {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 175px;
+    }
+    .hw-file-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
 
     /* =====================================================================
        VIEW-ONLY READER MODAL (FOR NOTES)
@@ -969,7 +1164,7 @@
     .id-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
     /* =====================================================================
-       DIV 4: CLASS VIDEOS (NO DEFAULT PLAYER, SUBJECT GUI, FILTER POPUP)
+       DIV 4: CLASS VIDEOS
        ===================================================================== */
     .vid-top-bar {
       display: flex;
@@ -1007,7 +1202,6 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
 
-    /* Elongated Filter / Search Button Bar */
     .vid-filter-row {
       display: flex;
       align-items: center;
@@ -1367,31 +1561,31 @@
         padding: 0 8px 28px;
       }
 
-      /* Compact single-row 5 options sticky at top on scroll */
+      /* Compact single-row 6 options sticky at top on scroll */
       .portal-nav {
         position: sticky;
         top: 0;
         z-index: 60;
         background: linear-gradient(135deg, var(--red-800), var(--red-600));
         margin: 0 -8px 12px -8px;
-        padding: 6px;
+        padding: 6px 4px;
         border-bottom: 3px solid var(--yellow-400);
-        grid-template-columns: repeat(5, 1fr);
-        gap: 4px;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 3px;
         box-shadow: 0 4px 12px rgba(127, 29, 29, 0.25);
       }
 
       .nav-tab {
-        padding: 6px 2px;
+        padding: 6px 1px;
         border-radius: 8px;
         border-width: 1.5px;
-        font-size: 0.65rem;
+        font-size: 0.59rem;
         line-height: 1.15;
         background: rgba(255, 255, 255, 0.94);
         gap: 2px;
       }
 
-      .nav-tab span.tab-icon { font-size: 1rem; margin-bottom: 1px; }
+      .nav-tab span.tab-icon { font-size: 0.95rem; margin-bottom: 1px; }
 
       .nav-tab.active {
         background: var(--yellow-400);
@@ -1414,6 +1608,9 @@
       .note-folder-card { padding: 14px 10px; }
       .icon-badge { width: 48px; height: 48px; font-size: 24px; }
 
+      .hw-grid { grid-template-columns: 1fr; }
+      .hw-day-btn { padding: 6px 10px; font-size: 0.78rem; }
+
       .id-body { grid-template-columns: 1fr; justify-items: center; text-align: center; }
 
       .vid-mode-switcher { width: 100%; }
@@ -1432,7 +1629,7 @@
 
     @media print {
       body { background: #fff !important; }
-      .topbar, .portal-nav, #div1-profile, #div2-notes, #div4-videos, #div5-refer, .id-actions, .no-print, #previewModal, #videoFilterModal, #shareModal { display: none !important; }
+      .topbar, .portal-nav, #div1-profile, #div2-notes, #div6-homework, #div4-videos, #div5-refer, .id-actions, .no-print, #previewModal, #videoFilterModal, #shareModal { display: none !important; }
       #div3-idcard { display: block !important; border: none !important; box-shadow: none !important; }
       .id-card-preview { box-shadow: none !important; margin: 20px auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
@@ -1490,10 +1687,10 @@
       </div>
     </section>
 
-    <!-- 5-TAB PORTAL SECTION -->
+    <!-- 6-TAB PORTAL SECTION -->
     <section id="portalSection" class="hidden">
 
-      <!-- 5 Compact Tabs -->
+      <!-- 6 Compact Tabs -->
       <div class="portal-nav" role="tablist">
         <button class="nav-tab active" data-target="div1-profile" type="button">
           <span class="tab-icon">👤</span>
@@ -1502,6 +1699,10 @@
         <button class="nav-tab" data-target="div2-notes" type="button">
           <span class="tab-icon">📚</span>
           <span>Notes</span>
+        </button>
+        <button class="nav-tab" data-target="div6-homework" type="button">
+          <span class="tab-icon">📝</span>
+          <span>Homework</span>
         </button>
         <button class="nav-tab" data-target="div3-idcard" type="button">
           <span class="tab-icon">🪪</span>
@@ -1539,7 +1740,7 @@
         </div>
       </div>
 
-      <!-- TAB 2 / DIV 2: NOTES (STUDENT CLASS ONLY + COPY NOTE LINK) -->
+      <!-- TAB 2 / DIV 2: NOTES -->
       <div id="div2-notes" class="portal-div card hidden">
         <div class="card-body">
           <div class="toolbar">
@@ -1555,7 +1756,84 @@
         </div>
       </div>
 
-      <!-- TAB 3 / DIV 3: STUDENT ID CARD -->
+      <!-- TAB 3 / DIV 6: HOMEWORK (AUTO CLASS FROM STUDENT ID + AAJA / HIJO / ASTI) -->
+      <div id="div6-homework" class="portal-div card hidden">
+        <div class="card-body">
+
+          <!-- Auto-detected Student ID & Class Banner -->
+          <div class="hw-banner">
+            <div>
+              <h3>📝 Daily Homework (दैनिक गृहकार्य)</h3>
+              <div class="hw-banner-chips">
+                <span class="hero-chip gold" id="hwBannerId">ID: -</span>
+                <span class="hero-chip" id="hwBannerClass">Class: Auto-detecting...</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-yellow btn-sm" onclick="loadStudentHomework()">🔄 Refresh</button>
+          </div>
+
+          <!-- Aaja / Hijo / Asti Quick Day Selector -->
+          <div class="hw-day-tabs" id="hwDayTabs">
+            <button type="button" class="hw-day-btn active" data-hwday="all" onclick="setHomeworkDayFilter('all')">
+              <span>📋 All</span>
+              <span class="hw-count-pill" id="hwCountAll">0</span>
+            </button>
+            <button type="button" class="hw-day-btn" data-hwday="0" onclick="setHomeworkDayFilter('0')">
+              <span>🌟 आजको (Today)</span>
+              <span class="hw-count-pill" id="hwCountToday">0</span>
+            </button>
+            <button type="button" class="hw-day-btn" data-hwday="1" onclick="setHomeworkDayFilter('1')">
+              <span>🕒 हिजोको (Yesterday)</span>
+              <span class="hw-count-pill" id="hwCountYesterday">0</span>
+            </button>
+            <button type="button" class="hw-day-btn" data-hwday="2" onclick="setHomeworkDayFilter('2')">
+              <span>📆 अस्तिको (2 Days Ago)</span>
+              <span class="hw-count-pill" id="hwCountAsti">0</span>
+            </button>
+            <button type="button" class="hw-day-btn" data-hwday="older" onclick="setHomeworkDayFilter('older')">
+              <span>🗂️ पहिलेको (Older)</span>
+              <span class="hw-count-pill" id="hwCountOlder">0</span>
+            </button>
+          </div>
+
+          <!-- Subject & Specific Date Filter -->
+          <div class="hw-filter-bar">
+            <div>
+              <label for="hwFilterSubject">Subject (विषय)</label>
+              <select id="hwFilterSubject" class="form-control" onchange="renderHomeworkContent()">
+                <option value="ALL">All Subjects</option>
+                <option value="Nepali">Nepali</option>
+                <option value="English">English</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Science">Science</option>
+                <option value="Social Studies">Social Studies</option>
+                <option value="Computer">Computer</option>
+                <option value="Opt. Math">Opt. Math</option>
+                <option value="HPE">HPE / Moral</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="hwFilterDate">Specific Date (मिति छान्नुहोस्)</label>
+              <input type="date" id="hwFilterDate" class="form-control" onchange="onHomeworkDatePicked()" />
+            </div>
+            <div>
+              <label for="hwSearchInput">Search Title (खोज्नुहोस्)</label>
+              <input type="text" id="hwSearchInput" class="form-control" placeholder="Search homework..." oninput="renderHomeworkContent()" />
+            </div>
+            <div>
+              <button type="button" class="btn btn-yellow btn-sm" style="width:100%; padding:10px;" onclick="resetHomeworkFilters()">
+                Reset Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Homework Display Area -->
+          <div id="hwContentArea"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4 / DIV 3: STUDENT ID CARD -->
       <div id="div3-idcard" class="portal-div card hidden">
         <div class="card-body">
           <div class="id-stage">
@@ -1597,7 +1875,7 @@
         </div>
       </div>
 
-      <!-- TAB 4 / DIV 4: CLASS VIDEOS -->
+      <!-- TAB 5 / DIV 4: CLASS VIDEOS -->
       <div id="div4-videos" class="portal-div card hidden">
         <div class="card-body">
 
@@ -1615,7 +1893,7 @@
             <button class="btn btn-yellow btn-sm" type="button" onclick="loadVideos()">🔄 Refresh</button>
           </div>
 
-          <!-- Elongated Filter / Search Button (Opens Popup) -->
+          <!-- Elongated Filter / Search Button -->
           <div class="vid-filter-row">
             <button type="button" class="vid-filter-trigger" onclick="openVideoFilterModal()">
               <span>🔍 Filter / Search</span>
@@ -1626,10 +1904,10 @@
             </button>
           </div>
 
-          <!-- Video Workspace (Player hidden by default until video clicked) -->
+          <!-- Video Workspace -->
           <div class="vid-workspace half-view" id="vidWorkspace">
 
-            <!-- Video Player Panel (Hidden initially!) -->
+            <!-- Video Player Panel -->
             <div class="vid-player-panel hidden" id="vidPlayerPanel">
               <div class="vid-player-header">
                 <strong>Video Player</strong>
@@ -1658,7 +1936,7 @@
               </div>
             </div>
 
-            <!-- Video Content Panel (Subject GUI / Day-wise List) -->
+            <!-- Video Content Panel -->
             <div class="vid-content-panel">
               <div id="videoListContainer">
                 <div class="vid-status-msg">Loading videos from Shikshya Sathi Server...</div>
@@ -1669,7 +1947,7 @@
         </div>
       </div>
 
-      <!-- TAB 5 / DIV 5: REFER & EARN -->
+      <!-- TAB 6 / DIV 5: REFER & EARN -->
       <div id="div5-refer" class="portal-div card hidden">
         <div class="card-body">
           <div class="offer-banner">
@@ -1933,9 +2211,10 @@
     // =========================================================================
     // APPS SCRIPT URLS & WHATSAPP NUMBER
     // =========================================================================
-    const STUDENT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxhF3_4rdDKaZ1zPO3K9ptvsoqI_6wZTub103kjH6hxUZaCVS2iLIXWLlb4Yk9kU4woiQ/exec";
-    const NOTES_SCRIPT_URL   = "https://script.google.com/macros/s/AKfycbz-04FSW6uJgAz3vfdg4x6YAchv5Zan8-yOkvlpaKxCmnnA79WigxfBmsMQXTkRRTgk-A/exec";
-    const VIDEO_SCRIPT_URL   = "https://script.google.com/macros/s/AKfycbyTASQVCz4_j841HPk9SS1ApUHX0uVZ6-YbXluIEnYsiBvLf1TqJLp-n02ElqT8J3VpCg/exec";
+    const STUDENT_SCRIPT_URL  = "https://script.google.com/macros/s/AKfycbxhF3_4rdDKaZ1zPO3K9ptvsoqI_6wZTub103kjH6hxUZaCVS2iLIXWLlb4Yk9kU4woiQ/exec";
+    const NOTES_SCRIPT_URL    = "https://script.google.com/macros/s/AKfycbz-04FSW6uJgAz3vfdg4x6YAchv5Zan8-yOkvlpaKxCmnnA79WigxfBmsMQXTkRRTgk-A/exec";
+    const VIDEO_SCRIPT_URL    = "https://script.google.com/macros/s/AKfycbyTASQVCz4_j841HPk9SS1ApUHX0uVZ6-YbXluIEnYsiBvLf1TqJLp-n02ElqT8J3VpCg/exec";
+    const HOMEWORK_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwdJtbwFsWiu6fMPPe577xXokm69TD__hFnHQAucIs7iG8PnzU72bmNiM-csXb8iQ4xA/exec";
 
     const ADMIN_WHATSAPP_DISPLAY = "9768006667";
     const ADMIN_WHATSAPP_WA = "9779768006667";
@@ -2079,6 +2358,17 @@
       return map[String(classStr || "").trim().toLowerCase()] || "";
     }
 
+    // Detects student's class from student record (via Student ID lookup / studentClass)
+    function detectStudentClassFromProfile(student) {
+      if (!student) return "";
+      const direct = extractClassNumber(student.studentClass);
+      if (direct) return direct;
+      // Fallback: check if studentId encodes class like "CLS8", "C10", "-9-", etc.
+      const idMatch = String(student.studentId || "").match(/(?:class|cls|grade|c|g)[-_ ]?(10|[6-9])\b/i);
+      if (idMatch) return idMatch[1];
+      return "";
+    }
+
     function classMatchesStudent(folderOrRowClass, studentClass) {
       const a = String(folderOrRowClass || "").trim();
       const b = String(studentClass || "").trim();
@@ -2120,7 +2410,7 @@
 
       loginBtn.disabled = true;
       loginBtn.textContent = "Checking Form Data...";
-      showLoginMessage(" डेटा लोड हुँदैछ...", "warning");
+      showLoginMessage("डेटा लोड हुँदैछ...", "warning");
 
       try {
         if (allStudents.length === 0) {
@@ -2139,7 +2429,7 @@
         ));
 
         if (!matched) {
-          showLoginMessage(" तपाईंको नाम, फोन नम्बर र जन्म मिति मेल खाएन। कृपया सही विवरण लेख्नुहोस्।", "error");
+          showLoginMessage("तपाईंको नाम, फोन नम्बर र जन्म मिति मेल खाएन। कृपया सही विवरण लेख्नुहोस्।", "error");
           return;
         }
 
@@ -2163,6 +2453,9 @@
       notesState.unitName = "";
       notesState.chapterName = "";
 
+      studentHomeworkList = [];
+      homeworkDayFilter = "all";
+
       closeVideoPlayer();
       selectedVideoSubject = "";
       resetVideoFilterStateOnly();
@@ -2177,7 +2470,7 @@
     document.getElementById("logoutBtn").addEventListener("click", performLogout);
 
     // =========================================================================
-    // 5-TAB PORTAL CONTROLLER
+    // 6-TAB PORTAL CONTROLLER
     // =========================================================================
     function openPortal() {
       document.body.classList.add("portal-active");
@@ -2188,6 +2481,7 @@
 
       renderDiv1Profile();
       initDiv2Notes();
+      initDiv6Homework();
       renderDiv3IdCard();
       initDiv4Videos();
       renderDiv5Refer();
@@ -2305,7 +2599,7 @@
     }
 
     // =========================================================================
-    // TAB 2: NOTES (WITH PARTICULAR NOTE LINK COPY + DEEP LINK OPEN)
+    // TAB 2: NOTES
     // =========================================================================
     async function initDiv2Notes() {
       const sClass = String(currentStudent.studentClass || "").trim();
@@ -2347,7 +2641,6 @@
         notesState.lockedClassFolder = matchedClass.name;
         notesState.className = matchedClass.name;
 
-        // If opened from a shared note link, navigate straight into that folder
         if (pendingSharedNote) {
           if (pendingSharedNote.c && !classMatchesStudent(pendingSharedNote.c, sClass)) {
             showGlobalToast("⚠️ यो नोट अर्को कक्षाको हो (तपाईंको कक्षाको मात्र खुल्छ)।");
@@ -2403,7 +2696,6 @@
         document.getElementById("searchInput").value = "";
         renderNoteItems();
 
-        // Auto-open shared note file if pending
         if (pendingSharedNote && pendingSharedNote.file) {
           const targetName = pendingSharedNote.file.toLowerCase();
           pendingSharedNote = null;
@@ -2605,6 +2897,293 @@
       const k = 1024, sizes = ["B", "KB", "MB", "GB"];
       const i = Math.floor(Math.log(bytes) / Math.log(k));
       return (bytes / Math.pow(k, i)).toFixed(1) + " " + sizes[i];
+    }
+
+    // =========================================================================
+    // TAB 3: HOMEWORK (AUTO-DETECT CLASS FROM STUDENT ID + AAJA / HIJO / ASTI)
+    // =========================================================================
+    let studentHomeworkList = [];
+    let homeworkDayFilter = "all"; // 'all', '0' (आजको), '1' (हिजोको), '2' (अस्तिको), 'older', 'custom'
+
+    function normalizeHomeworkDate(raw) {
+      if (!raw) return "";
+      const str = String(raw).trim();
+
+      // Exact YYYY-MM-DD or YYYY/MM/DD (avoid UTC shift)
+      if (/^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/.test(str)) {
+        const [y, m, d] = str.split(/[-/]/);
+        return `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+      }
+
+      // DD-MM-YYYY or MM-DD-YYYY
+      const dmyMatch = str.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+      if (dmyMatch) {
+        const p1 = Number(dmyMatch[1]);
+        const p2 = Number(dmyMatch[2]);
+        const year = dmyMatch[3];
+        let month, day;
+        if (p1 > 12) { day = p1; month = p2; }
+        else { month = p1; day = p2; }
+        return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+      }
+
+      // ISO Timestamp from Google Sheets / Apps Script -> Local Time (Nepal)
+      const parsed = new Date(str);
+      if (!isNaN(parsed.getTime())) {
+        return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, "0")}-${String(parsed.getDate()).padStart(2, "0")}`;
+      }
+
+      const ymdPrefix = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (ymdPrefix) {
+        return `${ymdPrefix[1]}-${ymdPrefix[2].padStart(2, "0")}-${ymdPrefix[3].padStart(2, "0")}`;
+      }
+      return str;
+    }
+
+    function getHomeworkDaysAgo(cleanDate) {
+      if (!cleanDate || !/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)) return null;
+      const [vy, vm, vd] = cleanDate.split("-").map(Number);
+      const todayStr = getLocalTodayYYYYMMDD();
+      const [ty, tm, td] = todayStr.split("-").map(Number);
+
+      const hwDate = new Date(vy, vm - 1, vd);
+      const todayDate = new Date(ty, tm - 1, td);
+      return Math.round((todayDate - hwDate) / (1000 * 60 * 60 * 24));
+    }
+
+    function getHomeworkDayBadgeText(daysAgo) {
+      if (daysAgo === 0) return "🌟 आजको (Today)";
+      if (daysAgo === 1) return "🕒 हिजोको (Yesterday)";
+      if (daysAgo === 2) return "📆 अस्तिको (2 Days Ago)";
+      if (daysAgo > 2) return `🗂️ ${daysAgo} दिन अघिको`;
+      if (daysAgo < 0) return "📌 Upcoming";
+      return "📅 Homework";
+    }
+
+    function getHomeworkGroupHeading(daysAgo, cleanDate) {
+      if (daysAgo === 0) return `🌟 आजको गृहकार्य — Today (${cleanDate})`;
+      if (daysAgo === 1) return `🕒 हिजोको गृहकार्य — Yesterday (${cleanDate})`;
+      if (daysAgo === 2) return `📆 अस्तिको गृहकार्य — 2 Days Ago (${cleanDate})`;
+      if (daysAgo > 2) return `🗂️ ${daysAgo} दिन अघिको गृहकार्य (${cleanDate})`;
+      if (daysAgo < 0) return `📌 Upcoming / Scheduled (${cleanDate})`;
+      return `📅 Date: ${cleanDate || "Unspecified"}`;
+    }
+
+    async function initDiv6Homework() {
+      homeworkDayFilter = "all";
+      document.getElementById("hwFilterSubject").value = "ALL";
+      document.getElementById("hwFilterDate").value = "";
+      document.getElementById("hwSearchInput").value = "";
+      updateHomeworkDayTabButtons();
+      await loadStudentHomework();
+    }
+
+    async function loadStudentHomework() {
+      const area = document.getElementById("hwContentArea");
+      const s = currentStudent || {};
+      const detectedClass = detectStudentClassFromProfile(s);
+
+      document.getElementById("hwBannerId").textContent = `🆔 ID: ${s.studentId || "N/A"}`;
+      document.getElementById("hwBannerClass").textContent = detectedClass
+        ? `🎓 Class ${detectedClass} (Auto-Detected)`
+        : `⚠️ Class Not Found`;
+
+      if (!detectedClass) {
+        studentHomeworkList = [];
+        updateHomeworkCounts();
+        area.innerHTML = `
+          <div class="status-box">
+            ⚠️ तपाईंको Student ID (${escapeHtml(s.studentId || "N/A")}) बाट कक्षा (Class) पत्ता लगाउन सकिएन।<br />
+            कृपया प्रोफाइलमा आफ्नो कक्षा (Class 6–10) अपडेट गर्नुहोस्।
+          </div>`;
+        return;
+      }
+
+      area.innerHTML = `<div class="status-box"><div class="spinner"></div><p>Loading Class ${escapeHtml(detectedClass)} homework...</p></div>`;
+
+      try {
+        const url = new URL(HOMEWORK_SCRIPT_URL);
+        url.searchParams.set("action", "list");
+        url.searchParams.set("className", "ALL");
+        url.searchParams.set("subject", "ALL");
+
+        const res = await fetch(url.toString(), { method: "GET", redirect: "follow" });
+        const json = await res.json();
+
+        if (!json.success) {
+          throw new Error(json.message || "Failed to load homework.");
+        }
+
+        // Filter strictly to the student's auto-detected class
+        studentHomeworkList = (json.data || [])
+          .filter((item) => classMatchesStudent(item.className, detectedClass))
+          .map((item) => {
+            const cleanDate = normalizeHomeworkDate(item.date);
+            const daysAgo = getHomeworkDaysAgo(cleanDate);
+            return { ...item, cleanDate, daysAgo };
+          })
+          .sort((a, b) => (b.cleanDate || "").localeCompare(a.cleanDate || ""));
+
+        updateHomeworkCounts();
+        renderHomeworkContent();
+      } catch (err) {
+        area.innerHTML = `
+          <div class="status-box">
+            ❌ Homework लोड गर्न समस्या भयो: ${escapeHtml(err.message)}
+          </div>`;
+      }
+    }
+
+    function updateHomeworkCounts() {
+      let today = 0, yesterday = 0, asti = 0, older = 0;
+      studentHomeworkList.forEach((hw) => {
+        if (hw.daysAgo === 0) today++;
+        else if (hw.daysAgo === 1) yesterday++;
+        else if (hw.daysAgo === 2) asti++;
+        else if (hw.daysAgo > 2) older++;
+      });
+
+      document.getElementById("hwCountAll").textContent = studentHomeworkList.length;
+      document.getElementById("hwCountToday").textContent = today;
+      document.getElementById("hwCountYesterday").textContent = yesterday;
+      document.getElementById("hwCountAsti").textContent = asti;
+      document.getElementById("hwCountOlder").textContent = older;
+    }
+
+    function updateHomeworkDayTabButtons() {
+      document.querySelectorAll("#hwDayTabs .hw-day-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.hwday === homeworkDayFilter);
+      });
+    }
+
+    function setHomeworkDayFilter(dayKey) {
+      homeworkDayFilter = dayKey;
+      document.getElementById("hwFilterDate").value = "";
+      updateHomeworkDayTabButtons();
+      renderHomeworkContent();
+    }
+
+    function onHomeworkDatePicked() {
+      const picked = document.getElementById("hwFilterDate").value;
+      if (picked) {
+        homeworkDayFilter = "custom";
+      } else {
+        homeworkDayFilter = "all";
+      }
+      updateHomeworkDayTabButtons();
+      renderHomeworkContent();
+    }
+
+    function resetHomeworkFilters() {
+      homeworkDayFilter = "all";
+      document.getElementById("hwFilterSubject").value = "ALL";
+      document.getElementById("hwFilterDate").value = "";
+      document.getElementById("hwSearchInput").value = "";
+      updateHomeworkDayTabButtons();
+      renderHomeworkContent();
+    }
+
+    function renderHomeworkContent() {
+      const area = document.getElementById("hwContentArea");
+      if (!currentStudent) return;
+
+      const subj = document.getElementById("hwFilterSubject").value;
+      const customDate = document.getElementById("hwFilterDate").value;
+      const search = document.getElementById("hwSearchInput").value.trim().toLowerCase();
+
+      const filtered = studentHomeworkList.filter((item) => {
+        if (subj !== "ALL" && String(item.subject || "").toLowerCase() !== subj.toLowerCase()) {
+          return false;
+        }
+        if (search) {
+          const text = `${item.title || ""} ${item.description || ""} ${item.subject || ""}`.toLowerCase();
+          if (!text.includes(search)) return false;
+        }
+        if (homeworkDayFilter === "custom" && customDate) {
+          return item.cleanDate === customDate;
+        }
+        if (homeworkDayFilter === "0") return item.daysAgo === 0;
+        if (homeworkDayFilter === "1") return item.daysAgo === 1;
+        if (homeworkDayFilter === "2") return item.daysAgo === 2;
+        if (homeworkDayFilter === "older") return item.daysAgo > 2;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const emptyLabel =
+          homeworkDayFilter === "0" ? "आजको (Today)" :
+          homeworkDayFilter === "1" ? "हिजोको (Yesterday)" :
+          homeworkDayFilter === "2" ? "अस्तिको (2 Days Ago)" : "यो छनोट";
+        area.innerHTML = `
+          <div class="status-box">
+            📭 ${emptyLabel} का लागि गृहकार्य (Homework) भेटिएन।<br />
+            <span style="font-size:0.82rem;">कृपया अन्य दिन वा Subject छान्नुहोस्।</span>
+          </div>`;
+        return;
+      }
+
+      // Group by Date / Day (आजको, हिजोको, अस्तिको, etc.)
+      const groups = [];
+      const groupMap = {};
+      filtered.forEach((item) => {
+        const key = item.cleanDate || "unspecified";
+        if (!groupMap[key]) {
+          groupMap[key] = {
+            heading: getHomeworkGroupHeading(item.daysAgo, item.cleanDate),
+            items: []
+          };
+          groups.push(groupMap[key]);
+        }
+        groupMap[key].items.push(item);
+      });
+
+      area.innerHTML = groups.map((grp) => `
+        <div class="hw-day-group">
+          <div class="hw-day-group-head">
+            <span>${escapeHtml(grp.heading)}</span>
+            <span class="badge badge-red">${grp.items.length} Homework</span>
+          </div>
+          <div class="hw-grid">
+            ${grp.items.map((item) => {
+              const viewLink = item.fileId ? `https://drive.google.com/file/d/${item.fileId}/view` : "";
+              const downloadLink = item.fileId ? `https://drive.google.com/uc?export=download&id=${item.fileId}` : "";
+              const dayBadge = getHomeworkDayBadgeText(item.daysAgo);
+
+              return `
+                <div class="hw-card">
+                  <div>
+                    <div class="hw-card-top">
+                      <div class="hw-badges">
+                        <span class="badge badge-red">Class ${escapeHtml(item.className)}</span>
+                        <span class="badge badge-yellow">${escapeHtml(item.subject)}</span>
+                        <span class="badge badge-green">${escapeHtml(dayBadge)}</span>
+                      </div>
+                      <span class="hw-date-text">📅 ${escapeHtml(item.cleanDate || item.date || "")}</span>
+                    </div>
+                    <h4 class="hw-title">${escapeHtml(item.title || "Homework")}</h4>
+                    ${item.description ? `<p class="hw-desc">${escapeHtml(item.description)}</p>` : ""}
+                  </div>
+                  ${item.fileId ? `
+                    <div class="hw-card-foot">
+                      <span class="hw-filename" title="${escapeHtml(item.fileName || "Attachment")}">
+                        📎 ${escapeHtml(item.fileName || "Attachment")}
+                      </span>
+                      <div class="hw-file-btns">
+                        <a href="${viewLink}" target="_blank" rel="noopener" class="btn btn-yellow btn-sm">👁️ View</a>
+                        <a href="${downloadLink}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">⬇️ Download</a>
+                      </div>
+                    </div>
+                  ` : `
+                    <div class="hw-card-foot">
+                      <span class="hw-filename">✍️ Text-only homework</span>
+                    </div>
+                  `}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
     }
 
     // =========================================================================
@@ -2972,7 +3551,7 @@
     });
 
     // =========================================================================
-    // TAB 3: STUDENT ID CARD
+    // TAB 4: STUDENT ID CARD
     // =========================================================================
     function renderDiv3IdCard() {
       const s = currentStudent;
@@ -3092,7 +3671,7 @@
     });
 
     // =========================================================================
-    // TAB 4: CLASS VIDEOS (OWN CLASS ONLY, SUBJECT GUI, POPUP FILTER, SHARE)
+    // TAB 5: CLASS VIDEOS
     // =========================================================================
     function getLocalTodayYYYYMMDD() {
       const now = new Date();
@@ -3102,7 +3681,6 @@
       return `${y}-${m}-${d}`;
     }
 
-    // Silent default today's date (never displayed in UI)
     const DEFAULT_TODAY_DATE = getLocalTodayYYYYMMDD();
 
     function normalizeVideoDate(raw) {
@@ -3134,12 +3712,11 @@
 
     let studentClassVideos = [];
     let currentVideoMode = "regular";
-    let selectedVideoSubject = ""; // For Regular Mode Subject GUI drill-down
+    let selectedVideoSubject = "";
     let currentlyPlayingVideo = null;
     let currentlyPlayingVideoKey = "";
     let currentShareVideo = null;
 
-    // Filter state (managed via popup)
     const videoFilterState = {
       search: "",
       subject: "",
@@ -3230,7 +3807,6 @@
         const res = await fetch(VIDEO_SCRIPT_URL);
         const json = await res.json();
         if (json.status === "success") {
-          // Strictly filter to ONLY the logged-in student's class
           studentClassVideos = (json.data || [])
             .filter((v) => classMatchesStudent(v.className, sClass))
             .map((v) => ({
@@ -3241,7 +3817,6 @@
           updateActiveFilterBadge();
           renderVideoContent();
 
-          // Auto-play shared video if opened from a share link
           if (pendingSharedVideo) {
             const targetKey = pendingSharedVideo.vkey;
             const targetName = pendingSharedVideo.vname.toLowerCase();
@@ -3287,7 +3862,6 @@
       renderVideoContent();
     }
 
-    // Filter / Search Popup Controls
     function openVideoFilterModal() {
       const subjSel = document.getElementById("vidFilterSubject");
       const subjects = uniqueVideoValues(studentClassVideos, "subject");
@@ -3387,7 +3961,6 @@
       badge.textContent = count > 0 ? `${count} Active` : "All";
     }
 
-    // Player Size (Only 50% and Full) & Show/Close
     function setVideoPlayerSize(size) {
       const ws = document.getElementById("vidWorkspace");
       ws.classList.remove("half-view", "full-view");
@@ -3436,7 +4009,6 @@
       document.getElementById("vidPlayerPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    // Video Share Modal
     function buildVideoShareUrl(video) {
       const base = window.location.origin + window.location.pathname;
       const p = new URLSearchParams();
@@ -3504,14 +4076,12 @@
       }
     }
 
-    // REGULAR MODE: Subject GUI first, then Units -> Chapters -> Videos
     function renderRegularTextbookVideos(container, backBtn) {
       const search = videoFilterState.search.toLowerCase();
       const filterSubj = videoFilterState.subject;
       const filterSec = videoFilterState.section;
       const activeSubj = selectedVideoSubject || filterSubj;
 
-      // Show Subject GUI Cards if no subject drilled into AND no active search/section filter
       if (!activeSubj && !search && !filterSec) {
         backBtn.classList.add("hidden");
 
@@ -3600,7 +4170,6 @@
       });
     }
 
-    // RECORDED MODE: Day-Wise Online Class List
     function renderRecordedDayVideos(container) {
       const subj = videoFilterState.subject;
       const search = videoFilterState.search.toLowerCase();
@@ -3708,7 +4277,7 @@
     }
 
     // =========================================================================
-    // TAB 5: REFER & EARN
+    // TAB 6: REFER & EARN
     // =========================================================================
     function renderDiv5Refer() {
       document.getElementById("refYourName").value = currentStudent.fullName || "";
@@ -3819,3 +4388,4 @@
   </script>
 </body>
 </html>
+ 

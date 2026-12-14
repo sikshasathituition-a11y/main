@@ -49,7 +49,7 @@
     .nav-badge { background: var(--yellow); color: var(--red-dark); padding: 3px 12px; border-radius: 4px; font-size: 12px; font-weight: 800; }
     .nav-note { color: #FEF9C3; font-size: 13px; font-weight: 600; }
 
-    .portal-container { max-width: 1020px; margin: 26px auto; padding: 0 16px 50px; }
+    .portal-container { max-width: 1040px; margin: 26px auto; padding: 0 16px 50px; }
 
     .btn-red { background: var(--red); color: #fff; border: none; padding: 10px 20px; font-size: 14px; font-weight: 700; border-radius: 5px; cursor: pointer; }
     .btn-red:hover { background: var(--red-dark); }
@@ -235,13 +235,13 @@
 
     .main-tabs {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
       gap: 10px;
       margin-bottom: 20px;
     }
     .main-tab-btn {
       padding: 12px 10px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       border: 2px solid var(--red);
       border-radius: 8px;
@@ -1223,6 +1223,217 @@
       margin-bottom: 14px;
     }
 
+    /* =======================================================
+       MODULE 7: EXAM & COPY CHECK PORTAL (SCOPED .exam-wrap, RED & YELLOW)
+       ======================================================= */
+    .exam-wrap {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .exam-wrap .exam-header {
+      background: linear-gradient(135deg, #991b1b, #dc2626);
+      color: #fff;
+      padding: 18px 22px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      border-bottom: 5px solid #facc15;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 6px 16px rgba(185, 28, 28, 0.18);
+    }
+    .exam-wrap .exam-header h2 { color: #fef08a; font-size: 1.3rem; margin-bottom: 3px; }
+    .exam-wrap .exam-header p { font-size: 0.88rem; color: #fef9c3; opacity: 0.95; }
+
+    .exam-wrap .exam-access-bar {
+      background: #fef9c3;
+      border: 1.5px solid #eab308;
+      border-left: 6px solid #dc2626;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: #7f1d1d;
+      font-weight: 700;
+    }
+    .exam-wrap .exam-access-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .exam-wrap .exam-pill-cls {
+      background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;
+      padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+    }
+    .exam-wrap .exam-pill-sub {
+      background: #facc15; color: #7f1d1d; border: 1px solid #eab308;
+      padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+    }
+
+    .exam-wrap .exam-no-access {
+      background: #fee2e2;
+      border: 1.5px solid #fca5a5;
+      border-left: 6px solid #b91c1c;
+      color: #991b1b;
+      padding: 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .exam-wrap .exam-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .exam-wrap .exam-tab-btn {
+      flex: 1;
+      min-width: 170px;
+      padding: 11px 12px;
+      border: 2px solid #b91c1c;
+      background: #fff;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #7f1d1d;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+    .exam-wrap .exam-tab-btn:hover { background: #fef2f2; }
+    .exam-wrap .exam-tab-btn.active {
+      background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+      color: #fef08a;
+      border-bottom: 4px solid #facc15;
+    }
+
+    .exam-wrap .exam-card {
+      background: #ffffff;
+      border: 1.5px solid #fde68a;
+      border-top: 4px solid #dc2626;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(185, 28, 28, 0.06);
+    }
+    .exam-wrap .exam-subcard {
+      background: #fffdf5;
+      border: 1.5px solid #fde68a;
+      border-left: 5px solid #dc2626;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .exam-wrap .exam-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .exam-wrap .exam-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .exam-wrap label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: #7f1d1d;
+      margin-bottom: 5px;
+    }
+    .exam-wrap input, .exam-wrap select, .exam-wrap textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #fcd34d;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      background: #fffdf5;
+      color: #1e293b;
+      outline: none;
+    }
+    .exam-wrap input[readonly],
+    .exam-wrap input:disabled {
+      background: #fef9c3;
+      color: #7f1d1d;
+      font-weight: 700;
+      cursor: not-allowed;
+      user-select: none;
+      opacity: 1;
+    }
+    .exam-wrap input:focus, .exam-wrap select:focus, .exam-wrap textarea:focus {
+      border-color: #dc2626;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+    .exam-wrap textarea { min-height: 95px; resize: vertical; }
+    .exam-wrap .exam-btn-sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 6px; }
+    .exam-wrap .exam-table-wrap { overflow-x: auto; }
+    .exam-wrap table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .exam-wrap th, .exam-wrap td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #fde68a; }
+    .exam-wrap th { background: #fef9c3; color: #7f1d1d; font-weight: 800; border-bottom: 2px solid #facc15; }
+    .exam-wrap .exam-badge { padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; display: inline-block; }
+    .exam-wrap .exam-badge-live { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .exam-wrap .exam-badge-upcoming { background: #fef9c3; color: #854d0e; border: 1px solid #facc15; }
+    .exam-wrap .exam-badge-ended { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .exam-wrap .exam-hidden { display: none !important; }
+    .exam-wrap .exam-notice {
+      padding: 11px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .exam-wrap .exam-notice.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .exam-wrap .exam-notice.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    #examLoader {
+      position: fixed;
+      inset: 0;
+      background: rgba(69, 10, 10, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2500;
+    }
+    .exam-spinner-card {
+      background: #fff;
+      border: 2px solid #dc2626;
+      border-top: 5px solid #facc15;
+      padding: 20px 28px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      color: #7f1d1d;
+    }
+    .exam-spinner {
+      width: 32px; height: 32px;
+      border: 4px solid #fef08a;
+      border-top-color: #dc2626;
+      border-radius: 50%;
+      animation: examSpin 0.8s linear infinite;
+      margin: 0 auto 10px;
+    }
+    @keyframes examSpin { to { transform: rotate(360deg); } }
+
+    #examImgModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 5, 5, 0.88);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2600;
+      padding: 16px;
+    }
+    #examImgModal img {
+      max-width: 95%;
+      max-height: 82vh;
+      border-radius: 8px;
+      background: #fff;
+      border: 3px solid #facc15;
+    }
+
     .footer { text-align: center; font-size: 12px; color: var(--muted); padding: 20px; border-top: 1px solid var(--border); background: #fff; }
 
     /* =======================================================
@@ -1231,7 +1442,7 @@
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       body { background: #fff !important; }
-      .top-strip, .gov-header, .nav-bar, #portalEntryView, .action-bar, .notif-panel, .main-tabs, .doc-action-strip, .readonly-panel, .no-print, .footer, .notes-modal-backdrop { display: none !important; }
+      .top-strip, .gov-header, .nav-bar, #portalEntryView, .action-bar, .notif-panel, .main-tabs, .doc-action-strip, .readonly-panel, .no-print, .footer, .notes-modal-backdrop, #examLoader, #examImgModal { display: none !important; }
       .portal-container { max-width: 100%; margin: 0; padding: 0; }
       #portalDashboard { display: block !important; }
       .module-panel { display: none !important; }
@@ -1247,7 +1458,7 @@
 
   <div class="top-strip">
     <span>Shikshya Shathi Tuition Service — Pokhara, Nepal | Phone: 9768006667</span>
-    <span>Unified Online Teacher Portal (Class Links • Attendance • Notifications • Agreement • ID Card • Upload Notes • Give Homework)</span>
+    <span>Unified Online Teacher Portal (Class Links • Attendance • Notifications • Agreement • ID Card • Upload Notes • Homework • Exam &amp; Copy Check)</span>
   </div>
 
   <header class="gov-header">
@@ -1261,7 +1472,7 @@
 
   <nav class="nav-bar">
     <span class="nav-badge">ALL-IN-ONE TEACHER DASHBOARD</span>
-    <span class="nav-note">Login with your Name, Phone Number, Password &amp; PIN to access Classes, Attendance, Notifications, Agreement, ID Card, Notes &amp; Homework</span>
+    <span class="nav-note">Login with your Name, Phone Number, Password &amp; PIN to access Classes, Attendance, Notifications, Agreement, ID Card, Notes, Homework &amp; Exams</span>
   </nav>
 
   <main class="portal-container">
@@ -1448,6 +1659,7 @@
         <button type="button" class="main-tab-btn" id="navIdCardBtn" onclick="switchDashboardTab('idcard')">4. Teacher ID Card</button>
         <button type="button" class="main-tab-btn" id="navNotesBtn" onclick="switchDashboardTab('notes')">5. Upload Notes</button>
         <button type="button" class="main-tab-btn" id="navHomeworkBtn" onclick="switchDashboardTab('homework')">6. Give Homework</button>
+        <button type="button" class="main-tab-btn" id="navExamBtn" onclick="switchDashboardTab('exam')">7. Exam &amp; Copy Check</button>
       </div>
 
       <!-- ===================================================
@@ -1779,7 +1991,6 @@
               <input type="file" id="notes_fileInput" multiple style="display:none" onchange="notesHandleFilesSelected(this.files)" />
             </div>
 
-            <!-- Visual list of dragged/selected files -->
             <div class="notes-staged-wrap" id="notes_stagedWrap">
               <div class="notes-staged-header">
                 <span id="notes_stagedCount">Dragged / Selected files (0)</span>
@@ -1823,7 +2034,6 @@
             ⚠️ No teaching subject is assigned in your teacher profile yet. You cannot upload homework until Admin assigns your subject.
           </div>
 
-          <!-- Upload Form Card -->
           <div class="hw-card" id="hwFormCard">
             <div class="hw-card-head">
               <div>
@@ -1881,7 +2091,6 @@
             </form>
           </div>
 
-          <!-- Uploaded Homework List (Subject Filtered; Self-Delete Only; No Edit) -->
           <div class="hw-card">
             <div class="hw-card-head">
               <div>
@@ -1891,6 +2100,125 @@
               <button type="button" class="btn-yellow" style="padding:7px 14px; font-size:0.82rem;" onclick="hwLoadList()">🔄 Refresh List</button>
             </div>
             <div id="hwListContainer" style="font-size:0.9rem; color:#64748b;">Loading...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================
+           TAB 7: EXAM & COPY CHECK PORTAL (ALL CLASSES • SUBJECT RESTRICTED)
+           =================================================== -->
+      <div class="module-panel" id="modExam">
+        <div class="exam-wrap">
+          <div class="exam-header">
+            <div>
+              <h2>👩‍🏫 शिक्षा साथी परीक्षा — Exam &amp; Copy Check Portal</h2>
+              <p>प्रश्नपत्र (Text/Photo/Doc) राख्नुहोस्, समय सेट गर्नुहोस् र तपाईंको विषय (Subject) अन्तर्गत सबै कक्षाका कपी जाँच्नुहोस्।</p>
+            </div>
+            <span class="nav-badge" id="examTeacherBadge">Teacher: —</span>
+          </div>
+
+          <!-- Access Summary Bar -->
+          <div class="exam-access-bar" id="examAccessBar">
+            <span>🔐 Assigned Access (All Classes • Profile Subject Restricted):</span>
+            <div class="exam-access-pills" id="examAccessPills">Loading access...</div>
+          </div>
+
+          <!-- Restricted Access Warning -->
+          <div id="examNoAccessBox" class="exam-no-access"></div>
+
+          <div id="exam-global-notice" class="exam-notice"></div>
+
+          <div class="exam-tabs" id="examTabsBar">
+            <button type="button" class="exam-tab-btn active" id="exam-tab-btn-create" onclick="examSwitchTab('create')">➕ नयाँ परीक्षा बनाउनुहोस्</button>
+            <button type="button" class="exam-tab-btn" id="exam-tab-btn-exams" onclick="examSwitchTab('exams')">📚 मेरा परीक्षाहरू</button>
+            <button type="button" class="exam-tab-btn" id="exam-tab-btn-grade" onclick="examSwitchTab('grade')">✍️ कपी जाँच र Marks</button>
+          </div>
+
+          <!-- Sub-tab 1: Create Exam -->
+          <div id="exam-tab-create" class="exam-card">
+            <h3 style="margin-top:0; margin-bottom:14px; color:#991b1b; font-size:1.08rem;">➕ नयाँ परीक्षा तथा प्रश्नपत्र</h3>
+            <div class="exam-grid-2">
+              <div><label>परीक्षाको नाम *</label><input type="text" id="exam-title" placeholder="उदा: First Term Exam"></div>
+              <div>
+                <label>शिक्षकको नाम (Locked — Profile Auto-Filled)</label>
+                <input type="text" id="exam-teacher" readonly disabled tabindex="-1" />
+              </div>
+              <div>
+                <label>कक्षा (Grade 6–10) *</label>
+                <select id="exam-class">
+                  <option value="">-- कक्षा छान्नुहोस् (Grade 6–10) --</option>
+                  <option value="6">Grade 6</option>
+                  <option value="7">Grade 7</option>
+                  <option value="8">Grade 8</option>
+                  <option value="9">Grade 9</option>
+                  <option value="10">Grade 10</option>
+                </select>
+              </div>
+              <div>
+                <label>विषय (Subject Access Restricted) *</label>
+                <select id="exam-subject"></select>
+              </div>
+              <div><label>परीक्षा मिति (Date) *</label><input type="date" id="exam-date"></div>
+              <div><label>पूर्णाङ्क (Full Marks) *</label><input type="number" id="exam-fullmarks" value="100" min="1"></div>
+              <div><label>सुरु हुने समय (Start Time) *</label><input type="time" id="exam-start"></div>
+              <div><label>सकिने समय (End Time) *</label><input type="time" id="exam-end"></div>
+            </div>
+
+            <hr style="border:none; border-top:1.5px solid #fde68a; margin:16px 0;">
+            <label>१. प्रश्न Text मा लेख्नुहोस्:</label>
+            <textarea id="exam-qntext" placeholder="प्रश्न यहाँ लेख्नुहोस्..."></textarea>
+
+            <div class="exam-grid-2" style="margin-top:12px;">
+              <div class="exam-card" style="margin:0; background:#fffdf5; border-top:3px solid #facc15;">
+                <label>२. क्यामेराबाट फोटो खिच्नुहोस्:</label>
+                <input type="file" id="exam-cam" accept="image/*" capture="environment" class="exam-hidden" onchange="examOnFilePick(event)">
+                <button type="button" class="btn-yellow exam-btn-sm" onclick="document.getElementById('exam-cam').click()">📷 फोटो खिच्नुहोस्</button>
+              </div>
+              <div class="exam-card" style="margin:0; background:#fffdf5; border-top:3px solid #facc15;">
+                <label>३. फाइल अपलोड (Doc र Photo मात्र):</label>
+                <input type="file" id="exam-upload" accept=".doc,.docx,.pdf,image/jpeg,image/png,image/webp" onchange="examOnFilePick(event)">
+                <small style="color:#64748b; display:block; margin-top:4px;">अनुमति: .doc, .docx, .pdf, .jpg, .png मात्र</small>
+              </div>
+            </div>
+            <div id="exam-file-info" style="margin-top:10px; font-weight:700; color:#991b1b;"></div>
+
+            <div id="exam-create-notice" class="exam-notice"></div>
+
+            <div style="margin-top:16px; text-align:right;">
+              <button type="button" class="btn-red" id="examSaveBtn" onclick="examCreateExam()">💾 परीक्षा Save गर्नुहोस्</button>
+            </div>
+          </div>
+
+          <!-- Sub-tab 2: My Exams -->
+          <div id="exam-tab-exams" class="exam-card exam-hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+              <strong style="color:#991b1b;">📚 मेरा विषयका परीक्षाहरू (All Classes • Subject Filtered)</strong>
+              <button type="button" class="btn-yellow exam-btn-sm" onclick="examLoadExams()">🔄 Refresh</button>
+            </div>
+            <div id="exam-exams-table" class="exam-table-wrap">लोड हुँदैछ...</div>
+          </div>
+
+          <!-- Sub-tab 3: Grade Copies -->
+          <div id="exam-tab-grade" class="exam-card exam-hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+              <strong style="color:#991b1b;">✍️ विद्यार्थीका कपी जाँच र Marks (All Classes • Assigned Subject Only)</strong>
+              <button type="button" class="btn-yellow exam-btn-sm" onclick="examLoadSubmissions()">🔄 Refresh</button>
+            </div>
+            <div class="exam-grid-2" style="margin-bottom:14px;">
+              <div>
+                <label>परीक्षा छान्नुहोस् (Assigned Subject Only):</label>
+                <select id="exam-grade-filter" onchange="examLoadSubmissions()">
+                  <option value="ALL">सबै अनुमतित परीक्षा (All Allowed Exams)</option>
+                </select>
+              </div>
+              <div>
+                <label>कक्षा अनुसार छान्नुहोस् (Class Filter):</label>
+                <select id="exam-class-filter" onchange="examRenderFilteredSubmissions()">
+                  <option value="ALL">सबै कक्षा (All Classes)</option>
+                </select>
+              </div>
+            </div>
+            <div id="exam-submissions-list">लोड हुँदैछ...</div>
           </div>
         </div>
       </div>
@@ -1913,6 +2241,21 @@
     </div>
   </div>
 
+  <!-- Exam Loader & Copy Image Preview Modal -->
+  <div id="examLoader">
+    <div class="exam-spinner-card">
+      <div class="exam-spinner"></div>
+      <div id="examLoaderMsg">लोड हुँदैछ...</div>
+    </div>
+  </div>
+  <div id="examImgModal">
+    <img id="examModalImg" src="" alt="Student Copy">
+    <div style="margin-top:12px; display:flex; gap:10px;">
+      <button type="button" class="btn-yellow" style="padding:7px 14px; font-size:13px;" onclick="examRotateImg()">🔄 Rotate 90°</button>
+      <button type="button" class="btn-red" style="padding:7px 14px; font-size:13px;" onclick="examCloseModal()">✖ Close</button>
+    </div>
+  </div>
+
   <footer class="footer">
     &copy; 2026 Shikshya Shathi Tuition Service, Pokhara, Nepal. All Rights Reserved. | Unified Teacher Portal
   </footer>
@@ -1925,6 +2268,7 @@
     const CLASS_LINKS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbylgg9Yf3q9lWBvzlRPzjTai33aqfQTMquVEWXTw7AmT7UYRRk5UXM1PmayrOIj1ykH/exec";
     const NOTES_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-04FSW6uJgAz3vfdg4x6YAchv5Zan8-yOkvlpaKxCmnnA79WigxfBmsMQXTkRRTgk-A/exec";
     const HW_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwdJtbwFsWiu6fMPPe577xXokm69TD__hFnHQAucIs7iG8PnzU72bmNiM-csXb8iQ4xA/exec";
+    const EXAM_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby1KLENYPwJzp9RPEECFh8akKWAdP2chwKlHkXuhM3EQNnK_VOkfxwNGa-3wJRCrJNPtg/exec";
     const NOTES_ADMIN_PASSWORD = "admin123"; // Must match ADMIN_PASSWORD in your Notes Code.gs
     const LOGO_URL = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizpQoT6kqBzpylWZrjpl2Zys8H_DQcD-zCVk6j4_yQ8VuXc-OutUu9dz-WIc7A2Mhn_6GTnbAFbOl0gsQ2JXA-taVQVMHp9OcFRZm3E4zekxxa-5VClLalqplkq559A-Qh62DXM4rPWllIGKVLpO44knHVhn192iTZ10s8_HpyvSyrTDY2rBumTMx1zQly/s320/ss.jpeg";
 
@@ -1973,7 +2317,8 @@
         agreement: { btn: "navAgreementBtn", panel: "modAgreement" },
         idcard: { btn: "navIdCardBtn", panel: "modIdCard" },
         notes: { btn: "navNotesBtn", panel: "modNotes" },
-        homework: { btn: "navHomeworkBtn", panel: "modHomework" }
+        homework: { btn: "navHomeworkBtn", panel: "modHomework" },
+        exam: { btn: "navExamBtn", panel: "modExam" }
       };
       Object.values(map).forEach(({ btn, panel }) => {
         document.getElementById(btn).classList.remove("active");
@@ -2066,6 +2411,9 @@
       // Initialize Give Homework Portal (restricted to teacher's profile subject)
       hwInitForTeacher(t);
 
+      // Initialize Exam & Copy Check Portal (Grade 6-10 Create, All Classes Check, Subject restricted by profile)
+      examInitForTeacher(t);
+
       await clsEnsureInitialized();
       clsFindClasses();
     }
@@ -2085,6 +2433,7 @@
       notesCloseNameModal();
       closeAttendanceFrame();
       hwResetOnLogout();
+      examResetOnLogout();
     }
 
     // =========================================================================
@@ -3298,6 +3647,8 @@
       if (["social", "social studies", "samajik"].includes(lower)) return "Social Studies";
       if (["computer", "computer science", "cs"].includes(lower)) return "Computer";
       if (["hpe", "moral", "hpe / moral", "health"].includes(lower)) return "HPE";
+      if (["account", "accounts", "accountancy"].includes(lower)) return "Accountancy";
+      if (["eco", "economics"].includes(lower)) return "Economics";
       return s;
     }
 
@@ -3352,7 +3703,6 @@
       const teacherName = currentTeacher.name.trim().toLowerCase();
       if (!teacherName) return false;
 
-      // 1. Check uploaded document filename ("... by <Teacher Name>.ext")
       const fName = String(item.fileName || "").trim();
       if (fName) {
         const dotIdx = fName.lastIndexOf(".");
@@ -3360,11 +3710,9 @@
         if (base.endsWith("by " + teacherName)) return true;
       }
 
-      // 2. Check description signature if returned by backend
       const desc = String(item.description || "").toLowerCase();
       if (desc.includes("uploaded by: " + teacherName)) return true;
 
-      // 3. Check title signature (used when uploaded without a file)
       const title = String(item.title || "").trim().toLowerCase();
       if (title.endsWith("(by " + teacherName + ")")) return true;
 
@@ -3587,7 +3935,6 @@
         }
 
         const allItems = res.data || [];
-        // Strictly filter to only the teacher's assigned profile subject(s)
         hwLoadedItems = allItems.filter(item => hwIsSubjectAllowed(item.subject));
 
         if (hwLoadedItems.length === 0) {
@@ -3673,6 +4020,552 @@
         btn.disabled = false;
         btn.textContent = "Delete";
       }
+    }
+
+    // =========================================================================
+    // MODULE 7: EXAM & COPY CHECK (ALL CLASSES OPEN • SUBJECT ACCESS RESTRICTED)
+    // =========================================================================
+    let examPickedFile = null;
+    let examRot = 0;
+    let examAllowedSubjects = [];
+    let examLoadedExams = [];
+    let examLoadedSubmissions = [];
+
+    function examClassKey(raw) {
+      return String(raw || "")
+        .toLowerCase()
+        .replace(/\b(class|grade|std|section)\b/gi, "")
+        .replace(/[^a-z0-9]/g, "");
+    }
+
+    function examClassLabel(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      const m = s.match(/^(?:class|grade|std)\s*[-:]?\s*(.+)$/i);
+      return m ? m[1].trim() : s;
+    }
+
+    function examGetAllowedSubjects(t) {
+      // Strictly split subjects by ';' (semicolon) from t.subject, fallback to t.primary_subject
+      let rawSubjects = parseSubjectsBySemicolon(t && t.subject);
+      if (rawSubjects.length === 0 && t && t.primary_subject) {
+        rawSubjects = parseSubjectsBySemicolon(t.primary_subject);
+      }
+      if (rawSubjects.length === 0 && parsedAttendanceLinks.length > 0) {
+        rawSubjects = parsedAttendanceLinks
+          .map(x => x.subject)
+          .filter(sub => sub && !/^attendance(\s+link\s+\d+)?$/i.test(sub));
+      }
+
+      const unique = [];
+      const seen = new Set();
+      rawSubjects.forEach(s => {
+        const clean = hwNormalizeSubjectName(s);
+        const key = hwSubjectComparisonKey(clean);
+        if (key && !seen.has(key)) {
+          seen.add(key);
+          unique.push(clean);
+        }
+      });
+      return unique;
+    }
+
+    function examIsSubjectAllowed(sub) {
+      const target = hwSubjectComparisonKey(sub);
+      if (!target) return false;
+      return examAllowedSubjects.some(s => hwSubjectComparisonKey(s) === target);
+    }
+
+    // All classes are allowed; only subject is restricted to the teacher's profile
+    function examHasAccess(cls, sub) {
+      return examIsSubjectAllowed(sub);
+    }
+
+    async function examInitForTeacher(t) {
+      examClearNotice("exam-global-notice");
+      examClearNotice("exam-create-notice");
+      examClearPickedFile();
+
+      // Auto-fill locked Teacher Name from profile & Nepal Today Date
+      const teacherName = (t && t.name) ? t.name.trim() : "";
+      document.getElementById("examTeacherBadge").textContent = "Teacher: " + (teacherName || "—");
+      document.getElementById("exam-teacher").value = teacherName;
+
+      const todayStr = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kathmandu",
+        year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date());
+      document.getElementById("exam-date").value = todayStr;
+
+      // Compute allowed subjects (separated by ';')
+      examAllowedSubjects = examGetAllowedSubjects(t);
+      examRenderAccessState();
+
+      if (examAllowedSubjects.length > 0) {
+        await examLoadExams();
+        await examLoadSubmissions(true); // silent preload on login
+      }
+    }
+
+    function examRenderAccessState() {
+      const pillsEl = document.getElementById("examAccessPills");
+      const noAccessEl = document.getElementById("examNoAccessBox");
+      const tabsBar = document.getElementById("examTabsBar");
+      const subSelect = document.getElementById("exam-subject");
+
+      const clsPill = `<span class="exam-pill-cls">All Classes (Create: Grade 6–10)</span>`;
+      const subPills = examAllowedSubjects.length
+        ? examAllowedSubjects.map(s => `<span class="exam-pill-sub">${escapeHtml(s)}</span>`).join("")
+        : `<span class="exam-pill-sub">No Subject Assigned</span>`;
+
+      pillsEl.innerHTML = clsPill + subPills;
+
+      if (examAllowedSubjects.length === 0) {
+        noAccessEl.style.display = "block";
+        noAccessEl.innerHTML = `⚠️ तपाईंको प्रोफाइलमा <strong>विषय (Subject)</strong> तोकिएको छैन। तपाईंलाई Access दिइएको विषयको मात्र परीक्षा र कपी जाँच गर्न मिल्ने भएकोले कृपया Admin सँग Profile मा Subject (<code>;</code> ले छुट्याएर) राख्न अनुरोध गर्नुहोस्।`;
+        tabsBar.style.display = "none";
+        document.getElementById("exam-tab-create").classList.add("exam-hidden");
+        document.getElementById("exam-tab-exams").classList.add("exam-hidden");
+        document.getElementById("exam-tab-grade").classList.add("exam-hidden");
+        subSelect.innerHTML = `<option value="">No Subject Access</option>`;
+        return;
+      }
+
+      noAccessEl.style.display = "none";
+      tabsBar.style.display = "flex";
+
+      subSelect.innerHTML = examAllowedSubjects.map(s =>
+        `<option value="${escapeAttr(s)}">${escapeHtml(s)}</option>`
+      ).join("");
+
+      examSwitchTab("create");
+    }
+
+    function examResetOnLogout() {
+      examAllowedSubjects = [];
+      examLoadedExams = [];
+      examLoadedSubmissions = [];
+      examClearPickedFile();
+      examClearNotice("exam-global-notice");
+      examClearNotice("exam-create-notice");
+      document.getElementById("exam-title").value = "";
+      document.getElementById("exam-teacher").value = "";
+      document.getElementById("exam-class").value = "";
+      document.getElementById("exam-qntext").value = "";
+      document.getElementById("exam-exams-table").innerHTML = "";
+      document.getElementById("exam-submissions-list").innerHTML = "";
+      document.getElementById("exam-grade-filter").innerHTML = `<option value="ALL">सबै अनुमतित परीक्षा (All Allowed Exams)</option>`;
+      document.getElementById("exam-class-filter").innerHTML = `<option value="ALL">सबै कक्षा (All Classes)</option>`;
+      examCloseModal();
+      examHideLoad();
+    }
+
+    function examShowNotice(targetId, msg, isErr) {
+      const el = document.getElementById(targetId);
+      el.className = "exam-notice " + (isErr ? "err" : "ok");
+      el.innerText = (isErr ? "❌ " : "✅ ") + msg;
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function examClearNotice(targetId) {
+      const el = document.getElementById(targetId);
+      el.className = "exam-notice";
+      el.innerText = "";
+    }
+
+    async function examCallApi(action, payload = {}) {
+      const res = await fetch(EXAM_SCRIPT_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action, ...payload })
+      });
+      const text = await res.text();
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch (e) {
+        throw new Error("Server बाट JSON आएन: " + text.substring(0, 120));
+      }
+      if (!json.ok) throw new Error(json.error || "API Error");
+      return json.data;
+    }
+
+    function examShowLoad(m) {
+      document.getElementById("examLoaderMsg").innerText = m;
+      document.getElementById("examLoader").style.display = "flex";
+    }
+
+    function examHideLoad() {
+      document.getElementById("examLoader").style.display = "none";
+    }
+
+    function examSwitchTab(t) {
+      examClearNotice("exam-global-notice");
+      ["create", "exams", "grade"].forEach(x => {
+        document.getElementById("exam-tab-" + x).classList.toggle("exam-hidden", x !== t);
+        document.getElementById("exam-tab-btn-" + x).classList.toggle("active", x === t);
+      });
+      if (t === "exams") examLoadExams();
+      if (t === "grade") examLoadSubmissions(false);
+    }
+
+    function examGetMimeByExt(ext, fallbackType) {
+      const map = {
+        doc: "application/msword",
+        docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        pdf: "application/pdf",
+        jpg: "image/jpeg",
+        jpeg: "image/jpeg",
+        png: "image/png",
+        webp: "image/webp"
+      };
+      return map[ext] || fallbackType;
+    }
+
+    function examOnFilePick(e) {
+      examClearNotice("exam-create-notice");
+      const f = e.target.files[0];
+      if (!f) return;
+
+      const ext = f.name.includes(".") ? f.name.split(".").pop().toLowerCase() : "";
+      const allowed = ["doc", "docx", "pdf", "jpg", "jpeg", "png", "webp"];
+      if (!allowed.includes(ext)) {
+        examShowNotice("exam-create-notice", "केवल Doc (.doc, .docx, .pdf) र Photo (.jpg, .png) मात्र अपलोड गर्न मिल्छ!", true);
+        e.target.value = "";
+        return;
+      }
+
+      const isImg = (f.type && f.type.startsWith("image/")) || ["jpg", "jpeg", "png", "webp"].includes(ext);
+      if (isImg) {
+        examShowLoad("फोटो तयार हुँदैछ...");
+        const reader = new FileReader();
+        reader.onerror = () => { examHideLoad(); examShowNotice("exam-create-notice", "फोटो पढ्न सकिएन।", true); };
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = () => { examHideLoad(); examShowNotice("exam-create-notice", "मान्य फोटो फाइल होइन।", true); };
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > 1400) { h = Math.round(h * (1400 / w)); w = 1400; }
+            const c = document.createElement("canvas");
+            c.width = w; c.height = h;
+            c.getContext("2d").drawImage(img, 0, 0, w, h);
+            const url = c.toDataURL("image/jpeg", 0.80);
+            examPickedFile = { name: f.name, mimeType: "image/jpeg", base64: url.split(",")[1] };
+            document.getElementById("exam-file-info").innerHTML = `📷 छानिएको फोटो: ${escapeHtml(f.name)} <button type="button" class="btn-red exam-btn-sm" onclick="examClearPickedFile()">हटाउनुहोस्</button>`;
+            examHideLoad();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(f);
+      } else {
+        if (f.size > 10 * 1024 * 1024) {
+          examShowNotice("exam-create-notice", "फाइल 10MB भन्दा सानो हुनुपर्छ।", true);
+          e.target.value = "";
+          return;
+        }
+        examShowLoad("फाइल तयार हुँदैछ...");
+        const reader = new FileReader();
+        reader.onerror = () => { examHideLoad(); examShowNotice("exam-create-notice", "फाइल पढ्न सकिएन।", true); };
+        reader.onload = ev => {
+          examPickedFile = {
+            name: f.name,
+            mimeType: examGetMimeByExt(ext, f.type),
+            base64: ev.target.result.split(",")[1]
+          };
+          document.getElementById("exam-file-info").innerHTML = `📄 छानिएको Doc/PDF: ${escapeHtml(f.name)} <button type="button" class="btn-red exam-btn-sm" onclick="examClearPickedFile()">हटाउनुहोस्</button>`;
+          examHideLoad();
+        };
+        reader.readAsDataURL(f);
+      }
+    }
+
+    function examClearPickedFile() {
+      examPickedFile = null;
+      const camEl = document.getElementById("exam-cam");
+      const upEl = document.getElementById("exam-upload");
+      const infoEl = document.getElementById("exam-file-info");
+      if (camEl) camEl.value = "";
+      if (upEl) upEl.value = "";
+      if (infoEl) infoEl.innerText = "";
+    }
+
+    async function examCreateExam() {
+      examClearNotice("exam-create-notice");
+      if (!currentTeacher || examAllowedSubjects.length === 0) {
+        examShowNotice("exam-create-notice", "Access Denied: तपाईंको प्रोफाइलमा विषय तोकिएको छैन।", true);
+        return;
+      }
+
+      const title = document.getElementById("exam-title").value.trim();
+      // Always lock teacherName to logged-in teacher's profile name
+      const teacherName = (currentTeacher.name || "").trim();
+      const examClass = document.getElementById("exam-class").value.trim();
+      const subject = document.getElementById("exam-subject").value.trim();
+      const examDate = document.getElementById("exam-date").value;
+      const fullMarks = document.getElementById("exam-fullmarks").value;
+      const startTime = document.getElementById("exam-start").value;
+      const endTime = document.getElementById("exam-end").value;
+      const qnText = document.getElementById("exam-qntext").value.trim();
+
+      if (!examHasAccess(examClass, subject)) {
+        examShowNotice("exam-create-notice", "Access Denied: तपाईंलाई दिइएको विषयको मात्र परीक्षा बनाउन मिल्छ।", true);
+        return;
+      }
+      if (!["6", "7", "8", "9", "10"].includes(examClass)) {
+        examShowNotice("exam-create-notice", "कृपया Grade 6 देखि Grade 10 भित्रको कक्षा छान्नुहोस्।", true);
+        return;
+      }
+      if (!title || !examClass || !subject || !examDate || !startTime || !endTime) {
+        examShowNotice("exam-create-notice", "कृपया परीक्षाको नाम, कक्षा, विषय, मिति, Start Time र End Time सबै भर्नुहोस्।", true);
+        return;
+      }
+      if (endTime <= startTime) {
+        examShowNotice("exam-create-notice", "End Time, Start Time भन्दा पछिको हुनुपर्छ।", true);
+        return;
+      }
+      if (!qnText && !examPickedFile) {
+        examShowNotice("exam-create-notice", "कृपया प्रश्न Text मा लेख्नुहोस् वा Photo / Doc अपलोड गर्नुहोस्।", true);
+        return;
+      }
+
+      try {
+        examShowLoad("परीक्षा Google Drive र Sheet मा सेभ हुँदैछ...");
+        const res = await examCallApi("createExam", {
+          title, teacherName, examClass, subject, examDate, fullMarks, startTime, endTime, qnText, fileData: examPickedFile
+        });
+        examShowNotice("exam-create-notice", res.message + " (Exam ID: " + res.examId + ")", false);
+        document.getElementById("exam-title").value = "";
+        document.getElementById("exam-qntext").value = "";
+        examClearPickedFile();
+        examLoadExams();
+      } catch (e) {
+        examShowNotice("exam-create-notice", "सेभ हुन सकेन: " + e.message, true);
+      } finally {
+        examHideLoad();
+      }
+    }
+
+    async function examLoadExams() {
+      const wrap = document.getElementById("exam-exams-table");
+      const filterSel = document.getElementById("exam-grade-filter");
+      if (examAllowedSubjects.length === 0) {
+        examLoadedExams = [];
+        filterSel.innerHTML = `<option value="ALL">सबै अनुमतित परीक्षा (All Allowed Exams)</option>`;
+        wrap.innerHTML = `<p style="color:#b91c1c; font-weight:700;">तपाईंको प्रोफाइलमा विषयको Access तोकिएको छैन।</p>`;
+        return;
+      }
+
+      try {
+        const allExams = await examCallApi("getTeacherExams");
+        // All classes allowed; strictly filter exams by teacher's assigned subject(s)
+        examLoadedExams = (allExams || []).filter(e => examHasAccess(e.examClass, e.subject));
+
+        const prevFilter = filterSel.value;
+        filterSel.innerHTML = `<option value="ALL">सबै अनुमतित परीक्षा (All Allowed Exams)</option>` +
+          examLoadedExams.map(e => `<option value="${escapeAttr(e.examId)}">${escapeHtml(e.title)} - Class ${escapeHtml(examClassLabel(e.examClass))} (${escapeHtml(e.subject)})</option>`).join("");
+        if (prevFilter && examLoadedExams.some(e => e.examId === prevFilter)) {
+          filterSel.value = prevFilter;
+        }
+
+        if (!examLoadedExams.length) {
+          wrap.innerHTML = `<p style="color:#64748b; font-weight:600;">तपाईंको विषय (${escapeHtml(examAllowedSubjects.join(", "))}) को कुनै परीक्षा भेटिएन।</p>`;
+          return;
+        }
+
+        wrap.innerHTML = `<table><thead><tr><th>Exam / Subject</th><th>Class</th><th>Date &amp; Time</th><th>Qn Type</th><th>Full Marks</th><th>Status</th><th>Action</th></tr></thead><tbody>
+          ${examLoadedExams.map(e => `<tr>
+            <td><strong>${escapeHtml(e.title)}</strong><br><small style="color:#7f1d1d; font-weight:700;">${escapeHtml(e.subject)}</small></td>
+            <td><strong>Class ${escapeHtml(examClassLabel(e.examClass))}</strong></td>
+            <td>${escapeHtml(e.examDate)}<br><small>${escapeHtml(e.startTime)} - ${escapeHtml(e.endTime)}</small></td>
+            <td>${escapeHtml(e.qnType)} ${e.qnFileUrl ? `<br><a href="${escapeAttr(sanitizeUrl(e.qnFileUrl))}" target="_blank" rel="noopener noreferrer" style="color:#b91c1c; font-weight:700;">View File</a>` : ""}</td>
+            <td><strong>${escapeHtml(e.fullMarks)}</strong></td>
+            <td><span class="exam-badge ${e.status === 'Active' ? 'exam-badge-live' : 'exam-badge-ended'}">${escapeHtml(e.status)}</span></td>
+            <td><button type="button" class="btn-outline exam-btn-sm" onclick="examToggleStatus('${escapeAttr(e.examId)}','${e.status === 'Active' ? 'Closed' : 'Active'}')">${e.status === 'Active' ? 'Close' : 'Activate'}</button></td>
+          </tr>`).join("")}</tbody></table>`;
+      } catch (e) {
+        examShowNotice("exam-global-notice", e.message, true);
+      }
+    }
+
+    async function examToggleStatus(examId, newStatus) {
+      const targetExam = examLoadedExams.find(e => e.examId === examId);
+      if (!targetExam || !examHasAccess(targetExam.examClass, targetExam.subject)) {
+        examShowNotice("exam-global-notice", "Access Denied: यो परीक्षा परिमार्जन गर्ने अनुमति छैन।", true);
+        return;
+      }
+      try {
+        examShowLoad("अपडेट हुँदैछ...");
+        await examCallApi("toggleExamStatus", { examId, newStatus });
+        await examLoadExams();
+      } catch (e) {
+        examShowNotice("exam-global-notice", e.message, true);
+      } finally {
+        examHideLoad();
+      }
+    }
+
+    async function examLoadSubmissions(silent = false) {
+      const el = document.getElementById("exam-submissions-list");
+      const classFilterSel = document.getElementById("exam-class-filter");
+      if (examAllowedSubjects.length === 0) {
+        examLoadedSubmissions = [];
+        el.innerHTML = `<p style="color:#b91c1c; font-weight:700;">Access Denied: तपाईंको प्रोफाइलमा विषय तोकिएको छैन।</p>`;
+        return;
+      }
+
+      const selectedExamId = document.getElementById("exam-grade-filter").value;
+      if (selectedExamId !== "ALL" && !examLoadedExams.some(e => e.examId === selectedExamId)) {
+        examShowNotice("exam-global-notice", "Access Denied: तपाईंलाई यो परीक्षाको कपी जाँच गर्ने अनुमति छैन।", true);
+        return;
+      }
+
+      try {
+        if (!silent) examShowLoad("कपीहरू लोड हुँदैछन्...");
+        const rawList = await examCallApi("getExamSubmissions", { examId: selectedExamId });
+
+        // All classes allowed; strictly filter submissions by teacher's assigned Subject(s)
+        examLoadedSubmissions = (rawList || []).filter(s => {
+          const linkedExam = examLoadedExams.find(e =>
+            (s.examId && e.examId === s.examId) ||
+            (s.examTitle && e.title === s.examTitle && hwSubjectComparisonKey(e.subject) === hwSubjectComparisonKey(s.subject))
+          );
+          const subClass = s.studentClass || (linkedExam ? linkedExam.examClass : "");
+          const subSubject = s.subject || (linkedExam ? linkedExam.subject : "");
+          return examHasAccess(subClass, subSubject);
+        });
+
+        // Populate Class Filter dropdown dynamically from allowed submissions
+        const prevClass = classFilterSel.value || "ALL";
+        const uniqueClasses = [];
+        const seenClsKeys = new Set();
+        examLoadedSubmissions.forEach(s => {
+          const lbl = examClassLabel(s.studentClass);
+          const key = examClassKey(lbl);
+          if (key && !seenClsKeys.has(key)) {
+            seenClsKeys.add(key);
+            uniqueClasses.push(lbl);
+          }
+        });
+        uniqueClasses.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+        classFilterSel.innerHTML = `<option value="ALL">सबै कक्षा (All Classes)</option>` +
+          uniqueClasses.map(c => `<option value="${escapeAttr(c)}">Class ${escapeHtml(c)}</option>`).join("");
+        if (prevClass !== "ALL" && seenClsKeys.has(examClassKey(prevClass))) {
+          classFilterSel.value = prevClass;
+        }
+
+        examRenderFilteredSubmissions();
+      } catch (e) {
+        examShowNotice("exam-global-notice", e.message, true);
+      } finally {
+        if (!silent) examHideLoad();
+      }
+    }
+
+    function examRenderFilteredSubmissions() {
+      const el = document.getElementById("exam-submissions-list");
+      const selectedClass = document.getElementById("exam-class-filter").value;
+
+      const filtered = examLoadedSubmissions.filter(s => {
+        if (selectedClass === "ALL") return true;
+        return examClassKey(s.studentClass) === examClassKey(selectedClass);
+      });
+
+      if (!filtered.length) {
+        el.innerHTML = `<p style="color:#64748b; font-weight:600;">तपाईंको विषय (${escapeHtml(examAllowedSubjects.join(", "))}) मा${selectedClass !== "ALL" ? ` Class ${escapeHtml(selectedClass)} को` : ""} कुनै कपी बुझाइएको छैन।</p>`;
+        return;
+      }
+
+      el.innerHTML = filtered.map(s => `<div class="exam-subcard">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong style="color:#991b1b; font-size:1rem;">${escapeHtml(s.studentName)}</strong>
+            <span style="font-weight:700; color:#7f1d1d;">(Class: ${escapeHtml(s.studentClass)}, Roll: ${escapeHtml(s.rollNo)})</span><br>
+            <small style="color:#475569; font-weight:600;">${escapeHtml(s.examTitle)} — ${escapeHtml(s.subject)} | ${escapeHtml(s.submittedAt)}</small>
+          </div>
+          <span class="exam-badge ${s.adminStatus === 'Approved' ? 'exam-badge-live' : 'exam-badge-upcoming'}">${escapeHtml(s.adminStatus)}</span>
+        </div>
+        <div style="margin:10px 0; display:flex; gap:8px; flex-wrap:wrap;">
+          ${(s.copyFileIds || []).map((fid, i) => `<button type="button" class="btn-yellow exam-btn-sm" onclick="examPreviewFile('${escapeAttr(fid)}','${escapeAttr((s.copyFileUrls && s.copyFileUrls[i]) || '')}')">🖼️ Copy Page ${i + 1}</button>`).join("")}
+        </div>
+        <div class="exam-grid-3" style="align-items:end;">
+          <div><label>Full Marks</label><input type="number" id="exam-fm-${escapeAttr(s.submissionId)}" value="${escapeAttr(s.fullMarks || 100)}"></div>
+          <div><label>Obtained Marks</label><input type="number" id="exam-om-${escapeAttr(s.submissionId)}" value="${s.obtainedMarks !== null && s.obtainedMarks !== undefined ? escapeAttr(s.obtainedMarks) : ''}" placeholder="Marks"></div>
+          <div><label>Remarks</label><input type="text" id="exam-rem-${escapeAttr(s.submissionId)}" value="${escapeAttr(s.teacherRemarks)}" placeholder="Remarks"></div>
+        </div>
+        <div id="exam-msg-${escapeAttr(s.submissionId)}" class="exam-notice"></div>
+        <div style="margin-top:10px; text-align:right;">
+          <button type="button" class="btn-red exam-btn-sm" onclick="examSaveMarks('${escapeAttr(s.submissionId)}')">💾 Marks Save गर्नुहोस्</button>
+        </div>
+      </div>`).join("");
+    }
+
+    async function examSaveMarks(submissionId) {
+      const subItem = examLoadedSubmissions.find(s => s.submissionId === submissionId);
+      if (!subItem) {
+        examShowNotice("exam-global-notice", "Access Denied: यो कपी जाँच गर्ने अनुमति छैन।", true);
+        return;
+      }
+
+      const fullMarks = document.getElementById("exam-fm-" + submissionId).value;
+      const obtainedMarks = document.getElementById("exam-om-" + submissionId).value;
+      const teacherRemarks = document.getElementById("exam-rem-" + submissionId).value;
+
+      if (obtainedMarks === "") {
+        examShowNotice("exam-msg-" + submissionId, "Obtained Marks राख्नुहोस्।", true);
+        return;
+      }
+
+      const gradedByName = (currentTeacher && currentTeacher.name) ? currentTeacher.name.trim() : "Teacher";
+
+      try {
+        examShowLoad("Marks सेभ हुँदैछ...");
+        const res = await examCallApi("saveStudentMarks", {
+          submissionId,
+          fullMarks,
+          obtainedMarks,
+          teacherRemarks,
+          gradedBy: gradedByName
+        });
+        examShowNotice("exam-msg-" + submissionId, res.message, false);
+        setTimeout(() => examLoadSubmissions(false), 1200);
+      } catch (e) {
+        examShowNotice("exam-msg-" + submissionId, e.message, true);
+      } finally {
+        examHideLoad();
+      }
+    }
+
+    async function examPreviewFile(fileId, fallbackUrl) {
+      try {
+        examShowLoad("फोटो खुल्दैछ...");
+        const res = await examCallApi("getFileBase64", { fileId });
+        if (res.mimeType && res.mimeType.startsWith("image/")) {
+          examRot = 0;
+          const img = document.getElementById("examModalImg");
+          img.style.transform = "rotate(0deg)";
+          img.src = `data:${res.mimeType};base64,${res.base64}`;
+          document.getElementById("examImgModal").style.display = "flex";
+        } else {
+          window.open(fallbackUrl || res.url, "_blank", "noopener,noreferrer");
+        }
+      } catch (e) {
+        if (fallbackUrl) window.open(fallbackUrl, "_blank", "noopener,noreferrer");
+        else examShowNotice("exam-global-notice", e.message, true);
+      } finally {
+        examHideLoad();
+      }
+    }
+
+    function examRotateImg() {
+      examRot = (examRot + 90) % 360;
+      document.getElementById("examModalImg").style.transform = `rotate(${examRot}deg)`;
+    }
+
+    function examCloseModal() {
+      document.getElementById("examImgModal").style.display = "none";
+      document.getElementById("examModalImg").src = "";
     }
   </script>
 </body>

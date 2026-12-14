@@ -111,34 +111,35 @@
     }
 
     .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--red-700), var(--red-600));
       color: var(--white);
       box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
     }
-    .btn-primary:hover { background: linear-gradient(135deg, var(--red-800), var(--red-700)); }
+    .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, var(--red-800), var(--red-700)); }
 
     .btn-yellow {
       background: linear-gradient(135deg, var(--yellow-400), var(--yellow-500));
       color: var(--red-900);
       box-shadow: 0 4px 12px rgba(234, 179, 8, 0.28);
     }
-    .btn-yellow:hover { background: linear-gradient(135deg, var(--yellow-300), var(--yellow-400)); }
+    .btn-yellow:hover:not(:disabled) { background: linear-gradient(135deg, var(--yellow-300), var(--yellow-400)); }
 
     .btn-outline {
       background: var(--white);
       color: var(--red-700);
       border: 2px solid var(--red-600);
     }
-    .btn-outline:hover { background: var(--red-50); }
+    .btn-outline:hover:not(:disabled) { background: var(--red-50); }
 
     .btn-light {
       background: var(--red-50);
       color: var(--red-800);
       border: 1px solid #fecaca;
     }
-    .btn-light:hover { background: var(--red-100); }
+    .btn-light:hover:not(:disabled) { background: var(--red-100); }
 
     .btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: 8px; }
 
@@ -207,10 +208,10 @@
     .alert-warning { background: var(--yellow-100); color: #854d0e; border: 1px solid var(--yellow-500); }
     .alert-success { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
 
-    /* 6-Tab Navigation */
+    /* 7-Tab Navigation */
     .portal-nav {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 8px;
       margin-bottom: 16px;
     }
@@ -223,7 +224,7 @@
       cursor: pointer;
       text-align: center;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--red-900);
       box-shadow: var(--shadow-sm);
       transition: all 0.2s ease;
@@ -527,7 +528,7 @@
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* =====================================================================
-       DIV 6: HOMEWORK PORTAL (AUTO CLASS + AAJA/HIJO/ASTI DETECTION)
+       DIV 6: HOMEWORK PORTAL
        ===================================================================== */
     .hw-banner {
       background: linear-gradient(135deg, var(--red-800), var(--red-600));
@@ -622,9 +623,7 @@
       font-size: 0.88rem;
     }
 
-    .hw-day-group {
-      margin-bottom: 18px;
-    }
+    .hw-day-group { margin-bottom: 18px; }
     .hw-day-group-head {
       background: linear-gradient(90deg, var(--yellow-300), var(--yellow-100));
       border-left: 5px solid var(--red-700);
@@ -671,11 +670,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .hw-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
+    .hw-badges { display: flex; flex-wrap: wrap; gap: 5px; }
     .hw-date-text {
       font-size: 0.78rem;
       font-weight: 700;
@@ -713,10 +708,197 @@
       white-space: nowrap;
       max-width: 175px;
     }
-    .hw-file-btns {
+    .hw-file-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
+    /* =====================================================================
+       DIV 7: EXAM & RESULT (RED & YELLOW THEME)
+       ===================================================================== */
+    .exam-subtabs {
       display: flex;
-      gap: 6px;
-      flex-shrink: 0;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .exam-subtab-btn {
+      flex: 1;
+      min-width: 170px;
+      padding: 11px 14px;
+      border: 2px solid var(--border-warm);
+      background: var(--bg-cream);
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--red-900);
+      transition: all 0.16s ease;
+    }
+    .exam-subtab-btn:hover {
+      border-color: var(--red-500);
+      background: var(--yellow-50);
+    }
+    .exam-subtab-btn.active {
+      background: linear-gradient(135deg, var(--red-700), var(--red-600));
+      color: var(--yellow-300);
+      border-color: var(--yellow-400);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exam-list-box {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 16px;
+    }
+
+    .exam-item-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-warm);
+      border-left: 5px solid var(--red-600);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .exam-item-card:last-child { margin-bottom: 0; }
+
+    .exam-workspace-card {
+      background: var(--white);
+      border: 2.5px solid var(--red-600);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .exam-qn-box {
+      background: var(--yellow-50);
+      border: 2px dashed var(--yellow-500);
+      border-radius: 12px;
+      padding: 14px;
+      white-space: pre-wrap;
+      margin-bottom: 16px;
+      color: var(--text-dark);
+      font-size: 0.94rem;
+    }
+
+    .exam-identity-strip {
+      background: linear-gradient(90deg, var(--yellow-100), var(--red-50));
+      border: 1.5px solid var(--yellow-400);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .exam-camera-box {
+      border: 2px dashed var(--red-600);
+      background: var(--yellow-50);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+
+    .exam-preview-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      justify-content: center;
+    }
+
+    .exam-preview-item {
+      position: relative;
+      width: 112px;
+      border: 2px solid var(--yellow-400);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+    .exam-preview-item img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+    .exam-remove-img {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: var(--red-700);
+      color: var(--yellow-300);
+      border: 1.5px solid var(--yellow-300);
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    .exam-result-card {
+      background: var(--white);
+      border: 1.5px solid var(--border-warm);
+      border-top: 4px solid var(--red-600);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exam-loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 8, 8, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1150;
+      padding: 16px;
+    }
+    .exam-loader-card {
+      background: var(--white);
+      border: 3px solid var(--yellow-400);
+      padding: 22px 28px;
+      border-radius: 14px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--red-900);
+      box-shadow: var(--shadow-md);
+      max-width: 320px;
+      width: 100%;
+    }
+
+    .exam-img-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 6, 6, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1160;
+      padding: 16px;
+    }
+    .exam-img-modal img {
+      max-width: 95%;
+      max-height: 82vh;
+      border-radius: 10px;
+      border: 3px solid var(--yellow-400);
+      background: #fff;
     }
 
     /* =====================================================================
@@ -1561,31 +1743,32 @@
         padding: 0 8px 28px;
       }
 
-      /* Compact single-row 6 options sticky at top on scroll */
+      /* Compact single-row 7 options sticky at top on scroll */
       .portal-nav {
         position: sticky;
         top: 0;
         z-index: 60;
         background: linear-gradient(135deg, var(--red-800), var(--red-600));
         margin: 0 -8px 12px -8px;
-        padding: 6px 4px;
+        padding: 6px 3px;
         border-bottom: 3px solid var(--yellow-400);
-        grid-template-columns: repeat(6, 1fr);
-        gap: 3px;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 2px;
         box-shadow: 0 4px 12px rgba(127, 29, 29, 0.25);
       }
 
       .nav-tab {
-        padding: 6px 1px;
-        border-radius: 8px;
+        padding: 5px 1px;
+        border-radius: 7px;
         border-width: 1.5px;
-        font-size: 0.59rem;
+        font-size: 0.53rem;
         line-height: 1.15;
         background: rgba(255, 255, 255, 0.94);
         gap: 2px;
+        min-width: 0;
       }
 
-      .nav-tab span.tab-icon { font-size: 0.95rem; margin-bottom: 1px; }
+      .nav-tab span.tab-icon { font-size: 0.9rem; margin-bottom: 1px; }
 
       .nav-tab.active {
         background: var(--yellow-400);
@@ -1629,7 +1812,7 @@
 
     @media print {
       body { background: #fff !important; }
-      .topbar, .portal-nav, #div1-profile, #div2-notes, #div6-homework, #div4-videos, #div5-refer, .id-actions, .no-print, #previewModal, #videoFilterModal, #shareModal { display: none !important; }
+      .topbar, .portal-nav, #div1-profile, #div2-notes, #div6-homework, #div4-videos, #div5-refer, #div7-exam, .id-actions, .no-print, #previewModal, #videoFilterModal, #shareModal, #examLoader, #examImgModal { display: none !important; }
       #div3-idcard { display: block !important; border: none !important; box-shadow: none !important; }
       .id-card-preview { box-shadow: none !important; margin: 20px auto; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
@@ -1687,10 +1870,10 @@
       </div>
     </section>
 
-    <!-- 6-TAB PORTAL SECTION -->
+    <!-- 7-TAB PORTAL SECTION -->
     <section id="portalSection" class="hidden">
 
-      <!-- 6 Compact Tabs -->
+      <!-- 7 Compact Tabs -->
       <div class="portal-nav" role="tablist">
         <button class="nav-tab active" data-target="div1-profile" type="button">
           <span class="tab-icon">👤</span>
@@ -1703,6 +1886,10 @@
         <button class="nav-tab" data-target="div6-homework" type="button">
           <span class="tab-icon">📝</span>
           <span>Homework</span>
+        </button>
+        <button class="nav-tab" data-target="div7-exam" type="button">
+          <span class="tab-icon">✍️</span>
+          <span>Exam</span>
         </button>
         <button class="nav-tab" data-target="div3-idcard" type="button">
           <span class="tab-icon">🪪</span>
@@ -1756,11 +1943,10 @@
         </div>
       </div>
 
-      <!-- TAB 3 / DIV 6: HOMEWORK (AUTO CLASS FROM STUDENT ID + AAJA / HIJO / ASTI) -->
+      <!-- TAB 3 / DIV 6: HOMEWORK -->
       <div id="div6-homework" class="portal-div card hidden">
         <div class="card-body">
 
-          <!-- Auto-detected Student ID & Class Banner -->
           <div class="hw-banner">
             <div>
               <h3>📝 Daily Homework (दैनिक गृहकार्य)</h3>
@@ -1772,7 +1958,6 @@
             <button type="button" class="btn btn-yellow btn-sm" onclick="loadStudentHomework()">🔄 Refresh</button>
           </div>
 
-          <!-- Aaja / Hijo / Asti Quick Day Selector -->
           <div class="hw-day-tabs" id="hwDayTabs">
             <button type="button" class="hw-day-btn active" data-hwday="all" onclick="setHomeworkDayFilter('all')">
               <span>📋 All</span>
@@ -1796,7 +1981,6 @@
             </button>
           </div>
 
-          <!-- Subject & Specific Date Filter -->
           <div class="hw-filter-bar">
             <div>
               <label for="hwFilterSubject">Subject (विषय)</label>
@@ -1828,12 +2012,116 @@
             </div>
           </div>
 
-          <!-- Homework Display Area -->
           <div id="hwContentArea"></div>
         </div>
       </div>
 
-      <!-- TAB 4 / DIV 3: STUDENT ID CARD -->
+      <!-- TAB 4 / DIV 7: EXAM & RESULT -->
+      <div id="div7-exam" class="portal-div card hidden">
+        <div class="card-body">
+
+          <!-- Auto-loaded Profile Banner for Exam -->
+          <div class="hw-banner">
+            <div>
+              <h3>✍️ शिक्षा साथी परीक्षा (Online Exam &amp; Result)</h3>
+              <div class="hw-banner-chips">
+                <span class="hero-chip gold" id="examBannerName">👤 Name: -</span>
+                <span class="hero-chip" id="examBannerClass">🎓 Class: -</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-yellow btn-sm" onclick="refreshCurrentExamTab()">🔄 Refresh</button>
+          </div>
+
+          <!-- Sub-Tabs: Today's Exam vs My Result -->
+          <div class="exam-subtabs">
+            <button type="button" class="exam-subtab-btn active" id="examSubBtnExams" onclick="switchExamSubTab('exams')">
+              📝 आजको परीक्षा (Today's Exam)
+            </button>
+            <button type="button" class="exam-subtab-btn" id="examSubBtnResults" onclick="switchExamSubTab('results')">
+              🏆 मेरो नतिजा (My Result)
+            </button>
+          </div>
+
+          <!-- Sub-Tab 1: Today's Exam -->
+          <div id="examTabExams">
+            <div class="exam-list-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                <strong style="color:var(--red-900);">📅 आजका परीक्षाहरू (<span id="examTodayInfo">लोड हुँदैछ...</span>)</strong>
+                <button type="button" class="btn btn-yellow btn-sm" onclick="loadTodaysExams()">🔄 Refresh</button>
+              </div>
+              <div id="examListArea">
+                <div class="status-box"><div class="spinner"></div><p>आजका परीक्षाहरू लोड हुँदैछन्...</p></div>
+              </div>
+            </div>
+
+            <!-- Active Exam Workspace -->
+            <div id="examWorkspace" class="exam-workspace-card hidden">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                <strong id="examWsTitle" style="font-size:1.1rem; color:var(--red-800);"></strong>
+                <button type="button" class="btn btn-light btn-sm" onclick="closeExamWorkspace()">✖ बन्द गर्नुहोस्</button>
+              </div>
+
+              <div class="alert alert-warning" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                <span>⏱️ समय: <strong id="examWsWindow"></strong></span>
+                <span>बाँकी समय: <strong id="examWsCountdown">--:--</strong></span>
+              </div>
+
+              <h4 style="margin:10px 0 8px; color:var(--red-900);">📄 प्रश्नपत्र (Question Paper)</h4>
+              <div class="exam-qn-box">
+                <div id="examWsQnText"></div>
+                <div id="examWsQnFile" style="margin-top:10px;"></div>
+              </div>
+
+              <h4 style="margin:10px 0 8px; color:var(--red-900);">👤 कपीमा जाने विवरण (Teacher लाई Name र Class मात्र देखिन्छ)</h4>
+              <div class="exam-identity-strip">
+                <div>
+                  <div style="font-weight:800; color:var(--red-900);">नाम (Name): <span id="examAutoName">-</span></div>
+                  <div style="font-weight:700; color:var(--red-800); font-size:0.9rem;">कक्षा (Class): <span id="examAutoClass">-</span></div>
+                </div>
+                <span class="badge badge-yellow">🔒 Phone/ID गोप्य रहन्छ • PDF मा Name र Class मात्र</span>
+              </div>
+
+              <div class="exam-camera-box">
+                <p style="margin:0 0 6px; font-weight:800; color:var(--red-800);">📸 कपीको फोटो खिचेर PDF बनाउनुहोस्</p>
+                <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-muted);">
+                  अन्य फाइल अपलोड गर्न मिल्दैन। क्यामेराबाट एक-एक गरी सबै पेज खिच्नुहोस् — ती सबै पेजको एउटा PDF बन्नेछ।
+                </p>
+                <input type="file" id="examCamInput" accept="image/*" capture="environment" class="hidden" onchange="onExamPhotoCaptured(event)" />
+                <button type="button" class="btn btn-primary" onclick="document.getElementById('examCamInput').click()">
+                  📷 फोटो खिच्नुहोस् (Take Copy Photo)
+                </button>
+                <div id="examPhotoPreviews" class="exam-preview-grid"></div>
+                <div id="examPdfReadyBadge" class="hidden" style="margin-top:12px;">
+                  <span class="badge badge-green" id="examPdfBadgeText">📄 PDF तयार छ</span>
+                </div>
+              </div>
+
+              <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+                <button type="button" id="examDownloadPdfBtn" class="btn btn-yellow hidden" onclick="downloadExamCopyPdf()">
+                  📄 Save / Download PDF
+                </button>
+                <button type="button" class="btn btn-primary" onclick="submitExamCopy()">
+                  ✅ PDF बनाएर उत्तर कपी पठाउनुहोस् (Submit)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-Tab 2: My Result (Strictly Auto-loaded Self Result Only) -->
+          <div id="examTabResults" class="hidden">
+            <div class="alert alert-warning" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span>🔒 यहाँ तपाईंको आफ्नै नतिजा मात्र देखिन्छ। शिक्षकले Marks हालेर <strong>Admin ले OK</strong> गरेपछि नतिजा देखिनेछ।</span>
+              <button type="button" class="btn btn-yellow btn-sm" onclick="loadMyExamResults()">🔄 नतिजा Refresh</button>
+            </div>
+            <div id="examResultsArea">
+              <div class="status-box"><div class="spinner"></div><p>तपाईंको नतिजा लोड हुँदैछ...</p></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TAB 5 / DIV 3: STUDENT ID CARD -->
       <div id="div3-idcard" class="portal-div card hidden">
         <div class="card-body">
           <div class="id-stage">
@@ -1875,11 +2163,10 @@
         </div>
       </div>
 
-      <!-- TAB 5 / DIV 4: CLASS VIDEOS -->
+      <!-- TAB 6 / DIV 4: CLASS VIDEOS -->
       <div id="div4-videos" class="portal-div card hidden">
         <div class="card-body">
 
-          <!-- Mode Switcher & Refresh -->
           <div class="vid-top-bar">
             <div class="vid-mode-switcher">
               <button class="vid-mode-btn active" id="btnRegularMode" type="button" onclick="switchVideoMode('regular')">
@@ -1893,7 +2180,6 @@
             <button class="btn btn-yellow btn-sm" type="button" onclick="loadVideos()">🔄 Refresh</button>
           </div>
 
-          <!-- Elongated Filter / Search Button -->
           <div class="vid-filter-row">
             <button type="button" class="vid-filter-trigger" onclick="openVideoFilterModal()">
               <span>🔍 Filter / Search</span>
@@ -1904,10 +2190,8 @@
             </button>
           </div>
 
-          <!-- Video Workspace -->
           <div class="vid-workspace half-view" id="vidWorkspace">
 
-            <!-- Video Player Panel -->
             <div class="vid-player-panel hidden" id="vidPlayerPanel">
               <div class="vid-player-header">
                 <strong>Video Player</strong>
@@ -1936,7 +2220,6 @@
               </div>
             </div>
 
-            <!-- Video Content Panel -->
             <div class="vid-content-panel">
               <div id="videoListContainer">
                 <div class="vid-status-msg">Loading videos from Shikshya Sathi Server...</div>
@@ -1947,7 +2230,7 @@
         </div>
       </div>
 
-      <!-- TAB 6 / DIV 5: REFER & EARN -->
+      <!-- TAB 7 / DIV 5: REFER & EARN -->
       <div id="div5-refer" class="portal-div card hidden">
         <div class="card-body">
           <div class="offer-banner">
@@ -2204,6 +2487,19 @@
     </div>
   </div>
 
+  <!-- Exam Loader & Image Preview Modal -->
+  <div id="examLoader" class="exam-loader-overlay">
+    <div class="exam-loader-card">
+      <div class="spinner"></div>
+      <div id="examLoaderMsg">लोड हुँदैछ...</div>
+    </div>
+  </div>
+
+  <div id="examImgModal" class="exam-img-modal" onclick="if(event.target===this) closeExamImgModal()">
+    <img id="examModalImg" src="" alt="Preview" />
+    <button type="button" class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="closeExamImgModal()">✖ Close</button>
+  </div>
+
   <!-- Global Toast -->
   <div class="global-toast" id="globalToast"></div>
 
@@ -2215,6 +2511,7 @@
     const NOTES_SCRIPT_URL    = "https://script.google.com/macros/s/AKfycbz-04FSW6uJgAz3vfdg4x6YAchv5Zan8-yOkvlpaKxCmnnA79WigxfBmsMQXTkRRTgk-A/exec";
     const VIDEO_SCRIPT_URL    = "https://script.google.com/macros/s/AKfycbyTASQVCz4_j841HPk9SS1ApUHX0uVZ6-YbXluIEnYsiBvLf1TqJLp-n02ElqT8J3VpCg/exec";
     const HOMEWORK_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwdJtbwFsWiu6fMPPe577xXokm69TD__hFnHQAucIs7iG8PnzU72bmNiM-csXb8iQ4xA/exec";
+    const EXAM_SCRIPT_URL     = "https://script.google.com/macros/s/AKfycby1KLENYPwJzp9RPEECFh8akKWAdP2chwKlHkXuhM3EQNnK_VOkfxwNGa-3wJRCrJNPtg/exec";
 
     const ADMIN_WHATSAPP_DISPLAY = "9768006667";
     const ADMIN_WHATSAPP_WA = "9779768006667";
@@ -2227,7 +2524,6 @@
     let customPhotoDataUrl = null;
     let globalToastTimer = null;
 
-    // Deep-link params for shared notes / shared videos
     const urlParams = new URLSearchParams(window.location.search);
     let pendingSharedNote = urlParams.get("shareNote") === "1" ? {
       c: urlParams.get("c") || "",
@@ -2358,12 +2654,10 @@
       return map[String(classStr || "").trim().toLowerCase()] || "";
     }
 
-    // Detects student's class from student record (via Student ID lookup / studentClass)
     function detectStudentClassFromProfile(student) {
       if (!student) return "";
       const direct = extractClassNumber(student.studentClass);
       if (direct) return direct;
-      // Fallback: check if studentId encodes class like "CLS8", "C10", "-9-", etc.
       const idMatch = String(student.studentId || "").match(/(?:class|cls|grade|c|g)[-_ ]?(10|[6-9])\b/i);
       if (idMatch) return idMatch[1];
       return "";
@@ -2456,6 +2750,8 @@
       studentHomeworkList = [];
       homeworkDayFilter = "all";
 
+      resetExamModuleState();
+
       closeVideoPlayer();
       selectedVideoSubject = "";
       resetVideoFilterStateOnly();
@@ -2470,7 +2766,7 @@
     document.getElementById("logoutBtn").addEventListener("click", performLogout);
 
     // =========================================================================
-    // 6-TAB PORTAL CONTROLLER
+    // 7-TAB PORTAL CONTROLLER
     // =========================================================================
     function openPortal() {
       document.body.classList.add("portal-active");
@@ -2482,6 +2778,7 @@
       renderDiv1Profile();
       initDiv2Notes();
       initDiv6Homework();
+      initDiv7Exam();
       renderDiv3IdCard();
       initDiv4Videos();
       renderDiv5Refer();
@@ -2900,22 +3197,20 @@
     }
 
     // =========================================================================
-    // TAB 3: HOMEWORK (AUTO-DETECT CLASS FROM STUDENT ID + AAJA / HIJO / ASTI)
+    // TAB 3: HOMEWORK
     // =========================================================================
     let studentHomeworkList = [];
-    let homeworkDayFilter = "all"; // 'all', '0' (आजको), '1' (हिजोको), '2' (अस्तिको), 'older', 'custom'
+    let homeworkDayFilter = "all";
 
     function normalizeHomeworkDate(raw) {
       if (!raw) return "";
       const str = String(raw).trim();
 
-      // Exact YYYY-MM-DD or YYYY/MM/DD (avoid UTC shift)
       if (/^\d{4}[-/]\d{1,2}[-/]\d{1,2}$/.test(str)) {
         const [y, m, d] = str.split(/[-/]/);
         return `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
       }
 
-      // DD-MM-YYYY or MM-DD-YYYY
       const dmyMatch = str.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
       if (dmyMatch) {
         const p1 = Number(dmyMatch[1]);
@@ -2927,7 +3222,6 @@
         return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
       }
 
-      // ISO Timestamp from Google Sheets / Apps Script -> Local Time (Nepal)
       const parsed = new Date(str);
       if (!isNaN(parsed.getTime())) {
         return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, "0")}-${String(parsed.getDate()).padStart(2, "0")}`;
@@ -3014,7 +3308,6 @@
           throw new Error(json.message || "Failed to load homework.");
         }
 
-        // Filter strictly to the student's auto-detected class
         studentHomeworkList = (json.data || [])
           .filter((item) => classMatchesStudent(item.className, detectedClass))
           .map((item) => {
@@ -3065,11 +3358,7 @@
 
     function onHomeworkDatePicked() {
       const picked = document.getElementById("hwFilterDate").value;
-      if (picked) {
-        homeworkDayFilter = "custom";
-      } else {
-        homeworkDayFilter = "all";
-      }
+      homeworkDayFilter = picked ? "custom" : "all";
       updateHomeworkDayTabButtons();
       renderHomeworkContent();
     }
@@ -3122,7 +3411,6 @@
         return;
       }
 
-      // Group by Date / Day (आजको, हिजोको, अस्तिको, etc.)
       const groups = [];
       const groupMap = {};
       filtered.forEach((item) => {
@@ -3184,6 +3472,703 @@
           </div>
         </div>
       `).join("");
+    }
+
+    // =========================================================================
+    // TAB 4: EXAM & RESULT (PROFILE AUTO-LOAD, SELF-ONLY RESULT, CAMERA -> PDF)
+    // =========================================================================
+    let examTodaysList = [];
+    let activeExam = null;
+    let examTimer = null;
+    let examPages = []; // [{ previewUrl, width, height }]
+    let currentExamSubTab = "exams";
+    let generatedPdfCache = null; // { blob, base64, fileName, jpegPages }
+
+    function showExamLoader(msg) {
+      document.getElementById("examLoaderMsg").textContent = msg || "लोड हुँदैछ...";
+      document.getElementById("examLoader").style.display = "flex";
+    }
+    function hideExamLoader() {
+      document.getElementById("examLoader").style.display = "none";
+    }
+
+    function openExamImgModal(src) {
+      document.getElementById("examModalImg").src = src;
+      document.getElementById("examImgModal").style.display = "flex";
+    }
+    function closeExamImgModal() {
+      document.getElementById("examImgModal").style.display = "none";
+      document.getElementById("examModalImg").src = "";
+    }
+
+    async function callExamApi(action, payload = {}) {
+      const res = await fetch(EXAM_SCRIPT_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action, ...payload })
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || "Exam API Error");
+      return json.data;
+    }
+
+    function resetExamModuleState() {
+      closeExamWorkspace();
+      examTodaysList = [];
+      currentExamSubTab = "exams";
+      document.getElementById("examSubBtnExams").classList.add("active");
+      document.getElementById("examSubBtnResults").classList.remove("active");
+      document.getElementById("examTabExams").classList.remove("hidden");
+      document.getElementById("examTabResults").classList.add("hidden");
+    }
+
+    function initDiv7Exam() {
+      const s = currentStudent || {};
+      const myName = s.fullName || "-";
+      const myClass = s.studentClass || detectStudentClassFromProfile(s) || "Not Set";
+
+      document.getElementById("examBannerName").textContent = `👤 Name: ${myName}`;
+      document.getElementById("examBannerClass").textContent = `🎓 Class: ${myClass}`;
+
+      resetExamModuleState();
+      loadTodaysExams();
+    }
+
+    function switchExamSubTab(tab) {
+      currentExamSubTab = tab;
+      document.getElementById("examTabExams").classList.toggle("hidden", tab !== "exams");
+      document.getElementById("examTabResults").classList.toggle("hidden", tab !== "results");
+      document.getElementById("examSubBtnExams").classList.toggle("active", tab === "exams");
+      document.getElementById("examSubBtnResults").classList.toggle("active", tab === "results");
+
+      if (tab === "results") {
+        loadMyExamResults();
+      }
+    }
+
+    function refreshCurrentExamTab() {
+      if (currentExamSubTab === "results") {
+        loadMyExamResults();
+      } else {
+        loadTodaysExams();
+      }
+    }
+
+    async function loadTodaysExams() {
+      const area = document.getElementById("examListArea");
+      const s = currentStudent || {};
+      const myClass = detectStudentClassFromProfile(s) || String(s.studentClass || "").trim();
+
+      if (!myClass) {
+        document.getElementById("examTodayInfo").textContent = getLocalTodayYYYYMMDD();
+        area.innerHTML = `<div class="status-box">⚠️ तपाईंको प्रोफाइलमा कक्षा (Class) उल्लेख गरिएको छैन। कृपया फारम अपडेट गर्नुहोस्।</div>`;
+        return;
+      }
+
+      area.innerHTML = `<div class="status-box"><div class="spinner"></div><p>Class ${escapeHtml(myClass)} का आजका परीक्षाहरू लोड हुँदैछन्...</p></div>`;
+
+      try {
+        const data = await callExamApi("getTodaysExams");
+        document.getElementById("examTodayInfo").textContent = `${data.today || ""} | समय: ${data.serverTime || ""}`;
+
+        const allToday = data.exams || [];
+        examTodaysList = allToday.filter((ex) =>
+          classMatchesStudent(ex.examClass, myClass) ||
+          String(ex.examClass || "").trim().toUpperCase() === "ALL"
+        );
+
+        renderTodaysExams();
+      } catch (e) {
+        area.innerHTML = `<div class="status-box">❌ परीक्षा लोड गर्न समस्या भयो: ${escapeHtml(e.message)}</div>`;
+      }
+    }
+
+    function renderTodaysExams() {
+      const el = document.getElementById("examListArea");
+      if (!examTodaysList.length) {
+        el.innerHTML = `<div class="status-box">📭 आजको लागि तपाईंको कक्षाको कुनै परीक्षा छैन।</div>`;
+        return;
+      }
+
+      el.innerHTML = examTodaysList.map((ex) => {
+        let badge = `<span class="badge badge-yellow">🟡 UPCOMING</span>`;
+        let btn = `<button type="button" class="btn btn-light btn-sm" disabled>समय भएको छैन</button>`;
+
+        if (ex.liveState === "LIVE") {
+          badge = `<span class="badge badge-green">🟢 LIVE NOW</span>`;
+          btn = `<button type="button" class="btn btn-primary btn-sm" onclick="openExamWorkspace('${escapeHtml(ex.examId)}')">📝 परीक्षा दिनुहोस्</button>`;
+        } else if (ex.liveState === "ENDED") {
+          badge = `<span class="badge badge-red">🔴 ENDED</span>`;
+          btn = `<button type="button" class="btn btn-light btn-sm" disabled>समय सकियो</button>`;
+        }
+
+        return `
+          <div class="exam-item-card">
+            <div>
+              <strong style="color:var(--red-900); font-size:0.98rem;">
+                ${escapeHtml(ex.title)} — ${escapeHtml(ex.subject)}
+              </strong> ${badge}
+              <div style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">
+                Class: <b>${escapeHtml(ex.examClass)}</b> &bull;
+                Time: <b>${escapeHtml(ex.startTime)} - ${escapeHtml(ex.endTime)}</b> &bull;
+                Full Marks: <b>${escapeHtml(ex.fullMarks)}</b>
+              </div>
+            </div>
+            <div>${btn}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openExamWorkspace(examId) {
+      const ex = examTodaysList.find((x) => x.examId === examId);
+      if (!ex || ex.liveState !== "LIVE") return;
+
+      activeExam = ex;
+      examPages = [];
+      generatedPdfCache = null;
+
+      const s = currentStudent || {};
+      const studentName = s.fullName || "-";
+      const studentClass = s.studentClass || detectStudentClassFromProfile(s) || ex.examClass || "-";
+
+      document.getElementById("examWsTitle").textContent = `${ex.title} (${ex.subject} - Class ${ex.examClass})`;
+      document.getElementById("examWsWindow").textContent = `${ex.startTime} - ${ex.endTime}`;
+      document.getElementById("examWsQnText").textContent = ex.qnText || "(प्रश्न तलको फाइल/फोटोमा हेर्नुहोस्)";
+      document.getElementById("examAutoName").textContent = studentName;
+      document.getElementById("examAutoClass").textContent = studentClass;
+
+      const fDiv = document.getElementById("examWsQnFile");
+      fDiv.innerHTML = ex.qnFileId
+        ? `<button type="button" class="btn btn-yellow btn-sm" onclick="previewExamQnFile('${escapeHtml(ex.qnFileId)}', '${escapeHtml(ex.qnFileUrl || "")}')">👁️ प्रश्न फाइल/फोटो हेर्नुहोस् (${escapeHtml(ex.qnFileName || "Question")})</button>`
+        : "";
+
+      renderExamPhotoPreviews();
+      document.getElementById("examWorkspace").classList.remove("hidden");
+      startExamCountdown(ex.endTime);
+      document.getElementById("examWorkspace").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeExamWorkspace() {
+      activeExam = null;
+      examPages = [];
+      generatedPdfCache = null;
+      if (examTimer) {
+        clearInterval(examTimer);
+        examTimer = null;
+      }
+      const ws = document.getElementById("examWorkspace");
+      if (ws) ws.classList.add("hidden");
+    }
+
+    function startExamCountdown(endHHMM) {
+      if (examTimer) clearInterval(examTimer);
+      const tick = () => {
+        const now = new Date();
+        const [h, m] = String(endHHMM || "23:59").split(":").map(Number);
+        const end = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0);
+        const diff = Math.floor((end - now) / 1000);
+        const cdEl = document.getElementById("examWsCountdown");
+        if (diff <= 0) {
+          cdEl.textContent = "00:00 (सकियो)";
+          clearInterval(examTimer);
+          return;
+        }
+        cdEl.textContent = `${String(Math.floor(diff / 60)).padStart(2, "0")}:${String(diff % 60).padStart(2, "0")}`;
+      };
+      tick();
+      examTimer = setInterval(tick, 1000);
+    }
+
+    async function previewExamQnFile(fileId, fallbackUrl) {
+      try {
+        showExamLoader("प्रश्न फाइल खुल्दैछ...");
+        const res = await callExamApi("getFileBase64", { fileId });
+        if (res.mimeType && res.mimeType.startsWith("image/")) {
+          openExamImgModal(`data:${res.mimeType};base64,${res.base64}`);
+        } else {
+          window.open(fallbackUrl || res.url, "_blank", "noopener");
+        }
+      } catch (e) {
+        if (fallbackUrl) window.open(fallbackUrl, "_blank", "noopener");
+        else alert(e.message);
+      } finally {
+        hideExamLoader();
+      }
+    }
+
+    function onExamPhotoCaptured(e) {
+      const file = e.target.files?.[0];
+      e.target.value = "";
+      if (!file) return;
+      if (!file.type || !file.type.startsWith("image/")) {
+        alert("फोटो (Image) मात्र अपलोड गर्न मिल्छ!");
+        return;
+      }
+
+      showExamLoader("फोटो तयार हुँदैछ...");
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > 1400) {
+            h = Math.round(h * (1400 / w));
+            w = 1400;
+          }
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          const url = c.toDataURL("image/jpeg", 0.82);
+
+          examPages.push({ previewUrl: url, width: w, height: h });
+          generatedPdfCache = null;
+          hideExamLoader();
+          renderExamPhotoPreviews();
+        };
+        img.onerror = () => {
+          hideExamLoader();
+          alert("फोटो पढ्न समस्या भयो। कृपया पुन: खिच्नुहोस्।");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeExamPage(idx) {
+      examPages.splice(idx, 1);
+      generatedPdfCache = null;
+      renderExamPhotoPreviews();
+    }
+
+    function renderExamPhotoPreviews() {
+      const grid = document.getElementById("examPhotoPreviews");
+      const dlBtn = document.getElementById("examDownloadPdfBtn");
+      const pdfBadge = document.getElementById("examPdfReadyBadge");
+
+      if (!examPages.length) {
+        grid.innerHTML = "";
+        dlBtn.classList.add("hidden");
+        pdfBadge.classList.add("hidden");
+        return;
+      }
+
+      grid.innerHTML = examPages.map((p, i) => `
+        <div class="exam-preview-item">
+          <img src="${p.previewUrl}" onclick="openExamImgModal('${p.previewUrl}')" alt="Page ${i + 1}" />
+          <button type="button" class="exam-remove-img" onclick="removeExamPage(${i})" title="Remove Page">×</button>
+          <div style="font-size:0.76rem; padding:4px; font-weight:700; color:var(--red-900); background:var(--yellow-100);">
+            Page ${i + 1}
+          </div>
+        </div>
+      `).join("");
+
+      dlBtn.classList.remove("hidden");
+      pdfBadge.classList.remove("hidden");
+      document.getElementById("examPdfBadgeText").textContent = `📄 ${examPages.length} पेजको PDF बन्न तयार छ (Name & Class सहित)`;
+    }
+
+    // =========================================================================
+    // PURE-JS MULTI-PAGE CAMERA PHOTOS -> PDF GENERATOR
+    // (Embeds ONLY Student Name & Class + Exam Subject inside the PDF)
+    // =========================================================================
+    function loadImageAsync(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function base64ToUint8(b64) {
+      const bin = atob(b64);
+      const len = bin.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    function uint8ToBase64(bytes) {
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    function asciiBytes(str) {
+      const arr = new Uint8Array(str.length);
+      for (let i = 0; i < str.length; i++) arr[i] = str.charCodeAt(i) & 0xff;
+      return arr;
+    }
+
+    function buildPdfBytesFromJpegPages(jpegPages) {
+      // Standard A4 in PDF points: 595.28 x 841.89
+      const pageW = "595.28";
+      const pageH = "841.89";
+      const chunks = [];
+      let offset = 0;
+      const offsets = {};
+
+      const pushBytes = (u8) => {
+        chunks.push(u8);
+        offset += u8.length;
+      };
+      const pushAscii = (str) => pushBytes(asciiBytes(str));
+
+      pushAscii("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+
+      const numPages = jpegPages.length;
+      const pageObjIds = [];
+      for (let i = 0; i < numPages; i++) {
+        pageObjIds.push(5 + i * 3);
+      }
+
+      // Obj 1: Catalog
+      offsets[1] = offset;
+      pushAscii("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+      // Obj 2: Pages
+      offsets[2] = offset;
+      pushAscii(`2 0 obj\n<< /Type /Pages /Kids [${pageObjIds.map((id) => id + " 0 R").join(" ")}] /Count ${numPages} >>\nendobj\n`);
+
+      for (let i = 0; i < numPages; i++) {
+        const p = jpegPages[i];
+        const imgId = 3 + i * 3;
+        const contentId = 4 + i * 3;
+        const pageId = 5 + i * 3;
+
+        // Image XObject
+        offsets[imgId] = offset;
+        pushAscii(
+          `${imgId} 0 obj\n` +
+          `<< /Type /XObject /Subtype /Image /Width ${p.width} /Height ${p.height} ` +
+          `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.bytes.length} >>\n` +
+          `stream\n`
+        );
+        pushBytes(p.bytes);
+        pushAscii("\nendstream\nendobj\n");
+
+        // Content Stream
+        const streamStr = `q\n${pageW} 0 0 ${pageH} 0 0 cm\n/Im0 Do\nQ\n`;
+        offsets[contentId] = offset;
+        pushAscii(`${contentId} 0 obj\n<< /Length ${streamStr.length} >>\nstream\n${streamStr}endstream\nendobj\n`);
+
+        // Page Object
+        offsets[pageId] = offset;
+        pushAscii(
+          `${pageId} 0 obj\n` +
+          `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] ` +
+          `/Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contentId} 0 R >>\n` +
+          `endobj\n`
+        );
+      }
+
+      const totalObjs = 2 + numPages * 3;
+      const xrefOffset = offset;
+
+      pushAscii(`xref\n0 ${totalObjs + 1}\n`);
+      pushAscii("0000000000 65535 f \n");
+      for (let id = 1; id <= totalObjs; id++) {
+        const offStr = String(offsets[id]).padStart(10, "0");
+        pushAscii(`${offStr} 00000 n \n`);
+      }
+
+      pushAscii(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+
+      const finalPdf = new Uint8Array(offset);
+      let pos = 0;
+      for (const c of chunks) {
+        finalPdf.set(c, pos);
+        pos += c.length;
+      }
+      return finalPdf;
+    }
+
+    async function buildExamCopyPdf() {
+      if (generatedPdfCache) return generatedPdfCache;
+
+      const s = currentStudent || {};
+      const studentName = String(s.fullName || "Student").trim();
+      const studentClass = String(s.studentClass || detectStudentClassFromProfile(s) || activeExam?.examClass || "").trim();
+      const examTitle = String(activeExam?.title || "Exam").trim();
+      const examSubject = String(activeExam?.subject || "").trim();
+
+      const A4_W = 1240;
+      const A4_H = 1754;
+      const total = examPages.length;
+      const composedPages = [];
+
+      for (let i = 0; i < total; i++) {
+        const img = await loadImageAsync(examPages[i].previewUrl);
+        const canvas = document.createElement("canvas");
+        canvas.width = A4_W;
+        canvas.height = A4_H;
+        const ctx = canvas.getContext("2d");
+
+        // White page background
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, A4_W, A4_H);
+
+        let headerH = 0;
+        if (i === 0) {
+          // Page 1 Header: ONLY Student Name, Class, Exam Subject (No phone / No Roll/ID)
+          headerH = 178;
+          ctx.fillStyle = "#991b1b";
+          ctx.fillRect(0, 0, A4_W, 74);
+          ctx.fillStyle = "#facc15";
+          ctx.fillRect(0, 74, A4_W, 8);
+
+          ctx.fillStyle = "#fde047";
+          ctx.font = "bold 32px Segoe UI, Arial, sans-serif";
+          ctx.fillText("SHIKSHYA SATHI TUITION SERVICE — ANSWER COPY", 34, 48);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 24px Segoe UI, Arial, sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText(`Page 1 / ${total}`, A4_W - 34, 47);
+          ctx.textAlign = "left";
+
+          ctx.fillStyle = "#fefce8";
+          ctx.fillRect(0, 82, A4_W, headerH - 82);
+          ctx.strokeStyle = "#fde68a";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(0, headerH);
+          ctx.lineTo(A4_W, headerH);
+          ctx.stroke();
+
+          ctx.fillStyle = "#7f1d1d";
+          ctx.font = "bold 30px Segoe UI, Arial, sans-serif";
+          ctx.fillText(`Student Name: ${studentName}`, 34, 126);
+
+          ctx.fillStyle = "#1f2937";
+          ctx.font = "bold 26px Segoe UI, Arial, sans-serif";
+          ctx.fillText(`Class: ${studentClass}`, 34, 162);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#991b1b";
+          ctx.fillText(`${examTitle}${examSubject ? " • " + examSubject : ""}`, A4_W - 34, 162);
+          ctx.textAlign = "left";
+        } else {
+          // Page 2+ Slim Header
+          headerH = 74;
+          ctx.fillStyle = "#fefce8";
+          ctx.fillRect(0, 0, A4_W, headerH);
+          ctx.fillStyle = "#dc2626";
+          ctx.fillRect(0, headerH - 4, A4_W, 4);
+
+          ctx.fillStyle = "#7f1d1d";
+          ctx.font = "bold 24px Segoe UI, Arial, sans-serif";
+          ctx.fillText(`Name: ${studentName}   |   Class: ${studentClass}`, 34, 46);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#991b1b";
+          ctx.fillText(`${examSubject || examTitle}   |   Page ${i + 1} / ${total}`, A4_W - 34, 46);
+          ctx.textAlign = "left";
+        }
+
+        // Draw captured copy photo fitted cleanly below header
+        const pad = 26;
+        const availW = A4_W - pad * 2;
+        const availH = A4_H - headerH - pad * 2;
+        const scale = Math.min(availW / img.width, availH / img.height);
+        const drawW = Math.round(img.width * scale);
+        const drawH = Math.round(img.height * scale);
+        const drawX = Math.round((A4_W - drawW) / 2);
+        const drawY = Math.round(headerH + pad + (availH - drawH) / 2);
+
+        ctx.drawImage(img, drawX, drawY, drawW, drawH);
+
+        const pageDataUrl = canvas.toDataURL("image/jpeg", 0.84);
+        const b64 = pageDataUrl.split(",")[1];
+        composedPages.push({
+          width: A4_W,
+          height: A4_H,
+          base64: b64,
+          bytes: base64ToUint8(b64)
+        });
+      }
+
+      const pdfBytes = buildPdfBytesFromJpegPages(composedPages);
+      const pdfBlob = new Blob([pdfBytes], { type: "application/pdf" });
+      const pdfBase64 = uint8ToBase64(pdfBytes);
+
+      const safeName = studentName.replace(/[^a-zA-Z0-9\u0900-\u097F_-]+/g, "_");
+      const safeClass = studentClass.replace(/[^a-zA-Z0-9_-]+/g, "_");
+      const safeSubj = (examSubject || "Exam").replace(/[^a-zA-Z0-9_-]+/g, "_");
+      const fileName = `${safeName}_Class_${safeClass}_${safeSubj}.pdf`;
+
+      generatedPdfCache = { blob: pdfBlob, base64: pdfBase64, fileName, jpegPages: composedPages };
+      return generatedPdfCache;
+    }
+
+    async function downloadExamCopyPdf() {
+      if (!examPages.length) {
+        alert("कृपया पहिले कपीको फोटो खिच्नुहोस्।");
+        return;
+      }
+      try {
+        showExamLoader("PDF तयार हुँदैछ...");
+        const pdfData = await buildExamCopyPdf();
+        const url = URL.createObjectURL(pdfData.blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = pdfData.fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showGlobalToast(`📄 PDF सेभ भयो: ${pdfData.fileName}`);
+      } catch (e) {
+        alert("PDF बनाउन समस्या भयो: " + e.message);
+      } finally {
+        hideExamLoader();
+      }
+    }
+
+    async function submitExamCopy() {
+      if (!activeExam) return;
+      if (!examPages.length) {
+        alert("कृपया कम्तीमा १ पेज कपीको फोटो खिच्नुहोस्।");
+        return;
+      }
+
+      const s = currentStudent || {};
+      const studentName = String(s.fullName || "").trim();
+      // Match examClass format if numeric/string matches, else profile class
+      const studentClass = String(activeExam.examClass || detectStudentClassFromProfile(s) || s.studentClass || "").trim();
+      // Internal identifier for self-only result matching; phone is intentionally blank
+      const rollNo = String(s.studentId || studentName).trim();
+
+      if (!studentName || !studentClass) {
+        alert("तपाईंको प्रोफाइलमा Name र Class पूरा हुनुपर्छ।");
+        return;
+      }
+
+      try {
+        showExamLoader("फोटोहरूलाई PDF बनाएर Google Drive मा सेभ हुँदैछ...");
+        const pdfData = await buildExamCopyPdf();
+
+        let res;
+        try {
+          // Primary: Submit single generated PDF containing ONLY Student Name & Class
+          res = await callExamApi("submitStudentCopy", {
+            examId: activeExam.examId,
+            studentName,
+            studentClass,
+            rollNo,
+            phone: "",
+            pages: [{
+              mimeType: "application/pdf",
+              base64: pdfData.base64,
+              fileName: pdfData.fileName
+            }]
+          });
+        } catch (pdfUploadErr) {
+          // Fallback if backend Apps Script strictly expects JPEG image pages to build PDF server-side
+          res = await callExamApi("submitStudentCopy", {
+            examId: activeExam.examId,
+            studentName,
+            studentClass,
+            rollNo,
+            phone: "",
+            pages: pdfData.jpegPages.map((p) => ({
+              mimeType: "image/jpeg",
+              base64: p.base64
+            }))
+          });
+        }
+
+        alert(`✅ ${res.message || "उत्तर कपी सफलतापूर्वक बुझाइयो!"}\nSubmission ID: ${res.submissionId || "Saved"}`);
+        closeExamWorkspace();
+        loadTodaysExams();
+      } catch (e) {
+        alert("त्रुटि: " + e.message);
+      } finally {
+        hideExamLoader();
+      }
+    }
+
+    async function loadMyExamResults() {
+      const area = document.getElementById("examResultsArea");
+      const s = currentStudent || {};
+      const classNum = detectStudentClassFromProfile(s);
+      const rawClass = String(s.studentClass || "").trim();
+      const rollNo = String(s.studentId || s.fullName || "").trim();
+      const myNormName = normalizeName(s.fullName);
+
+      const classCandidates = [...new Set([classNum, rawClass].filter(Boolean))];
+      if (!classCandidates.length) {
+        area.innerHTML = `<div class="status-box">⚠️ तपाईंको प्रोफाइलमा कक्षा (Class) उल्लेख गरिएको छैन।</div>`;
+        return;
+      }
+
+      area.innerHTML = `<div class="status-box"><div class="spinner"></div><p>तपाईंको नतिजा खोजिँदैछ...</p></div>`;
+
+      try {
+        const responses = await Promise.all(
+          classCandidates.map((cls) =>
+            callExamApi("getStudentResults", { studentClass: cls, rollNo }).catch(() => [])
+          )
+        );
+
+        const combined = responses.flat();
+        // Deduplicate & strictly enforce self-only visibility by matching logged-in student's fullName
+        const seen = new Set();
+        const myResults = combined.filter((item) => {
+          if (normalizeName(item.studentName) !== myNormName) return false;
+          const key = `${item.examId || ""}_${item.examTitle || ""}_${item.subject || ""}_${item.obtainedMarks || ""}`;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+
+        if (!myResults.length) {
+          area.innerHTML = `
+            <div class="status-box">
+              📭 हालसम्म तपाईंको प्रकाशित नतिजा भेटिएन।<br />
+              <span style="font-size:0.82rem;">शिक्षकले Marks हालेर Admin ले Approve गरेपछि यहाँ देखिनेछ।</span>
+            </div>`;
+          return;
+        }
+
+        area.innerHTML = myResults.map((item) => {
+          let box = `<div class="alert alert-warning" style="margin-top:10px; margin-bottom:0;">📝 Status: ${escapeHtml(item.adminStatus)}</div>`;
+          if (item.adminStatus === "Approved") {
+            const pct = item.fullMarks ? ((item.obtainedMarks / item.fullMarks) * 100).toFixed(1) : 0;
+            box = `
+              <div class="alert alert-success" style="margin-top:10px; margin-bottom:0;">
+                ✅ <strong>Approved Result:</strong> ${escapeHtml(item.obtainedMarks)} / ${escapeHtml(item.fullMarks)} (<strong>${pct}%</strong>)
+                ${item.teacherRemarks ? `<br><small>Remarks: ${escapeHtml(item.teacherRemarks)}</small>` : ""}
+              </div>`;
+          } else if (item.adminStatus === "Pending Admin Approval") {
+            box = `
+              <div class="alert alert-warning" style="margin-top:10px; margin-bottom:0;">
+                ⏳ Marks प्रविष्ट भइसकेको छ — Admin ले OK गरेपछि देखिनेछ।
+              </div>`;
+          }
+
+          return `
+            <div class="exam-result-card">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:6px;">
+                <strong style="color:var(--red-900); font-size:1rem;">${escapeHtml(item.examTitle)} — ${escapeHtml(item.subject)}</strong>
+                <span class="badge badge-yellow">Class ${escapeHtml(item.studentClass)}</span>
+              </div>
+              <div style="font-size:0.84rem; color:var(--text-muted); margin-top:3px;">
+                👤 ${escapeHtml(item.studentName)}
+              </div>
+              ${box}
+            </div>
+          `;
+        }).join("");
+      } catch (e) {
+        area.innerHTML = `<div class="status-box">❌ नतिजा लोड गर्न समस्या भयो: ${escapeHtml(e.message)}</div>`;
+      }
     }
 
     // =========================================================================
@@ -3506,6 +4491,7 @@
           closePreview();
           closeVideoFilterModal();
           closeShareModal();
+          closeExamImgModal();
         }
         return;
       }
@@ -3551,7 +4537,7 @@
     });
 
     // =========================================================================
-    // TAB 4: STUDENT ID CARD
+    // TAB 5: STUDENT ID CARD
     // =========================================================================
     function renderDiv3IdCard() {
       const s = currentStudent;
@@ -3565,827 +4551,825 @@
       document.getElementById("idSubjects").textContent = s.subject || "-";
       document.getElementById("idAddress").textContent = s.address || "-";
       document.getElementById("idStartDate").textContent = s.startingDate || "2083";
-      document.getElementById("idGender").textContent = s.gender || "STUDENT";
+document.getElementById("idGender").textContent = s.gender || "STUDENT";
+const photoBox = document.getElementById("idPhotoBox");
+  if (customPhotoDataUrl) {
+    photoBox.innerHTML = `<img src="${customPhotoDataUrl}" alt="Student Photo" />`;
+  } else {
+    photoBox.textContent = getInitials(s.fullName);
+  }
+}
 
-      const photoBox = document.getElementById("idPhotoBox");
-      if (customPhotoDataUrl) {
-        photoBox.innerHTML = `<img src="${customPhotoDataUrl}" alt="Student Photo" />`;
-      } else {
-        photoBox.textContent = getInitials(s.fullName);
-      }
-    }
+document.getElementById("idPhotoInput").addEventListener("change", (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    customPhotoDataUrl = ev.target.result;
+    renderDiv3IdCard();
+  };
+  reader.readAsDataURL(file);
+});
 
-    document.getElementById("idPhotoInput").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        customPhotoDataUrl = ev.target.result;
-        renderDiv3IdCard();
-      };
-      reader.readAsDataURL(file);
-    });
+document.getElementById("printIdBtn").addEventListener("click", () => window.print());
 
-    document.getElementById("printIdBtn").addEventListener("click", () => window.print());
+document.getElementById("downloadIdBtn").addEventListener("click", () => {
+  const s = currentStudent;
+  const canvas = document.createElement("canvas");
+  canvas.width = 900;
+  canvas.height = 540;
+  const ctx = canvas.getContext("2d");
 
-    document.getElementById("downloadIdBtn").addEventListener("click", () => {
-      const s = currentStudent;
-      const canvas = document.createElement("canvas");
-      canvas.width = 900;
-      canvas.height = 540;
-      const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, 900, 540);
+  ctx.strokeStyle = "#b91c1c";
+  ctx.lineWidth = 10;
+  ctx.strokeRect(5, 5, 890, 530);
 
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, 900, 540);
-      ctx.strokeStyle = "#b91c1c";
-      ctx.lineWidth = 10;
-      ctx.strokeRect(5, 5, 890, 530);
+  ctx.fillStyle = "#b91c1c";
+  ctx.fillRect(10, 10, 880, 105);
+  ctx.fillStyle = "#facc15";
+  ctx.fillRect(10, 115, 880, 12);
 
-      ctx.fillStyle = "#b91c1c";
-      ctx.fillRect(10, 10, 880, 105);
-      ctx.fillStyle = "#facc15";
-      ctx.fillRect(10, 115, 880, 12);
+  ctx.fillStyle = "#fde047";
+  ctx.font = "bold 32px Segoe UI, Arial";
+  ctx.fillText("STUDENT IDENTITY CARD", 36, 58);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "20px Segoe UI, Arial";
+  ctx.fillText(s.schoolName || "Shikshya Sathi Tuition Service • Pokhara", 36, 92);
 
-      ctx.fillStyle = "#fde047";
-      ctx.font = "bold 32px Segoe UI, Arial";
-      ctx.fillText("STUDENT IDENTITY CARD", 36, 58);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "20px Segoe UI, Arial";
-      ctx.fillText(s.schoolName || "Shikshya Sathi Tuition Service • Pokhara", 36, 92);
+  ctx.fillStyle = "#facc15";
+  ctx.fillRect(660, 36, 200, 44);
+  ctx.fillStyle = "#7f1d1d";
+  ctx.font = "bold 20px Segoe UI, Arial";
+  ctx.fillText(`ID: ${s.studentId || "N/A"}`, 676, 65);
 
-      ctx.fillStyle = "#facc15";
-      ctx.fillRect(660, 36, 200, 44);
-      ctx.fillStyle = "#7f1d1d";
-      ctx.font = "bold 20px Segoe UI, Arial";
-      ctx.fillText(`ID: ${s.studentId || "N/A"}`, 676, 65);
+  ctx.fillStyle = "#fef9c3";
+  ctx.fillRect(40, 160, 190, 230);
+  ctx.strokeStyle = "#eab308";
+  ctx.lineWidth = 5;
+  ctx.strokeRect(40, 160, 190, 230);
 
-      ctx.fillStyle = "#fef9c3";
-      ctx.fillRect(40, 160, 190, 230);
-      ctx.strokeStyle = "#eab308";
-      ctx.lineWidth = 5;
-      ctx.strokeRect(40, 160, 190, 230);
+  const drawTextDetails = () => {
+    ctx.fillStyle = "#991b1b";
+    ctx.font = "bold 30px Segoe UI, Arial";
+    ctx.fillText(s.fullName || "-", 265, 192);
 
-      const drawTextDetails = () => {
-        ctx.fillStyle = "#991b1b";
-        ctx.font = "bold 30px Segoe UI, Arial";
-        ctx.fillText(s.fullName || "-", 265, 192);
+    const lines = [
+      `Class / Sec: ${s.studentClass || "-"}${s.section ? " / " + s.section : ""}`,
+      `Date of Birth: ${s.dob || "-"}`,
+      `Phone No: ${s.phoneNo || "-"}`,
+      `Guardian: ${s.parentsName || "-"}`,
+      `Subjects: ${s.subject || "-"}`,
+      `Address: ${s.address || "-"}`
+    ];
+    ctx.fillStyle = "#1f2937";
+    ctx.font = "21px Segoe UI, Arial";
+    lines.forEach((line, idx) => ctx.fillText(line.slice(0, 50), 265, 240 + idx * 36));
 
-        const lines = [
-          `Class / Sec: ${s.studentClass || "-"}${s.section ? " / " + s.section : ""}`,
-          `Date of Birth: ${s.dob || "-"}`,
-          `Phone No: ${s.phoneNo || "-"}`,
-          `Guardian: ${s.parentsName || "-"}`,
-          `Subjects: ${s.subject || "-"}`,
-          `Address: ${s.address || "-"}`
-        ];
-        ctx.fillStyle = "#1f2937";
-        ctx.font = "21px Segoe UI, Arial";
-        lines.forEach((line, idx) => ctx.fillText(line.slice(0, 50), 265, 240 + idx * 36));
+    ctx.fillStyle = "#facc15";
+    ctx.fillRect(10, 470, 880, 60);
+    ctx.fillStyle = "#7f1d1d";
+    ctx.font = "bold 20px Segoe UI, Arial";
+    ctx.fillText(`Joined: ${s.startingDate || "-"}`, 36, 507);
+    ctx.fillText(`VERIFIED STUDENT • ${s.gender || ""}`, 560, 507);
 
-        ctx.fillStyle = "#facc15";
-        ctx.fillRect(10, 470, 880, 60);
-        ctx.fillStyle = "#7f1d1d";
-        ctx.font = "bold 20px Segoe UI, Arial";
-        ctx.fillText(`Joined: ${s.startingDate || "-"}`, 36, 507);
-        ctx.fillText(`VERIFIED STUDENT • ${s.gender || ""}`, 560, 507);
+    const link = document.createElement("a");
+    link.download = `ID_Card_${(s.fullName || "Student").replace(/\s+/g, "_")}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
 
-        const link = document.createElement("a");
-        link.download = `ID_Card_${(s.fullName || "Student").replace(/\s+/g, "_")}.png`;
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-      };
-
-      if (customPhotoDataUrl) {
-        const img = new Image();
-        img.onload = () => {
-          ctx.drawImage(img, 40, 160, 190, 230);
-          drawTextDetails();
-        };
-        img.src = customPhotoDataUrl;
-      } else {
-        ctx.fillStyle = "#991b1b";
-        ctx.font = "bold 62px Segoe UI, Arial";
-        ctx.fillText(getInitials(s.fullName), 92, 295);
-        drawTextDetails();
-      }
-    });
-
-    // =========================================================================
-    // TAB 5: CLASS VIDEOS
-    // =========================================================================
-    function getLocalTodayYYYYMMDD() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
-
-    const DEFAULT_TODAY_DATE = getLocalTodayYYYYMMDD();
-
-    function normalizeVideoDate(raw) {
-      if (!raw) return "";
-      const str = String(raw).trim();
-
-      let match = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-      if (match) {
-        return `${match[1]}-${match[2].padStart(2, "0")}-${match[3].padStart(2, "0")}`;
-      }
-
-      match = str.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
-      if (match) {
-        const p1 = Number(match[1]);
-        const p2 = Number(match[2]);
-        const year = match[3];
-        let month, day;
-        if (p1 > 12) { day = p1; month = p2; }
-        else { month = p1; day = p2; }
-        return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-      }
-
-      const parsed = new Date(str);
-      if (!isNaN(parsed.getTime())) {
-        return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, "0")}-${String(parsed.getDate()).padStart(2, "0")}`;
-      }
-      return str;
-    }
-
-    let studentClassVideos = [];
-    let currentVideoMode = "regular";
-    let selectedVideoSubject = "";
-    let currentlyPlayingVideo = null;
-    let currentlyPlayingVideoKey = "";
-    let currentShareVideo = null;
-
-    const videoFilterState = {
-      search: "",
-      subject: "",
-      section: "",
-      dayFilter: "all",
-      customDate: ""
+  if (customPhotoDataUrl) {
+    const img = new Image();
+    img.onload = () => {
+      ctx.drawImage(img, 40, 160, 190, 230);
+      drawTextDetails();
     };
+    img.src = customPhotoDataUrl;
+  } else {
+    ctx.fillStyle = "#991b1b";
+    ctx.font = "bold 62px Segoe UI, Arial";
+    ctx.fillText(getInitials(s.fullName), 92, 295);
+    drawTextDetails();
+  }
+});
 
-    let tempPopupDayFilter = "all";
+// =========================================================================
+// TAB 6: CLASS VIDEOS
+// =========================================================================
+function getLocalTodayYYYYMMDD() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
 
-    function resetVideoFilterStateOnly() {
-      videoFilterState.search = "";
-      videoFilterState.subject = "";
-      videoFilterState.section = "";
-      videoFilterState.dayFilter = "all";
-      videoFilterState.customDate = "";
-      tempPopupDayFilter = "all";
-    }
+const DEFAULT_TODAY_DATE = getLocalTodayYYYYMMDD();
 
-    function parseVideoUrls(input) {
-      if (!input) return { embedUrl: "", watchUrl: "" };
-      let str = input.trim();
+function normalizeVideoDate(raw) {
+  if (!raw) return "";
+  const str = String(raw).trim();
 
-      const srcMatch = str.match(/src=["']([^"']+)["']/i);
-      if (srcMatch && srcMatch[1]) str = srcMatch[1];
+  let match = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if (match) {
+    return `${match[1]}-${match[2].padStart(2, "0")}-${match[3].padStart(2, "0")}`;
+  }
 
-      const ytMatch = str.match(/(?:(?:youtube\.com|youtube-nocookie\.com)\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
-      if (ytMatch && ytMatch[1]) {
-        return {
-          embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0&playsinline=1`,
-          watchUrl: `https://www.youtube.com/watch?v=${ytMatch[1]}`
-        };
-      }
+  match = str.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+  if (match) {
+    const p1 = Number(match[1]);
+    const p2 = Number(match[2]);
+    const year = match[3];
+    let month, day;
+    if (p1 > 12) { day = p1; month = p2; }
+    else { month = p1; day = p2; }
+    return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  }
 
-      const driveMatch = str.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
-      if (driveMatch && driveMatch[1]) {
-        return {
-          embedUrl: `https://drive.google.com/file/d/${driveMatch[1]}/preview`,
-          watchUrl: `https://drive.google.com/file/d/${driveMatch[1]}/view`
-        };
-      }
+  const parsed = new Date(str);
+  if (!isNaN(parsed.getTime())) {
+    return `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, "0")}-${String(parsed.getDate()).padStart(2, "0")}`;
+  }
+  return str;
+}
 
-      return { embedUrl: str, watchUrl: str };
-    }
+let studentClassVideos = [];
+let currentVideoMode = "regular";
+let selectedVideoSubject = "";
+let currentlyPlayingVideo = null;
+let currentlyPlayingVideoKey = "";
+let currentShareVideo = null;
 
-    function getVideoDaysAgo(cleanDate) {
-      if (!cleanDate) return null;
-      const vParts = cleanDate.split("-");
-      const tParts = DEFAULT_TODAY_DATE.split("-");
-      if (vParts.length !== 3) return null;
+const videoFilterState = {
+  search: "",
+  subject: "",
+  section: "",
+  dayFilter: "all",
+  customDate: ""
+};
 
-      const videoDate = new Date(Number(vParts[0]), Number(vParts[1]) - 1, Number(vParts[2]));
-      const todayDate = new Date(Number(tParts[0]), Number(tParts[1]) - 1, Number(tParts[2]));
-      return Math.round((todayDate - videoDate) / (1000 * 60 * 60 * 24));
-    }
+let tempPopupDayFilter = "all";
 
-    function getVideoDayLabel(daysAgo, cleanDate) {
-      if (daysAgo === 0) return `Today's Classes (${cleanDate})`;
-      if (daysAgo === 1) return `Yesterday's Classes (${cleanDate})`;
-      if (daysAgo === 2) return `2 Days Ago (${cleanDate})`;
-      if (daysAgo === 3) return `3 Days Ago (${cleanDate})`;
-      if (daysAgo > 3) return `${daysAgo} Days Ago (${cleanDate})`;
-      if (daysAgo < 0) return `Upcoming / Scheduled (${cleanDate})`;
-      return `Date: ${cleanDate || "Unspecified"}`;
-    }
+function resetVideoFilterStateOnly() {
+  videoFilterState.search = "";
+  videoFilterState.subject = "";
+  videoFilterState.section = "";
+  videoFilterState.dayFilter = "all";
+  videoFilterState.customDate = "";
+  tempPopupDayFilter = "all";
+}
 
-    async function initDiv4Videos() {
-      selectedVideoSubject = "";
-      resetVideoFilterStateOnly();
-      closeVideoPlayer();
-      await loadVideos();
-    }
+function parseVideoUrls(input) {
+  if (!input) return { embedUrl: "", watchUrl: "" };
+  let str = input.trim();
 
-    async function loadVideos() {
-      const container = document.getElementById("videoListContainer");
-      const sClass = String(currentStudent?.studentClass || "").trim();
+  const srcMatch = str.match(/src=["']([^"']+)["']/i);
+  if (srcMatch && srcMatch[1]) str = srcMatch[1];
 
-      if (!sClass) {
-        studentClassVideos = [];
-        container.innerHTML = `<div class="vid-status-msg">⚠️ तपाईंको कक्षा (Class) उल्लेख गरिएको छैन। कृपया फारम अपडेट गर्नुहोस्।</div>`;
+  const ytMatch = str.match(/(?:(?:youtube\.com|youtube-nocookie\.com)\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
+  if (ytMatch && ytMatch[1]) {
+    return {
+      embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0&playsinline=1`,
+      watchUrl: `https://www.youtube.com/watch?v=${ytMatch[1]}`
+    };
+  }
+
+  const driveMatch = str.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+  if (driveMatch && driveMatch[1]) {
+    return {
+      embedUrl: `https://drive.google.com/file/d/${driveMatch[1]}/preview`,
+      watchUrl: `https://drive.google.com/file/d/${driveMatch[1]}/view`
+    };
+  }
+
+  return { embedUrl: str, watchUrl: str };
+}
+
+function getVideoDaysAgo(cleanDate) {
+  if (!cleanDate) return null;
+  const vParts = cleanDate.split("-");
+  const tParts = DEFAULT_TODAY_DATE.split("-");
+  if (vParts.length !== 3) return null;
+
+  const videoDate = new Date(Number(vParts[0]), Number(vParts[1]) - 1, Number(vParts[2]));
+  const todayDate = new Date(Number(tParts[0]), Number(tParts[1]) - 1, Number(tParts[2]));
+  return Math.round((todayDate - videoDate) / (1000 * 60 * 60 * 24));
+}
+
+function getVideoDayLabel(daysAgo, cleanDate) {
+  if (daysAgo === 0) return `Today's Classes (${cleanDate})`;
+  if (daysAgo === 1) return `Yesterday's Classes (${cleanDate})`;
+  if (daysAgo === 2) return `2 Days Ago (${cleanDate})`;
+  if (daysAgo === 3) return `3 Days Ago (${cleanDate})`;
+  if (daysAgo > 3) return `${daysAgo} Days Ago (${cleanDate})`;
+  if (daysAgo < 0) return `Upcoming / Scheduled (${cleanDate})`;
+  return `Date: ${cleanDate || "Unspecified"}`;
+}
+
+async function initDiv4Videos() {
+  selectedVideoSubject = "";
+  resetVideoFilterStateOnly();
+  closeVideoPlayer();
+  await loadVideos();
+}
+
+async function loadVideos() {
+  const container = document.getElementById("videoListContainer");
+  const sClass = String(currentStudent?.studentClass || "").trim();
+
+  if (!sClass) {
+    studentClassVideos = [];
+    container.innerHTML = `<div class="vid-status-msg">⚠️ तपाईंको कक्षा (Class) उल्लेख गरिएको छैन। कृपया फारम अपडेट गर्नुहोस्।</div>`;
+    pendingSharedVideo = null;
+    return;
+  }
+
+  container.innerHTML = `<div class="vid-status-msg"><div class="spinner"></div><p>Loading ${escapeHtml(sClass)} videos...</p></div>`;
+
+  try {
+    const res = await fetch(VIDEO_SCRIPT_URL);
+    const json = await res.json();
+    if (json.status === "success") {
+      studentClassVideos = (json.data || [])
+        .filter((v) => classMatchesStudent(v.className, sClass))
+        .map((v) => ({
+          ...v,
+          cleanDate: normalizeVideoDate(v.date)
+        }));
+
+      updateActiveFilterBadge();
+      renderVideoContent();
+
+      if (pendingSharedVideo) {
+        const targetKey = pendingSharedVideo.vkey;
+        const targetName = pendingSharedVideo.vname.toLowerCase();
         pendingSharedVideo = null;
-        return;
-      }
-
-      container.innerHTML = `<div class="vid-status-msg"><div class="spinner"></div><p>Loading ${escapeHtml(sClass)} videos...</p></div>`;
-
-      try {
-        const res = await fetch(VIDEO_SCRIPT_URL);
-        const json = await res.json();
-        if (json.status === "success") {
-          studentClassVideos = (json.data || [])
-            .filter((v) => classMatchesStudent(v.className, sClass))
-            .map((v) => ({
-              ...v,
-              cleanDate: normalizeVideoDate(v.date)
-            }));
-
-          updateActiveFilterBadge();
-          renderVideoContent();
-
-          if (pendingSharedVideo) {
-            const targetKey = pendingSharedVideo.vkey;
-            const targetName = pendingSharedVideo.vname.toLowerCase();
-            pendingSharedVideo = null;
-            const matched = studentClassVideos.find((v) => {
-              const key = String(v.rowNumber || "");
-              if (targetKey && key === targetKey) return true;
-              if (targetName && String(v.videoName || "").toLowerCase() === targetName) return true;
-              return false;
-            });
-            if (matched) {
-              playVideo(matched);
-            } else {
-              showGlobalToast("⚠️ Shared video is not in your class or not found.");
-            }
-          }
+        const matched = studentClassVideos.find((v) => {
+          const key = String(v.rowNumber || "");
+          if (targetKey && key === targetKey) return true;
+          if (targetName && String(v.videoName || "").toLowerCase() === targetName) return true;
+          return false;
+        });
+        if (matched) {
+          playVideo(matched);
         } else {
-          container.innerHTML = `<div class="vid-status-msg">Error: ${escapeHtml(json.message)}</div>`;
-          pendingSharedVideo = null;
+          showGlobalToast("⚠️ Shared video is not in your class or not found.");
         }
-      } catch (err) {
-        container.innerHTML = `<div class="vid-status-msg">Could not load videos. Check Apps Script connection.</div>`;
-        pendingSharedVideo = null;
       }
+    } else {
+      container.innerHTML = `<div class="vid-status-msg">Error: ${escapeHtml(json.message)}</div>`;
+      pendingSharedVideo = null;
     }
-
-    function uniqueVideoValues(arr, key) {
-      return [...new Set(arr.map((item) => item[key]).filter(Boolean))];
-    }
-
-    function switchVideoMode(mode) {
-      currentVideoMode = mode;
-      document.getElementById("btnRegularMode").classList.toggle("active", mode === "regular");
-      document.getElementById("btnRecordedMode").classList.toggle("active", mode === "recorded");
-      updateActiveFilterBadge();
-      renderVideoContent();
-    }
-
-    function backToVideoSubjects() {
-      selectedVideoSubject = "";
-      videoFilterState.subject = "";
-      updateActiveFilterBadge();
-      renderVideoContent();
-    }
-
-    function openVideoFilterModal() {
-      const subjSel = document.getElementById("vidFilterSubject");
-      const subjects = uniqueVideoValues(studentClassVideos, "subject");
-      subjSel.innerHTML = `<option value="">All Subjects</option>`;
-      subjects.forEach((s) => {
-        const opt = document.createElement("option");
-        opt.value = s;
-        opt.textContent = s;
-        subjSel.appendChild(opt);
-      });
-
-      document.getElementById("vidSearchInput").value = videoFilterState.search;
-      subjSel.value = videoFilterState.subject || selectedVideoSubject || "";
-      populateVideoFilterSections();
-      document.getElementById("vidFilterSection").value = videoFilterState.section;
-
-      document.getElementById("vidSectionFilterGroup").style.display = currentVideoMode === "regular" ? "block" : "none";
-      document.getElementById("vidRecordedPopupFilters").classList.toggle("hidden", currentVideoMode !== "recorded");
-
-      document.getElementById("recDatePicker").value = videoFilterState.customDate;
-      tempPopupDayFilter = videoFilterState.dayFilter;
-      refreshPopupDayPills();
-
-      document.getElementById("videoFilterModal").classList.add("open");
-    }
-
-    function closeVideoFilterModal() {
-      document.getElementById("videoFilterModal").classList.remove("open");
-    }
-
-    function populateVideoFilterSections() {
-      const subj = document.getElementById("vidFilterSubject").value;
-      const filtered = subj ? studentClassVideos.filter((v) => v.subject === subj) : studentClassVideos;
-      const sections = uniqueVideoValues(filtered, "section");
-      const secSel = document.getElementById("vidFilterSection");
-      const prev = secSel.value;
-      secSel.innerHTML = `<option value="">All Sections</option>`;
-      sections.forEach((s) => {
-        const opt = document.createElement("option");
-        opt.value = s;
-        opt.textContent = s;
-        secSel.appendChild(opt);
-      });
-      if (sections.includes(prev)) secSel.value = prev;
-    }
-
-    function selectPopupDayPill(val) {
-      tempPopupDayFilter = val;
-      document.getElementById("recDatePicker").value = "";
-      refreshPopupDayPills();
-    }
-
-    function onPopupDatePicked() {
-      const val = document.getElementById("recDatePicker").value;
-      tempPopupDayFilter = val ? "custom" : "all";
-      refreshPopupDayPills();
-    }
-
-    function refreshPopupDayPills() {
-      document.querySelectorAll("#dayPills .vid-day-pill").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.day === tempPopupDayFilter);
-      });
-    }
-
-    function applyVideoFilters() {
-      videoFilterState.search = document.getElementById("vidSearchInput").value.trim();
-      videoFilterState.subject = document.getElementById("vidFilterSubject").value;
-      videoFilterState.section = document.getElementById("vidFilterSection").value;
-      videoFilterState.customDate = document.getElementById("recDatePicker").value;
-      videoFilterState.dayFilter = videoFilterState.customDate ? "custom" : tempPopupDayFilter;
-
-      if (currentVideoMode === "regular" && videoFilterState.subject) {
-        selectedVideoSubject = videoFilterState.subject;
-      }
-
-      closeVideoFilterModal();
-      updateActiveFilterBadge();
-      renderVideoContent();
-    }
-
-    function resetVideoFilters() {
-      resetVideoFilterStateOnly();
-      selectedVideoSubject = "";
-      closeVideoFilterModal();
-      updateActiveFilterBadge();
-      renderVideoContent();
-    }
-
-    function updateActiveFilterBadge() {
-      let count = 0;
-      if (videoFilterState.search) count++;
-      if (videoFilterState.subject) count++;
-      if (currentVideoMode === "regular" && videoFilterState.section) count++;
-      if (currentVideoMode === "recorded" && videoFilterState.dayFilter !== "all") count++;
-
-      const badge = document.getElementById("activeFilterBadge");
-      badge.textContent = count > 0 ? `${count} Active` : "All";
-    }
-
-    function setVideoPlayerSize(size) {
-      const ws = document.getElementById("vidWorkspace");
-      ws.classList.remove("half-view", "full-view");
-      ws.classList.add(size === "full" ? "full-view" : "half-view");
-      document.getElementById("btnHalf").classList.toggle("active", size === "half");
-      document.getElementById("btnFull").classList.toggle("active", size === "full");
-    }
-
-    function closeVideoPlayer() {
-      document.getElementById("vidPlayerPanel").classList.add("hidden");
-      document.getElementById("vidWorkspace").classList.remove("has-player");
-      document.getElementById("ytPlayer").src = "";
-      currentlyPlayingVideo = null;
-      currentlyPlayingVideoKey = "";
-      renderVideoContent();
-    }
-
-    function playVideo(video) {
-      const { embedUrl } = parseVideoUrls(video.videoLink);
-      if (!embedUrl) {
-        alert("Invalid video link!");
-        return;
-      }
-
-      currentlyPlayingVideo = video;
-      currentlyPlayingVideoKey = video.rowNumber || (video.videoLink + video.videoName);
-
-      document.getElementById("vidPlayerPanel").classList.remove("hidden");
-      document.getElementById("vidWorkspace").classList.add("has-player");
-
-      const iframe = document.getElementById("ytPlayer");
-      iframe.src = "";
-      setTimeout(() => { iframe.src = embedUrl; }, 30);
-
-      document.getElementById("npTitle").textContent = video.videoName || "Untitled Video";
-      document.getElementById("npMeta").innerHTML = `
-        ${video.className ? `<span class="vid-badge">Class: ${escapeHtml(video.className)}</span>` : ""}
-        ${video.subject ? `<span class="vid-badge yellow">${escapeHtml(video.subject)}</span>` : ""}
-        ${video.section ? `<span class="vid-badge">Sec: ${escapeHtml(video.section)}</span>` : ""}
-        ${video.unit ? `<span class="vid-badge yellow">${escapeHtml(video.unit)}</span>` : ""}
-        ${video.chapter ? `<span class="vid-badge">${escapeHtml(video.chapter)}</span>` : ""}
-        ${video.cleanDate ? `<span class="vid-badge yellow">Date: ${escapeHtml(video.cleanDate)}</span>` : ""}
-      `;
-
-      renderVideoContent();
-      document.getElementById("vidPlayerPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function buildVideoShareUrl(video) {
-      const base = window.location.origin + window.location.pathname;
-      const p = new URLSearchParams();
-      p.set("shareVideo", "1");
-      if (video.rowNumber) p.set("vkey", String(video.rowNumber));
-      if (video.videoName) p.set("vname", video.videoName);
-      return `${base}?${p.toString()}`;
-    }
-
-    function openVideoShareModal(video) {
-      if (!video) return;
-      currentShareVideo = video;
-      const link = buildVideoShareUrl(video);
-      document.getElementById("shareModalVideoTitle").textContent =
-        `🎬 ${video.videoName || "Class Video"} (${video.className || ""} • ${video.subject || ""})`;
-      document.getElementById("shareLinkInput").value = link;
-
-      const waText = `🎬 *Shikshya Sathi Class Video*\n📚 ${video.videoName || "Class Video"} (${video.subject || ""})\n👉 Watch here: ${link}`;
-      document.getElementById("shareWhatsappBtn").href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
-      document.getElementById("nativeShareBtn").classList.toggle("hidden", !navigator.share);
-      document.getElementById("shareModal").classList.add("open");
-    }
-
-    function closeShareModal() {
-      document.getElementById("shareModal").classList.remove("open");
-    }
-
-    async function copyShareModalLink() {
-      const link = document.getElementById("shareLinkInput").value;
-      const ok = await copyTextToClipboard(link);
-      showGlobalToast(ok ? "🔗 Video share link copied!" : "Could not copy link.");
-    }
-
-    async function triggerNativeShare() {
-      if (!navigator.share || !currentShareVideo) return;
-      try {
-        await navigator.share({
-          title: currentShareVideo.videoName || "Shikshya Sathi Class Video",
-          text: `Watch ${currentShareVideo.videoName || "this class video"} on Shikshya Sathi:`,
-          url: buildVideoShareUrl(currentShareVideo)
-        });
-      } catch (_) {}
-    }
-
-    function shareCurrentPlayingVideo() {
-      if (currentlyPlayingVideo) openVideoShareModal(currentlyPlayingVideo);
-    }
-
-    function renderVideoContent() {
-      const container = document.getElementById("videoListContainer");
-      const backBtn = document.getElementById("vidBackSubjectsBtn");
-      container.innerHTML = "";
-
-      if (studentClassVideos.length === 0) {
-        backBtn.classList.add("hidden");
-        container.innerHTML = `<div class="vid-status-msg">📭 तपाईंको कक्षा (${escapeHtml(currentStudent?.studentClass || "")}) का लागि भिडियो उपलब्ध छैन।</div>`;
-        return;
-      }
-
-      if (currentVideoMode === "regular") {
-        renderRegularTextbookVideos(container, backBtn);
-      } else {
-        backBtn.classList.add("hidden");
-        renderRecordedDayVideos(container);
-      }
-    }
-
-    function renderRegularTextbookVideos(container, backBtn) {
-      const search = videoFilterState.search.toLowerCase();
-      const filterSubj = videoFilterState.subject;
-      const filterSec = videoFilterState.section;
-      const activeSubj = selectedVideoSubject || filterSubj;
-
-      if (!activeSubj && !search && !filterSec) {
-        backBtn.classList.add("hidden");
-
-        const subjMap = {};
-        studentClassVideos.forEach((v) => {
-          const sName = v.subject || "General";
-          if (!subjMap[sName]) subjMap[sName] = { videos: 0, units: new Set() };
-          subjMap[sName].videos++;
-          if (v.unit) subjMap[sName].units.add(v.unit);
-        });
-
-        const grid = document.createElement("div");
-        grid.className = "notes-grid";
-
-        Object.keys(subjMap).forEach((sName) => {
-          const meta = getSubjectVisual(sName);
-          const info = subjMap[sName];
-          const card = document.createElement("div");
-          card.className = "note-folder-card";
-          card.onclick = () => {
-            selectedVideoSubject = sName;
-            renderVideoContent();
-          };
-          card.innerHTML = `
-            <div class="icon-badge" style="background:${meta.bg}">${meta.icon}</div>
-            <div class="folder-title">${escapeHtml(sName)}</div>
-            <div class="folder-sub">${info.units.size > 0 ? `${info.units.size} Units • ` : ""}${info.videos} Videos</div>
-          `;
-          grid.appendChild(card);
-        });
-
-        container.appendChild(grid);
-        return;
-      }
-
-      backBtn.classList.toggle("hidden", !selectedVideoSubject);
-
-      const filtered = studentClassVideos.filter((v) => {
-        if (activeSubj && v.subject !== activeSubj) return false;
-        if (filterSec && v.section !== filterSec) return false;
-        if (search) {
-          const text = `${v.unit} ${v.chapter} ${v.videoName} ${v.subject}`.toLowerCase();
-          if (!text.includes(search)) return false;
-        }
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="vid-status-msg">No textbook videos found for this selection.</div>`;
-        return;
-      }
-
-      const unitsMap = {};
-      filtered.forEach((v) => {
-        const unitKey = `${v.subject || "Subject"}${v.unit ? ` — ${v.unit}` : ""}`;
-        const chapKey = v.chapter || "";
-        if (!unitsMap[unitKey]) unitsMap[unitKey] = {};
-        if (!unitsMap[unitKey][chapKey]) unitsMap[unitKey][chapKey] = [];
-        unitsMap[unitKey][chapKey].push(v);
-      });
-
-      Object.keys(unitsMap).forEach((unitKey) => {
-        const block = document.createElement("div");
-        block.className = "vid-group-block";
-
-        const title = document.createElement("div");
-        title.className = "vid-group-title";
-        title.textContent = unitKey;
-        block.appendChild(title);
-
-        const chapters = unitsMap[unitKey];
-        Object.keys(chapters).forEach((chapKey) => {
-          if (chapKey) {
-            const chapDiv = document.createElement("div");
-            chapDiv.className = "vid-chapter-subheader";
-            chapDiv.textContent = `Chapter: ${chapKey}`;
-            block.appendChild(chapDiv);
-          }
-
-          chapters[chapKey].forEach((v) => {
-            block.appendChild(createVideoItemElement(v));
-          });
-        });
-
-        container.appendChild(block);
-      });
-    }
-
-    function renderRecordedDayVideos(container) {
-      const subj = videoFilterState.subject;
-      const search = videoFilterState.search.toLowerCase();
-      const customDate = videoFilterState.customDate;
-      const dayFilter = videoFilterState.dayFilter;
-
-      let filtered = studentClassVideos.filter((v) => {
-        if (subj && v.subject !== subj) return false;
-        if (search) {
-          const text = `${v.unit} ${v.chapter} ${v.videoName} ${v.subject}`.toLowerCase();
-          if (!text.includes(search)) return false;
-        }
-
-        const daysAgo = getVideoDaysAgo(v.cleanDate);
-
-        if (dayFilter === "custom" && customDate) {
-          return v.cleanDate === customDate;
-        } else if (["0", "1", "2", "3"].includes(dayFilter)) {
-          return daysAgo === Number(dayFilter);
-        } else if (dayFilter === "older") {
-          return daysAgo > 3;
-        }
-        return true;
-      });
-
-      filtered.sort((a, b) => (b.cleanDate || "").localeCompare(a.cleanDate || ""));
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="vid-status-msg">No recorded online classes found for this date/filter.</div>`;
-        return;
-      }
-
-      const dayGroups = {};
-      filtered.forEach((v) => {
-        const daysAgo = getVideoDaysAgo(v.cleanDate);
-        const label = getVideoDayLabel(daysAgo, v.cleanDate);
-        if (!dayGroups[label]) dayGroups[label] = [];
-        dayGroups[label].push(v);
-      });
-
-      Object.keys(dayGroups).forEach((label) => {
-        const block = document.createElement("div");
-        block.className = "vid-group-block";
-
-        const title = document.createElement("div");
-        title.className = "vid-group-title";
-        title.textContent = label;
-        block.appendChild(title);
-
-        dayGroups[label].forEach((v) => {
-          block.appendChild(createVideoItemElement(v));
-        });
-
-        container.appendChild(block);
-      });
-    }
-
-    function createVideoItemElement(v) {
-      const item = document.createElement("div");
-      const key = v.rowNumber || (v.videoLink + v.videoName);
-      const isPlaying = currentlyPlayingVideoKey === key;
-      item.className = "vid-item" + (isPlaying ? " playing" : "");
-
-      const info = document.createElement("div");
-      info.className = "vid-item-info";
-      info.onclick = () => playVideo(v);
-      info.innerHTML = `
-        <div class="vid-item-title">${escapeHtml(v.videoName || "Class Video")}</div>
-        <div class="vid-item-sub">
-          Subject: <b>${escapeHtml(v.subject)}</b>
-          ${v.section ? `| Sec: ${escapeHtml(v.section)}` : ""}
-          ${v.unit ? `| ${escapeHtml(v.unit)}` : ""}
-          ${v.chapter ? `| ${escapeHtml(v.chapter)}` : ""}
-          ${v.cleanDate ? `| ${escapeHtml(v.cleanDate)}` : ""}
-        </div>
-      `;
-
-      const actions = document.createElement("div");
-      actions.className = "vid-item-actions";
-
-      const shareBtn = document.createElement("button");
-      shareBtn.type = "button";
-      shareBtn.className = "vid-share-btn";
-      shareBtn.textContent = "📤 Share";
-      shareBtn.onclick = (e) => {
-        e.stopPropagation();
-        openVideoShareModal(v);
-      };
-
-      const playBtn = document.createElement("button");
-      playBtn.type = "button";
-      playBtn.className = "vid-play-btn";
-      playBtn.textContent = isPlaying ? "Playing" : "▶ Watch";
-      playBtn.onclick = (e) => {
-        e.stopPropagation();
-        playVideo(v);
-      };
-
-      actions.appendChild(shareBtn);
-      actions.appendChild(playBtn);
-
-      item.appendChild(info);
-      item.appendChild(actions);
-      return item;
-    }
-
-    // =========================================================================
-    // TAB 6: REFER & EARN
-    // =========================================================================
-    function renderDiv5Refer() {
-      document.getElementById("refYourName").value = currentStudent.fullName || "";
-      document.getElementById("refYourPhone").value = currentStudent.phoneNo || "";
-      document.getElementById("referSuccessBox").classList.add("hidden");
-      renderReferralHistory();
-    }
-
-    function getReferralStorageKey() {
-      return `referrals_${normalizePhone(currentStudent.phoneNo) || currentStudent.studentId || "guest"}`;
-    }
-
-    function renderReferralHistory() {
-      const listEl = document.getElementById("referralHistoryList");
-      const saved = JSON.parse(localStorage.getItem(getReferralStorageKey()) || "[]");
-      if (saved.length === 0) {
-        listEl.innerHTML = "No referrals submitted yet.";
-        return;
-      }
-      listEl.innerHTML = saved
-        .map((r) => `
-          <div class="referral-item">
-            <strong>${escapeHtml(r.friendName)}</strong> (${escapeHtml(r.friendClass)} &bull; ${escapeHtml(r.friendSchool)})<br />
-            📞 ${escapeHtml(r.friendPhone)} &bull; 🎁 Reward: <strong>${escapeHtml(r.reward)}</strong> &bull;
-            <span style="color:var(--text-muted);">${escapeHtml(r.date)}</span>
-          </div>
-        `)
-        .join("");
-    }
-
-    function buildWhatsAppRequestMessage(record) {
-      return [
-        `🎁 *REFER & EARN REQUEST*`,
-        `━━━━━━━━━━━━━━━━━━━━`,
-        `🆔 *Request ID:* ${record.refId}`,
-        `📅 *Date:* ${record.date}`,
-        `🏆 *Selected Reward:* ${record.reward}`,
-        ``,
-        `👤 *Referrer Details (पठाउने विद्यार्थी):*`,
-        `• Name: ${record.yourName}`,
-        `• Phone: ${record.yourPhone}`,
-        `• Student ID: ${currentStudent.studentId || "N/A"}`,
-        `• Class: ${currentStudent.studentClass || "N/A"}`,
-        ``,
-        `🧑‍🎓 *Friend Details (साथीको विवरण):*`,
-        `• Name: ${record.friendName}`,
-        `• Phone: ${record.friendPhone}`,
-        `• School: ${record.friendSchool}`,
-        `• Class: ${record.friendClass}`,
-        `• Address: ${record.friendAddress || "N/A"}`,
-        `• Note / Subject / UID: ${record.remarks || "N/A"}`,
-        `━━━━━━━━━━━━━━━━━━━━`,
-        `📌 *Offer:* Class 6-10 Referral Program`
-      ].join("\n");
-    }
-
-    document.getElementById("referForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const reward = document.querySelector('input[name="reward"]:checked')?.value || "Rs. 500 Cash";
-      const record = {
-        refId: "REF-" + Math.floor(100000 + Math.random() * 900000),
-        yourName: document.getElementById("refYourName").value.trim(),
-        yourPhone: document.getElementById("refYourPhone").value.trim(),
-        friendName: document.getElementById("refFriendName").value.trim(),
-        friendPhone: document.getElementById("refFriendPhone").value.trim(),
-        friendSchool: document.getElementById("refFriendSchool").value.trim(),
-        friendClass: document.getElementById("refFriendClass").value,
-        friendAddress: document.getElementById("refFriendAddress").value.trim(),
-        remarks: document.getElementById("refFriendRemarks").value.trim(),
-        reward,
-        date: new Date().toLocaleDateString()
-      };
-
-      const key = getReferralStorageKey();
-      const existing = JSON.parse(localStorage.getItem(key) || "[]");
-      existing.unshift(record);
-      localStorage.setItem(key, JSON.stringify(existing));
-
-      const formattedMsg = buildWhatsAppRequestMessage(record);
-      const waUrl = `https://wa.me/${ADMIN_WHATSAPP_WA}?text=${encodeURIComponent(formattedMsg)}`;
-
-      window.open(waUrl, "_blank", "noopener");
-
-      const successBox = document.getElementById("referSuccessBox");
-      successBox.innerHTML = `
-        <div class="alert alert-success">
-          ✅ Referral Request <strong>${escapeHtml(record.refId)}</strong> तयार भयो! WhatsApp (${ADMIN_WHATSAPP_DISPLAY}) मा पठाउन तल क्लिक गर्नुहोस्:
-          <div class="format-preview">${escapeHtml(formattedMsg)}</div>
-          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
-            <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-yellow btn-sm">📲 Send on WhatsApp (${ADMIN_WHATSAPP_DISPLAY})</a>
-            <button type="button" id="copyRefBtn" class="btn btn-outline btn-sm">📋 Copy Format</button>
-          </div>
-        </div>
-      `;
-      successBox.classList.remove("hidden");
-
-      document.getElementById("copyRefBtn").addEventListener("click", () => {
-        copyTextToClipboard(formattedMsg);
-        document.getElementById("copyRefBtn").textContent = "✅ Copied!";
-      });
-
-      renderReferralHistory();
-      e.target.reset();
-      document.getElementById("rew1").checked = true;
-      document.getElementById("refYourName").value = currentStudent.fullName || "";
-      document.getElementById("refYourPhone").value = currentStudent.phoneNo || "";
+  } catch (err) {
+    container.innerHTML = `<div class="vid-status-msg">Could not load videos. Check Apps Script connection.</div>`;
+    pendingSharedVideo = null;
+  }
+}
+
+function uniqueVideoValues(arr, key) {
+  return [...new Set(arr.map((item) => item[key]).filter(Boolean))];
+}
+
+function switchVideoMode(mode) {
+  currentVideoMode = mode;
+  document.getElementById("btnRegularMode").classList.toggle("active", mode === "regular");
+  document.getElementById("btnRecordedMode").classList.toggle("active", mode === "recorded");
+  updateActiveFilterBadge();
+  renderVideoContent();
+}
+
+function backToVideoSubjects() {
+  selectedVideoSubject = "";
+  videoFilterState.subject = "";
+  updateActiveFilterBadge();
+  renderVideoContent();
+}
+
+function openVideoFilterModal() {
+  const subjSel = document.getElementById("vidFilterSubject");
+  const subjects = uniqueVideoValues(studentClassVideos, "subject");
+  subjSel.innerHTML = `<option value="">All Subjects</option>`;
+  subjects.forEach((s) => {
+    const opt = document.createElement("option");
+    opt.value = s;
+    opt.textContent = s;
+    subjSel.appendChild(opt);
+  });
+
+  document.getElementById("vidSearchInput").value = videoFilterState.search;
+  subjSel.value = videoFilterState.subject || selectedVideoSubject || "";
+  populateVideoFilterSections();
+  document.getElementById("vidFilterSection").value = videoFilterState.section;
+
+  document.getElementById("vidSectionFilterGroup").style.display = currentVideoMode === "regular" ? "block" : "none";
+  document.getElementById("vidRecordedPopupFilters").classList.toggle("hidden", currentVideoMode !== "recorded");
+
+  document.getElementById("recDatePicker").value = videoFilterState.customDate;
+  tempPopupDayFilter = videoFilterState.dayFilter;
+  refreshPopupDayPills();
+
+  document.getElementById("videoFilterModal").classList.add("open");
+}
+
+function closeVideoFilterModal() {
+  document.getElementById("videoFilterModal").classList.remove("open");
+}
+
+function populateVideoFilterSections() {
+  const subj = document.getElementById("vidFilterSubject").value;
+  const filtered = subj ? studentClassVideos.filter((v) => v.subject === subj) : studentClassVideos;
+  const sections = uniqueVideoValues(filtered, "section");
+  const secSel = document.getElementById("vidFilterSection");
+  const prev = secSel.value;
+  secSel.innerHTML = `<option value="">All Sections</option>`;
+  sections.forEach((s) => {
+    const opt = document.createElement("option");
+    opt.value = s;
+    opt.textContent = s;
+    secSel.appendChild(opt);
+  });
+  if (sections.includes(prev)) secSel.value = prev;
+}
+
+function selectPopupDayPill(val) {
+  tempPopupDayFilter = val;
+  document.getElementById("recDatePicker").value = "";
+  refreshPopupDayPills();
+}
+
+function onPopupDatePicked() {
+  const val = document.getElementById("recDatePicker").value;
+  tempPopupDayFilter = val ? "custom" : "all";
+  refreshPopupDayPills();
+}
+
+function refreshPopupDayPills() {
+  document.querySelectorAll("#dayPills .vid-day-pill").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.day === tempPopupDayFilter);
+  });
+}
+
+function applyVideoFilters() {
+  videoFilterState.search = document.getElementById("vidSearchInput").value.trim();
+  videoFilterState.subject = document.getElementById("vidFilterSubject").value;
+  videoFilterState.section = document.getElementById("vidFilterSection").value;
+  videoFilterState.customDate = document.getElementById("recDatePicker").value;
+  videoFilterState.dayFilter = videoFilterState.customDate ? "custom" : tempPopupDayFilter;
+
+  if (currentVideoMode === "regular" && videoFilterState.subject) {
+    selectedVideoSubject = videoFilterState.subject;
+  }
+
+  closeVideoFilterModal();
+  updateActiveFilterBadge();
+  renderVideoContent();
+}
+
+function resetVideoFilters() {
+  resetVideoFilterStateOnly();
+  selectedVideoSubject = "";
+  closeVideoFilterModal();
+  updateActiveFilterBadge();
+  renderVideoContent();
+}
+
+function updateActiveFilterBadge() {
+  let count = 0;
+  if (videoFilterState.search) count++;
+  if (videoFilterState.subject) count++;
+  if (currentVideoMode === "regular" && videoFilterState.section) count++;
+  if (currentVideoMode === "recorded" && videoFilterState.dayFilter !== "all") count++;
+
+  const badge = document.getElementById("activeFilterBadge");
+  badge.textContent = count > 0 ? `${count} Active` : "All";
+}
+
+function setVideoPlayerSize(size) {
+  const ws = document.getElementById("vidWorkspace");
+  ws.classList.remove("half-view", "full-view");
+  ws.classList.add(size === "full" ? "full-view" : "half-view");
+  document.getElementById("btnHalf").classList.toggle("active", size === "half");
+  document.getElementById("btnFull").classList.toggle("active", size === "full");
+}
+
+function closeVideoPlayer() {
+  document.getElementById("vidPlayerPanel").classList.add("hidden");
+  document.getElementById("vidWorkspace").classList.remove("has-player");
+  document.getElementById("ytPlayer").src = "";
+  currentlyPlayingVideo = null;
+  currentlyPlayingVideoKey = "";
+  renderVideoContent();
+}
+
+function playVideo(video) {
+  const { embedUrl } = parseVideoUrls(video.videoLink);
+  if (!embedUrl) {
+    alert("Invalid video link!");
+    return;
+  }
+
+  currentlyPlayingVideo = video;
+  currentlyPlayingVideoKey = video.rowNumber || (video.videoLink + video.videoName);
+
+  document.getElementById("vidPlayerPanel").classList.remove("hidden");
+  document.getElementById("vidWorkspace").classList.add("has-player");
+
+  const iframe = document.getElementById("ytPlayer");
+  iframe.src = "";
+  setTimeout(() => { iframe.src = embedUrl; }, 30);
+
+  document.getElementById("npTitle").textContent = video.videoName || "Untitled Video";
+  document.getElementById("npMeta").innerHTML = `
+    ${video.className ? `<span class="vid-badge">Class: ${escapeHtml(video.className)}</span>` : ""}
+    ${video.subject ? `<span class="vid-badge yellow">${escapeHtml(video.subject)}</span>` : ""}
+    ${video.section ? `<span class="vid-badge">Sec: ${escapeHtml(video.section)}</span>` : ""}
+    ${video.unit ? `<span class="vid-badge yellow">${escapeHtml(video.unit)}</span>` : ""}
+    ${video.chapter ? `<span class="vid-badge">${escapeHtml(video.chapter)}</span>` : ""}
+    ${video.cleanDate ? `<span class="vid-badge yellow">Date: ${escapeHtml(video.cleanDate)}</span>` : ""}
+  `;
+
+  renderVideoContent();
+  document.getElementById("vidPlayerPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function buildVideoShareUrl(video) {
+  const base = window.location.origin + window.location.pathname;
+  const p = new URLSearchParams();
+  p.set("shareVideo", "1");
+  if (video.rowNumber) p.set("vkey", String(video.rowNumber));
+  if (video.videoName) p.set("vname", video.videoName);
+  return `${base}?${p.toString()}`;
+}
+
+function openVideoShareModal(video) {
+  if (!video) return;
+  currentShareVideo = video;
+  const link = buildVideoShareUrl(video);
+  document.getElementById("shareModalVideoTitle").textContent =
+    `🎬 ${video.videoName || "Class Video"} (${video.className || ""} • ${video.subject || ""})`;
+  document.getElementById("shareLinkInput").value = link;
+
+  const waText = `🎬 *Shikshya Sathi Class Video*\n📚 ${video.videoName || "Class Video"} (${video.subject || ""})\n👉 Watch here: ${link}`;
+  document.getElementById("shareWhatsappBtn").href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+  document.getElementById("nativeShareBtn").classList.toggle("hidden", !navigator.share);
+  document.getElementById("shareModal").classList.add("open");
+}
+
+function closeShareModal() {
+  document.getElementById("shareModal").classList.remove("open");
+}
+
+async function copyShareModalLink() {
+  const link = document.getElementById("shareLinkInput").value;
+  const ok = await copyTextToClipboard(link);
+  showGlobalToast(ok ? "🔗 Video share link copied!" : "Could not copy link.");
+}
+
+async function triggerNativeShare() {
+  if (!navigator.share || !currentShareVideo) return;
+  try {
+    await navigator.share({
+      title: currentShareVideo.videoName || "Shikshya Sathi Class Video",
+      text: `Watch ${currentShareVideo.videoName || "this class video"} on Shikshya Sathi:`,
+      url: buildVideoShareUrl(currentShareVideo)
     });
-  </script>
+  } catch (_) {}
+}
+
+function shareCurrentPlayingVideo() {
+  if (currentlyPlayingVideo) openVideoShareModal(currentlyPlayingVideo);
+}
+
+function renderVideoContent() {
+  const container = document.getElementById("videoListContainer");
+  const backBtn = document.getElementById("vidBackSubjectsBtn");
+  container.innerHTML = "";
+
+  if (studentClassVideos.length === 0) {
+    backBtn.classList.add("hidden");
+    container.innerHTML = `<div class="vid-status-msg">📭 तपाईंको कक्षा (${escapeHtml(currentStudent?.studentClass || "")}) का लागि भिडियो उपलब्ध छैन।</div>`;
+    return;
+  }
+
+  if (currentVideoMode === "regular") {
+    renderRegularTextbookVideos(container, backBtn);
+  } else {
+    backBtn.classList.add("hidden");
+    renderRecordedDayVideos(container);
+  }
+}
+
+function renderRegularTextbookVideos(container, backBtn) {
+  const search = videoFilterState.search.toLowerCase();
+  const filterSubj = videoFilterState.subject;
+  const filterSec = videoFilterState.section;
+  const activeSubj = selectedVideoSubject || filterSubj;
+
+  if (!activeSubj && !search && !filterSec) {
+    backBtn.classList.add("hidden");
+
+    const subjMap = {};
+    studentClassVideos.forEach((v) => {
+      const sName = v.subject || "General";
+      if (!subjMap[sName]) subjMap[sName] = { videos: 0, units: new Set() };
+      subjMap[sName].videos++;
+      if (v.unit) subjMap[sName].units.add(v.unit);
+    });
+
+    const grid = document.createElement("div");
+    grid.className = "notes-grid";
+
+    Object.keys(subjMap).forEach((sName) => {
+      const meta = getSubjectVisual(sName);
+      const info = subjMap[sName];
+      const card = document.createElement("div");
+      card.className = "note-folder-card";
+      card.onclick = () => {
+        selectedVideoSubject = sName;
+        renderVideoContent();
+      };
+      card.innerHTML = `
+        <div class="icon-badge" style="background:${meta.bg}">${meta.icon}</div>
+        <div class="folder-title">${escapeHtml(sName)}</div>
+        <div class="folder-sub">${info.units.size > 0 ? `${info.units.size} Units • ` : ""}${info.videos} Videos</div>
+      `;
+      grid.appendChild(card);
+    });
+
+    container.appendChild(grid);
+    return;
+  }
+
+  backBtn.classList.toggle("hidden", !selectedVideoSubject);
+
+  const filtered = studentClassVideos.filter((v) => {
+    if (activeSubj && v.subject !== activeSubj) return false;
+    if (filterSec && v.section !== filterSec) return false;
+    if (search) {
+      const text = `${v.unit} ${v.chapter} ${v.videoName} ${v.subject}`.toLowerCase();
+      if (!text.includes(search)) return false;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="vid-status-msg">No textbook videos found for this selection.</div>`;
+    return;
+  }
+
+  const unitsMap = {};
+  filtered.forEach((v) => {
+    const unitKey = `${v.subject || "Subject"}${v.unit ? ` — ${v.unit}` : ""}`;
+    const chapKey = v.chapter || "";
+    if (!unitsMap[unitKey]) unitsMap[unitKey] = {};
+    if (!unitsMap[unitKey][chapKey]) unitsMap[unitKey][chapKey] = [];
+    unitsMap[unitKey][chapKey].push(v);
+  });
+
+  Object.keys(unitsMap).forEach((unitKey) => {
+    const block = document.createElement("div");
+    block.className = "vid-group-block";
+
+    const title = document.createElement("div");
+    title.className = "vid-group-title";
+    title.textContent = unitKey;
+    block.appendChild(title);
+
+    const chapters = unitsMap[unitKey];
+    Object.keys(chapters).forEach((chapKey) => {
+      if (chapKey) {
+        const chapDiv = document.createElement("div");
+        chapDiv.className = "vid-chapter-subheader";
+        chapDiv.textContent = `Chapter: ${chapKey}`;
+        block.appendChild(chapDiv);
+      }
+
+      chapters[chapKey].forEach((v) => {
+        block.appendChild(createVideoItemElement(v));
+      });
+    });
+
+    container.appendChild(block);
+  });
+}
+
+function renderRecordedDayVideos(container) {
+  const subj = videoFilterState.subject;
+  const search = videoFilterState.search.toLowerCase();
+  const customDate = videoFilterState.customDate;
+  const dayFilter = videoFilterState.dayFilter;
+
+  let filtered = studentClassVideos.filter((v) => {
+    if (subj && v.subject !== subj) return false;
+    if (search) {
+      const text = `${v.unit} ${v.chapter} ${v.videoName} ${v.subject}`.toLowerCase();
+      if (!text.includes(search)) return false;
+    }
+
+    const daysAgo = getVideoDaysAgo(v.cleanDate);
+
+    if (dayFilter === "custom" && customDate) {
+      return v.cleanDate === customDate;
+    } else if (["0", "1", "2", "3"].includes(dayFilter)) {
+      return daysAgo === Number(dayFilter);
+    } else if (dayFilter === "older") {
+      return daysAgo > 3;
+    }
+    return true;
+  });
+
+  filtered.sort((a, b) => (b.cleanDate || "").localeCompare(a.cleanDate || ""));
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="vid-status-msg">No recorded online classes found for this date/filter.</div>`;
+    return;
+  }
+
+  const dayGroups = {};
+  filtered.forEach((v) => {
+    const daysAgo = getVideoDaysAgo(v.cleanDate);
+    const label = getVideoDayLabel(daysAgo, v.cleanDate);
+    if (!dayGroups[label]) dayGroups[label] = [];
+    dayGroups[label].push(v);
+  });
+
+  Object.keys(dayGroups).forEach((label) => {
+    const block = document.createElement("div");
+    block.className = "vid-group-block";
+
+    const title = document.createElement("div");
+    title.className = "vid-group-title";
+    title.textContent = label;
+    block.appendChild(title);
+
+    dayGroups[label].forEach((v) => {
+      block.appendChild(createVideoItemElement(v));
+    });
+
+    container.appendChild(block);
+  });
+}
+
+function createVideoItemElement(v) {
+  const item = document.createElement("div");
+  const key = v.rowNumber || (v.videoLink + v.videoName);
+  const isPlaying = currentlyPlayingVideoKey === key;
+  item.className = "vid-item" + (isPlaying ? " playing" : "");
+
+  const info = document.createElement("div");
+  info.className = "vid-item-info";
+  info.onclick = () => playVideo(v);
+  info.innerHTML = `
+    <div class="vid-item-title">${escapeHtml(v.videoName || "Class Video")}</div>
+    <div class="vid-item-sub">
+      Subject: <b>${escapeHtml(v.subject)}</b>
+      ${v.section ? `| Sec: ${escapeHtml(v.section)}` : ""}
+      ${v.unit ? `| ${escapeHtml(v.unit)}` : ""}
+      ${v.chapter ? `| ${escapeHtml(v.chapter)}` : ""}
+      ${v.cleanDate ? `| ${escapeHtml(v.cleanDate)}` : ""}
+    </div>
+  `;
+
+  const actions = document.createElement("div");
+  actions.className = "vid-item-actions";
+
+  const shareBtn = document.createElement("button");
+  shareBtn.type = "button";
+  shareBtn.className = "vid-share-btn";
+  shareBtn.textContent = "📤 Share";
+  shareBtn.onclick = (e) => {
+    e.stopPropagation();
+    openVideoShareModal(v);
+  };
+
+  const playBtn = document.createElement("button");
+  playBtn.type = "button";
+  playBtn.className = "vid-play-btn";
+  playBtn.textContent = isPlaying ? "Playing" : "▶ Watch";
+  playBtn.onclick = (e) => {
+    e.stopPropagation();
+    playVideo(v);
+  };
+
+  actions.appendChild(shareBtn);
+  actions.appendChild(playBtn);
+
+  item.appendChild(info);
+  item.appendChild(actions);
+  return item;
+}
+
+// =========================================================================
+// TAB 7: REFER & EARN
+// =========================================================================
+function renderDiv5Refer() {
+  document.getElementById("refYourName").value = currentStudent.fullName || "";
+  document.getElementById("refYourPhone").value = currentStudent.phoneNo || "";
+  document.getElementById("referSuccessBox").classList.add("hidden");
+  renderReferralHistory();
+}
+
+function getReferralStorageKey() {
+  return `referrals_${normalizePhone(currentStudent.phoneNo) || currentStudent.studentId || "guest"}`;
+}
+
+function renderReferralHistory() {
+  const listEl = document.getElementById("referralHistoryList");
+  const saved = JSON.parse(localStorage.getItem(getReferralStorageKey()) || "[]");
+  if (saved.length === 0) {
+    listEl.innerHTML = "No referrals submitted yet.";
+    return;
+  }
+  listEl.innerHTML = saved
+    .map((r) => `
+      <div class="referral-item">
+        <strong>${escapeHtml(r.friendName)}</strong> (${escapeHtml(r.friendClass)} &bull; ${escapeHtml(r.friendSchool)})<br />
+        📞 ${escapeHtml(r.friendPhone)} &bull; 🎁 Reward: <strong>${escapeHtml(r.reward)}</strong> &bull;
+        <span style="color:var(--text-muted);">${escapeHtml(r.date)}</span>
+      </div>
+    `)
+    .join("");
+}
+
+function buildWhatsAppRequestMessage(record) {
+  return [
+    `🎁 *REFER & EARN REQUEST*`,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    `🆔 *Request ID:* ${record.refId}`,
+    `📅 *Date:* ${record.date}`,
+    `🏆 *Selected Reward:* ${record.reward}`,
+    ``,
+    `👤 *Referrer Details (पठाउने विद्यार्थी):*`,
+    `• Name: ${record.yourName}`,
+    `• Phone: ${record.yourPhone}`,
+    `• Student ID: ${currentStudent.studentId || "N/A"}`,
+    `• Class: ${currentStudent.studentClass || "N/A"}`,
+    ``,
+    `🧑‍🎓 *Friend Details (साथीको विवरण):*`,
+    `• Name: ${record.friendName}`,
+    `• Phone: ${record.friendPhone}`,
+    `• School: ${record.friendSchool}`,
+    `• Class: ${record.friendClass}`,
+    `• Address: ${record.friendAddress || "N/A"}`,
+    `• Note / Subject / UID: ${record.remarks || "N/A"}`,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    `📌 *Offer:* Class 6-10 Referral Program`
+  ].join("\n");
+}
+
+document.getElementById("referForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const reward = document.querySelector('input[name="reward"]:checked')?.value || "Rs. 500 Cash";
+  const record = {
+    refId: "REF-" + Math.floor(100000 + Math.random() * 900000),
+    yourName: document.getElementById("refYourName").value.trim(),
+    yourPhone: document.getElementById("refYourPhone").value.trim(),
+    friendName: document.getElementById("refFriendName").value.trim(),
+    friendPhone: document.getElementById("refFriendPhone").value.trim(),
+    friendSchool: document.getElementById("refFriendSchool").value.trim(),
+    friendClass: document.getElementById("refFriendClass").value,
+    friendAddress: document.getElementById("refFriendAddress").value.trim(),
+    remarks: document.getElementById("refFriendRemarks").value.trim(),
+    reward,
+    date: new Date().toLocaleDateString()
+  };
+
+  const key = getReferralStorageKey();
+  const existing = JSON.parse(localStorage.getItem(key) || "[]");
+  existing.unshift(record);
+  localStorage.setItem(key, JSON.stringify(existing));
+
+  const formattedMsg = buildWhatsAppRequestMessage(record);
+  const waUrl = `https://wa.me/${ADMIN_WHATSAPP_WA}?text=${encodeURIComponent(formattedMsg)}`;
+
+  window.open(waUrl, "_blank", "noopener");
+
+  const successBox = document.getElementById("referSuccessBox");
+  successBox.innerHTML = `
+    <div class="alert alert-success">
+      ✅ Referral Request <strong>${escapeHtml(record.refId)}</strong> तयार भयो! WhatsApp (${ADMIN_WHATSAPP_DISPLAY}) मा पठाउन तल क्लिक गर्नुहोस्:
+      <div class="format-preview">${escapeHtml(formattedMsg)}</div>
+      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-yellow btn-sm">📲 Send on WhatsApp (${ADMIN_WHATSAPP_DISPLAY})</a>
+        <button type="button" id="copyRefBtn" class="btn btn-outline btn-sm">📋 Copy Format</button>
+      </div>
+    </div>
+  `;
+  successBox.classList.remove("hidden");
+
+  document.getElementById("copyRefBtn").addEventListener("click", () => {
+    copyTextToClipboard(formattedMsg);
+    document.getElementById("copyRefBtn").textContent = "✅ Copied!";
+  });
+
+  renderReferralHistory();
+  e.target.reset();
+  document.getElementById("rew1").checked = true;
+  document.getElementById("refYourName").value = currentStudent.fullName || "";
+  document.getElementById("refYourPhone").value = currentStudent.phoneNo || "";
+});
+</script>
 </body>
 </html>
- 
